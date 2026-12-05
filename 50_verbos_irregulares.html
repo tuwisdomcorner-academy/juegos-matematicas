@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisdom Corner Academy — Dominio Total de Verbos Irregulares (Niveles 1 al 5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wisdom: {
+              navy: '#0F2342',
+              blue: '#16325C',
+              lightBlue: '#234B87',
+              gold: '#D4AF37',
+              amber: '#F59E0B',
+              cream: '#F8FAFC',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.97); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F59E0B 100%);
+    }
+    .navy-gradient {
+      background: linear-gradient(135deg, #0F2342 0%, #16325C 100%);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #E2E8F0; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748B; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #diploma-printable, #diploma-printable * { visibility: visible; }
+      #diploma-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 24px;
+        box-shadow: none !important;
+        border: 4px solid #D4AF37 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- CABECERA CORPORATIVA -->
+  <header class="navy-gradient text-white shadow-lg border-b-4 border-wisdom-gold sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Identidad de la Academia -->
+        <div class="flex items-center gap-3">
+          <div id="header-logo-container" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white flex items-center justify-center shadow-md border-2 border-wisdom-gold p-0.5 shrink-0 overflow-hidden" title="Wisdom Corner Academy">
+            <!-- Logotipo Oficial Wisdom Corner Academy -->
+            <svg viewBox="40 50 160 152" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Wisdom Corner Academy">
+              <defs>
+                <linearGradient id="wcGoldGradHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D9A843"/>
+                  <stop offset="50%" stop-color="#C59332"/>
+                  <stop offset="100%" stop-color="#A87820"/>
+                </linearGradient>
+              </defs>
+              <!-- Corona de Laurel -->
+              <g fill="none" stroke="url(#wcGoldGradHeader)" stroke-width="2.6" stroke-linecap="round">
+                <path d="M 134,195 Q 66,182 52,102"/>
+                <path d="M 106,195 Q 174,182 188,102"/>
+              </g>
+              <g fill="url(#wcGoldGradHeader)">
+                <!-- Hojas Izquierda -->
+                <ellipse cx="48" cy="108" rx="3.5" ry="8" transform="rotate(-25 48 108)"/>
+                <ellipse cx="59" cy="112" rx="3.5" ry="7.5" transform="rotate(25 59 112)"/>
+                <ellipse cx="49" cy="126" rx="3.5" ry="8" transform="rotate(-35 49 126)"/>
+                <ellipse cx="62" cy="128" rx="3.5" ry="7.5" transform="rotate(15 62 128)"/>
+                <ellipse cx="54" cy="144" rx="3.5" ry="8" transform="rotate(-48 54 144)"/>
+                <ellipse cx="68" cy="144" rx="3.5" ry="7.5" transform="rotate(5 68 144)"/>
+                <ellipse cx="64" cy="161" rx="3.5" ry="8" transform="rotate(-60 64 161)"/>
+                <ellipse cx="78" cy="158" rx="3.5" ry="7.5" transform="rotate(-10 78 158)"/>
+                <ellipse cx="78" cy="175" rx="3.5" ry="8" transform="rotate(-72 78 175)"/>
+                <ellipse cx="91" cy="170" rx="3.5" ry="7.5" transform="rotate(-22 91 170)"/>
+                <ellipse cx="95" cy="186" rx="3.5" ry="8" transform="rotate(-82 95 186)"/>
+                <ellipse cx="106" cy="180" rx="3.5" ry="7.5" transform="rotate(-35 106 180)"/>
+                <!-- Hojas Derecha -->
+                <ellipse cx="192" cy="108" rx="3.5" ry="8" transform="rotate(25 192 108)"/>
+                <ellipse cx="181" cy="112" rx="3.5" ry="7.5" transform="rotate(-25 181 112)"/>
+                <ellipse cx="191" cy="126" rx="3.5" ry="8" transform="rotate(35 191 126)"/>
+                <ellipse cx="178" cy="128" rx="3.5" ry="7.5" transform="rotate(-15 178 128)"/>
+                <ellipse cx="186" cy="144" rx="3.5" ry="8" transform="rotate(48 186 144)"/>
+                <ellipse cx="172" cy="144" rx="3.5" ry="7.5" transform="rotate(-5 172 144)"/>
+                <ellipse cx="176" cy="161" rx="3.5" ry="8" transform="rotate(60 176 161)"/>
+                <ellipse cx="162" cy="158" rx="3.5" ry="7.5" transform="rotate(10 162 158)"/>
+                <ellipse cx="162" cy="175" rx="3.5" ry="8" transform="rotate(72 162 175)"/>
+                <ellipse cx="149" cy="170" rx="3.5" ry="7.5" transform="rotate(22 149 170)"/>
+                <ellipse cx="145" cy="186" rx="3.5" ry="8" transform="rotate(82 145 186)"/>
+                <ellipse cx="134" cy="180" rx="3.5" ry="7.5" transform="rotate(35 134 180)"/>
+              </g>
+              <!-- Libro Abierto Dorado -->
+              <g fill="none" stroke="url(#wcGoldGradHeader)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M 120,164 C 106,154 88,152 72,156 L 82,138 C 96,135 110,138 120,147 C 130,138 144,135 158,138 L 168,156 C 152,152 134,154 120,164 Z"/>
+                <path d="M 68,160 C 86,156 105,158 120,168 C 135,158 154,156 172,160"/>
+                <path d="M 88,144 C 98,143 107,145 114,150"/>
+                <path d="M 152,144 C 142,143 133,145 126,150"/>
+              </g>
+              <!-- Casquillo de Bombilla Dorado -->
+              <g fill="url(#wcGoldGradHeader)">
+                <rect x="110" y="119" width="20" height="3.5" rx="1.75"/>
+                <rect x="111.5" y="124" width="17" height="3.5" rx="1.75"/>
+                <rect x="113" y="129" width="14" height="3.5" rx="1.75"/>
+                <path d="M 116,134 L 124,134 L 120,141 Z"/>
+              </g>
+              <!-- Cerebro Izquierdo (Orgánico Dorado) -->
+              <g fill="none" stroke="url(#wcGoldGradHeader)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 117,60 C 106,58 98,64 97,72 C 90,74 87,82 90,89 C 86,96 89,105 96,108 C 98,114 105,117 113,116 L 117,116 Z"/>
+                <path d="M 116,71 C 109,70 105,75 107,80 C 101,81 99,87 104,90"/>
+                <path d="M 116,86 C 109,87 107,93 112,96 C 106,98 104,104 110,107"/>
+                <path d="M 97,77 C 101,78 102,83 98,86"/>
+                <path d="M 95,95 C 100,95 102,100 98,103"/>
+              </g>
+              <!-- Cerebro Derecho (Circuitos Azul Real) -->
+              <g fill="none" stroke="#13438E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 123,60 L 135,60 L 143,68 L 143,76 L 149,82 L 149,96 L 142,103 L 142,111 L 134,116 L 123,116 Z"/>
+                <polyline points="123,70 132,70 136,74 136,82"/>
+                <polyline points="123,84 130,84 134,88 134,98 128,104"/>
+                <polyline points="123,97 128,97 128,109"/>
+                <!-- Conexiones externas -->
+                <polyline points="143,68 153,68 153,58"/>
+                <line x1="143" y1="75" x2="162" y2="75"/>
+                <polyline points="149,85 162,85 167,80"/>
+                <polyline points="149,93 164,93 170,99"/>
+                <polyline points="142,104 156,104 161,109"/>
+                <line x1="138" y1="114" x2="152" y2="114"/>
+              </g>
+              <g fill="#13438E">
+                <circle cx="136" cy="82" r="2"/>
+                <circle cx="128" cy="104" r="2"/>
+                <circle cx="153" cy="58" r="2.5"/>
+                <circle cx="162" cy="75" r="2.5"/>
+                <circle cx="167" cy="80" r="2.5"/>
+                <circle cx="170" cy="99" r="2.5"/>
+                <circle cx="161" cy="109" r="2.5"/>
+                <circle cx="152" cy="114" r="2.5"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-lg sm:text-xl tracking-tight text-white">Wisdom Corner Academy</h1>
+              <span class="hidden sm:inline-block text-[11px] uppercase tracking-wider font-semibold bg-wisdom-gold/20 text-wisdom-gold border border-wisdom-gold/40 px-2 py-0.5 rounded-full">Acceso Libre Total</span>
+            </div>
+            <p class="text-xs text-slate-300">Dominio Total de Verbos Irregulares (Niveles 1 al 5)</p>
+          </div>
+        </div>
+
+        <!-- Racha, Progreso Global y Controles -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Racha -->
+          <div class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
+            <span class="text-base">🔥</span>
+            <div class="leading-tight">
+              <span class="text-[10px] uppercase text-slate-300 block font-semibold">Racha</span>
+              <span id="streak-counter" class="text-sm font-bold text-wisdom-gold">0 aciertos</span>
+            </div>
+          </div>
+
+          <!-- Progreso Global -->
+          <div class="flex-1 sm:flex-initial min-w-[165px] bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
+            <div class="flex justify-between items-center text-xs mb-1">
+              <span class="text-slate-200 font-medium">Progreso Global</span>
+              <span id="global-progress-text" class="font-bold text-wisdom-gold">0 / 50</span>
+            </div>
+            <div class="w-full bg-wisdom-navy/80 rounded-full h-2 overflow-hidden">
+              <div id="global-progress-bar" class="gold-gradient h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Botón Reiniciar Progreso -->
+          <button type="button" onclick="requestResetProgress()" class="text-xs bg-white/10 hover:bg-red-600/80 text-slate-200 hover:text-white border border-white/20 px-3 py-2 rounded-xl transition flex items-center gap-1.5 font-semibold" title="Reiniciar Progreso">
+            <span>🔄</span>
+            <span class="hidden sm:inline">Reiniciar</span>
+          </button>
+
+          <!-- Menú Modo Profesor -->
+          <div class="relative">
+            <button type="button" onclick="toggleTeacherMenu()" class="text-xs bg-white/10 hover:bg-white/20 text-slate-200 border border-white/20 px-2.5 py-2 rounded-xl transition flex items-center gap-1.5" title="Opciones de Docente">
+              <svg class="w-4 h-4 text-wisdom-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span class="hidden lg:inline font-medium">Modo Profesor</span>
+            </button>
+            <div id="teacher-menu" class="hidden absolute right-0 mt-2 w-64 bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-2 z-50">
+              <div class="px-3 py-1.5 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-400">Panel Docente</div>
+              <button type="button" onclick="teacherCompleteAllLevels()" class="w-full text-left px-3 py-2 text-xs font-medium hover:bg-amber-50 text-wisdom-navy rounded-lg flex items-center gap-2 mt-1">
+                <span>🏆</span> Simular 5 niveles completados (Ver Diploma)
+              </button>
+              <button type="button" onclick="requestResetProgress()" class="w-full text-left px-3 py-2 text-xs font-medium hover:bg-red-50 text-red-600 rounded-lg flex items-center gap-2">
+                <span>🔄</span> Reiniciar todo el progreso
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SELECTOR DE NIVELES -->
+  <section class="bg-white border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div id="level-selector-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 w-full">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA DE FASES DEL NIVEL -->
+  <section id="phase-stepper-bar" class="bg-slate-50 border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span id="current-level-badge" class="bg-wisdom-navy text-wisdom-gold text-xs font-bold px-2.5 py-1 rounded-lg">NIVEL 1</span>
+          <h2 id="current-level-title" class="text-sm sm:text-base font-bold text-wisdom-navy">Ruta de Dominio Garantizado</h2>
+        </div>
+        <span id="level-mastery-status" class="text-xs font-medium text-slate-500">Completa las 4 fases para dominar este nivel</span>
+      </div>
+      <div id="phase-steps-container" class="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREA PRINCIPAL DE TRABAJO -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Notificaciones Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+
+    <!-- Contenido Dinámico -->
+    <div id="app-content" class="animate-pop">
+      <!-- Renderizado dinámicamente por JS -->
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-wisdom-navy text-slate-400 text-xs py-4 border-t border-wisdom-blue mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p>© <span class="text-wisdom-gold font-semibold">Wisdom Corner Academy</span> — Método Wisdom Mastery Loop™</p>
+      <p>Entrenamiento de Memoria Activa y Consolidación Gramatical (50 Verbos Irregulares)</p>
+    </div>
+  </footer>
+
+  <!-- MODAL PERSONALIZADO -->
+  <div id="custom-modal" class="hidden fixed inset-0 bg-wisdom-navy/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 no-print">
+    <div id="custom-modal-box" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-wisdom-gold animate-pop">
+      <!-- Contenido dinámico -->
+    </div>
+  </div>
+
+<script>
+/**
+ * ============================================================================
+ * BASE DE DATOS OFICIAL DE LOS 50 VERBOS IRREGULARES (NIVELES 1 AL 5)
+ * ============================================================================
+ */
+const VERBS_DATA = [
+  // ==================== NIVEL 1 (1-10) ====================
+  {
+    id: 1, level: 1,
+    present: "Awake", past: "Awoke", participle: "Awoken", meaning: "Despertar",
+    acceptPresent: ["awake"], acceptPast: ["awoke"], acceptParticiple: ["awoken"],
+    distractors: ["Awaked", "Awaken", "Awoking"]
+  },
+  {
+    id: 2, level: 1,
+    present: "To be (is / are)", past: "Was / were", participle: "Been", meaning: "ser / estar",
+    acceptPresent: ["to be (is / are)", "to be (is/are)", "to be", "be", "is / are", "is/are"],
+    acceptPast: ["was / were", "was/were", "was were", "was, were"],
+    acceptParticiple: ["been"],
+    distractors: ["Beed", "Being", "Wased"]
+  },
+  {
+    id: 3, level: 1,
+    present: "Become", past: "Became", participle: "Become", meaning: "Convertirse en",
+    acceptPresent: ["become"], acceptPast: ["became"], acceptParticiple: ["become"],
+    distractors: ["Becomed", "Becoming", "Becamen"]
+  },
+  {
+    id: 4, level: 1,
+    present: "Begin", past: "Began", participle: "Begun", meaning: "Empezar",
+    acceptPresent: ["begin"], acceptPast: ["began"], acceptParticiple: ["begun"],
+    distractors: ["Begined", "Begen", "Begining"]
+  },
+  {
+    id: 5, level: 1,
+    present: "Bend", past: "Bent", participle: "Bent", meaning: "Doblar",
+    acceptPresent: ["bend"], acceptPast: ["bent"], acceptParticiple: ["bent"],
+    distractors: ["Bended", "Bentt", "Benden"]
+  },
+  {
+    id: 6, level: 1,
+    present: "Bite", past: "Bit", participle: "Bitten", meaning: "Morder",
+    acceptPresent: ["bite"], acceptPast: ["bit"], acceptParticiple: ["bitten"],
+    distractors: ["Bited", "Biten", "Bote"]
+  },
+  {
+    id: 7, level: 1,
+    present: "Bleed", past: "Bled", participle: "Bled", meaning: "Sangrar",
+    acceptPresent: ["bleed"], acceptPast: ["bled"], acceptParticiple: ["bled"],
+    distractors: ["Bleeded", "Bledd", "Bleden"]
+  },
+  {
+    id: 8, level: 1,
+    present: "Break", past: "Broke", participle: "Broken", meaning: "Romper",
+    acceptPresent: ["break"], acceptPast: ["broke"], acceptParticiple: ["broken"],
+    distractors: ["Breaked", "Braken", "Broked"]
+  },
+  {
+    id: 9, level: 1,
+    present: "Bring", past: "Brought", participle: "Brought", meaning: "Traer",
+    acceptPresent: ["bring"], acceptPast: ["brought"], acceptParticiple: ["brought"],
+    distractors: ["Bought", "Bringed", "Brang"]
+  },
+  {
+    id: 10, level: 1,
+    present: "Build", past: "Built", participle: "Built", meaning: "Construir",
+    acceptPresent: ["build"], acceptPast: ["built"], acceptParticiple: ["built"],
+    distractors: ["Builded", "Builted", "Bild"]
+  },
+
+  // ==================== NIVEL 2 (11-20) ====================
+  {
+    id: 11, level: 2,
+    present: "Burn", past: "Burnt", participle: "Burnt", meaning: "Quemar",
+    acceptPresent: ["burn"], acceptPast: ["burnt"], acceptParticiple: ["burnt"],
+    americanWarn: "burned",
+    distractors: ["Born", "Burnted", "Burnen"]
+  },
+  {
+    id: 12, level: 2,
+    present: "Buy", past: "Bought", participle: "Bought", meaning: "Comprar",
+    acceptPresent: ["buy"], acceptPast: ["bought"], acceptParticiple: ["bought"],
+    distractors: ["Brought", "Buyed", "Baught"]
+  },
+  {
+    id: 13, level: 2,
+    present: "Catch", past: "Caught", participle: "Caught", meaning: "Coger",
+    acceptPresent: ["catch"], acceptPast: ["caught"], acceptParticiple: ["caught"],
+    distractors: ["Catched", "Taught", "Cought"]
+  },
+  {
+    id: 14, level: 2,
+    present: "Choose", past: "Chose", participle: "Chosen", meaning: "Elegir",
+    acceptPresent: ["choose"], acceptPast: ["chose"], acceptParticiple: ["chosen"],
+    distractors: ["Choosed", "Choosen", "Chosed"]
+  },
+  {
+    id: 15, level: 2,
+    present: "Come", past: "Came", participle: "Come", meaning: "Venir",
+    acceptPresent: ["come"], acceptPast: ["came"], acceptParticiple: ["come"],
+    distractors: ["Comed", "Coming", "Camen"]
+  },
+  {
+    id: 16, level: 2,
+    present: "Cost", past: "Cost", participle: "Cost", meaning: "Costar",
+    acceptPresent: ["cost"], acceptPast: ["cost"], acceptParticiple: ["cost"],
+    distractors: ["Costed", "Cast", "Costen"]
+  },
+  {
+    id: 17, level: 2,
+    present: "Cut", past: "Cut", participle: "Cut", meaning: "Cortar",
+    acceptPresent: ["cut"], acceptPast: ["cut"], acceptParticiple: ["cut"],
+    distractors: ["Cutted", "Caught", "Cuten"]
+  },
+  {
+    id: 18, level: 2,
+    present: "Do", past: "Did", participle: "Done", meaning: "Hacer",
+    acceptPresent: ["do"], acceptPast: ["did"], acceptParticiple: ["done"],
+    distractors: ["Doed", "Dided", "Doned"]
+  },
+  {
+    id: 19, level: 2,
+    present: "Dig", past: "Dug", participle: "Dug", meaning: "Excavar",
+    acceptPresent: ["dig"], acceptPast: ["dug"], acceptParticiple: ["dug"],
+    distractors: ["Digged", "Dugen", "Dag"]
+  },
+  {
+    id: 20, level: 2,
+    present: "Draw", past: "Drew", participle: "Drawn", meaning: "Dibujar",
+    acceptPresent: ["draw"], acceptPast: ["drew"], acceptParticiple: ["drawn"],
+    distractors: ["Drawed", "Drown", "Drewed"]
+  },
+
+  // ==================== NIVEL 3 (21-30) ====================
+  {
+    id: 21, level: 3,
+    present: "Dream", past: "Dreamt", participle: "Dreamt", meaning: "Soñar",
+    acceptPresent: ["dream"], acceptPast: ["dreamt"], acceptParticiple: ["dreamt"],
+    americanWarn: "dreamed",
+    distractors: ["Drank", "Dreamten", "Dremt"]
+  },
+  {
+    id: 22, level: 3,
+    present: "Drive", past: "Drove", participle: "Driven", meaning: "Conducir",
+    acceptPresent: ["drive"], acceptPast: ["drove"], acceptParticiple: ["driven"],
+    distractors: ["Drived", "Draven", "Droved"]
+  },
+  {
+    id: 23, level: 3,
+    present: "Drink", past: "Drank", participle: "Drunk", meaning: "Beber",
+    acceptPresent: ["drink"], acceptPast: ["drank"], acceptParticiple: ["drunk"],
+    distractors: ["Drinked", "Dranken", "Dronk"]
+  },
+  {
+    id: 24, level: 3,
+    present: "Eat", past: "Ate", participle: "Eaten", meaning: "Comer",
+    acceptPresent: ["eat"], acceptPast: ["ate"], acceptParticiple: ["eaten"],
+    distractors: ["Eated", "Aten", "Eted"]
+  },
+  {
+    id: 25, level: 3,
+    present: "Fall", past: "Fell", participle: "Fallen", meaning: "Caer",
+    acceptPresent: ["fall"], acceptPast: ["fell"], acceptParticiple: ["fallen"],
+    distractors: ["Felt", "Falled", "Fellen"]
+  },
+  {
+    id: 26, level: 3,
+    present: "Feed", past: "Fed", participle: "Fed", meaning: "Alimentar",
+    acceptPresent: ["feed"], acceptPast: ["fed"], acceptParticiple: ["fed"],
+    distractors: ["Feeded", "Feden", "Fad"]
+  },
+  {
+    id: 27, level: 3,
+    present: "Feel", past: "Felt", participle: "Felt", meaning: "Sentir",
+    acceptPresent: ["feel"], acceptPast: ["felt"], acceptParticiple: ["felt"],
+    distractors: ["Fell", "Feeled", "Felten"]
+  },
+  {
+    id: 28, level: 3,
+    present: "Fight", past: "Fought", participle: "Fought", meaning: "Luchar",
+    acceptPresent: ["fight"], acceptPast: ["fought"], acceptParticiple: ["fought"],
+    distractors: ["Fighted", "Found", "Faught"]
+  },
+  {
+    id: 29, level: 3,
+    present: "Find", past: "Found", participle: "Found", meaning: "Encontrar",
+    acceptPresent: ["find"], acceptPast: ["found"], acceptParticiple: ["found"],
+    distractors: ["Finded", "Fought", "Founded"]
+  },
+  {
+    id: 30, level: 3,
+    present: "Fly", past: "Flew", participle: "Flown", meaning: "Volar",
+    acceptPresent: ["fly"], acceptPast: ["flew"], acceptParticiple: ["flown"],
+    distractors: ["Flied", "Flewn", "Flen"]
+  },
+
+  // ==================== NIVEL 4 (31-40) ====================
+  {
+    id: 31, level: 4,
+    present: "Forbid", past: "Forbade", participle: "Forbidden", meaning: "Prohibir",
+    acceptPresent: ["forbid"], acceptPast: ["forbade"], acceptParticiple: ["forbidden"],
+    distractors: ["Forbidded", "Forbad", "Forbiden"]
+  },
+  {
+    id: 32, level: 4,
+    present: "Forget", past: "Forgot", participle: "Forgotten", meaning: "Olvidar",
+    acceptPresent: ["forget"], acceptPast: ["forgot"], acceptParticiple: ["forgotten"],
+    distractors: ["Forgetted", "Forgoten", "Forgat"]
+  },
+  {
+    id: 33, level: 4,
+    present: "Forgive", past: "Forgave", participle: "Forgiven", meaning: "Perdonar",
+    acceptPresent: ["forgive"], acceptPast: ["forgave"], acceptParticiple: ["forgiven"],
+    distractors: ["Forgived", "Forgaven", "Forgive"]
+  },
+  {
+    id: 34, level: 4,
+    present: "Freeze", past: "Froze", participle: "Frozen", meaning: "Congelar",
+    acceptPresent: ["freeze"], acceptPast: ["froze"], acceptParticiple: ["frozen"],
+    distractors: ["Freezed", "Frosen", "Frozed"]
+  },
+  {
+    id: 35, level: 4,
+    present: "Get", past: "Got", participle: "Got/Gotten", meaning: "Recibir",
+    acceptPresent: ["get"], acceptPast: ["got"], acceptParticiple: ["got/gotten", "got / gotten", "got", "gotten"],
+    distractors: ["Getted", "Goten", "Gated"]
+  },
+  {
+    id: 36, level: 4,
+    present: "Give", past: "Gave", participle: "Given", meaning: "Dar",
+    acceptPresent: ["give"], acceptPast: ["gave"], acceptParticiple: ["given"],
+    distractors: ["Gived", "Gaven", "Gaved"]
+  },
+  {
+    id: 37, level: 4,
+    present: "Go", past: "Went", participle: "Gone", meaning: "Ir",
+    acceptPresent: ["go"], acceptPast: ["went"], acceptParticiple: ["gone"],
+    distractors: ["Goed", "Wented", "Goned"]
+  },
+  {
+    id: 38, level: 4,
+    present: "Grow", past: "Grew", participle: "Grown", meaning: "Crecer",
+    acceptPresent: ["grow"], acceptPast: ["grew"], acceptParticiple: ["grown"],
+    distractors: ["Growed", "Grewn", "Grawn"]
+  },
+  {
+    id: 39, level: 4,
+    present: "Hang", past: "Hung", participle: "Hung", meaning: "Colgar",
+    acceptPresent: ["hang"], acceptPast: ["hung"], acceptParticiple: ["hung"],
+    distractors: ["Hanged", "Hungen", "Hang"]
+  },
+  {
+    id: 40, level: 4,
+    present: "Have", past: "Had", participle: "Had", meaning: "Tener",
+    acceptPresent: ["have"], acceptPast: ["had"], acceptParticiple: ["had"],
+    distractors: ["Haved", "Has", "Haden"]
+  },
+
+  // ==================== NIVEL 5 (41-50) ====================
+  {
+    id: 41, level: 5,
+    present: "Hear", past: "Heard", participle: "Heard", meaning: "Oír",
+    acceptPresent: ["hear"], acceptPast: ["heard"], acceptParticiple: ["heard"],
+    distractors: ["Heared", "Hearden", "Herd"]
+  },
+  {
+    id: 42, level: 5,
+    present: "Hide", past: "Hid", participle: "Hidden", meaning: "Esconder",
+    acceptPresent: ["hide"], acceptPast: ["hid"], acceptParticiple: ["hidden"],
+    distractors: ["Hided", "Hiden", "Hidded"]
+  },
+  {
+    id: 43, level: 5,
+    present: "Hit", past: "Hit", participle: "Hit", meaning: "Golpear",
+    acceptPresent: ["hit"], acceptPast: ["hit"], acceptParticiple: ["hit"],
+    distractors: ["Hitted", "Hid", "Hitten"]
+  },
+  {
+    id: 44, level: 5,
+    present: "Hold", past: "Held", participle: "Held", meaning: "Agarrar",
+    acceptPresent: ["hold"], acceptPast: ["held"], acceptParticiple: ["held"],
+    distractors: ["Holded", "Helden", "Hald"]
+  },
+  {
+    id: 45, level: 5,
+    present: "Hurt", past: "Hurt", participle: "Hurt", meaning: "Herir",
+    acceptPresent: ["hurt"], acceptPast: ["hurt"], acceptParticiple: ["hurt"],
+    distractors: ["Hurted", "Heard", "Hurten"]
+  },
+  {
+    id: 46, level: 5,
+    present: "Keep", past: "Kept", participle: "Kept", meaning: "Conservar",
+    acceptPresent: ["keep"], acceptPast: ["kept"], acceptParticiple: ["kept"],
+    distractors: ["Keeped", "Slept", "Kepten"]
+  },
+  {
+    id: 47, level: 5,
+    present: "Know", past: "Knew", participle: "Known", meaning: "Saber",
+    acceptPresent: ["know"], acceptPast: ["knew"], acceptParticiple: ["known"],
+    distractors: ["Knowed", "Knewn", "Knon"]
+  },
+  {
+    id: 48, level: 5,
+    present: "Lay", past: "Laid", participle: "Laid", meaning: "Extender/Tumbar",
+    acceptPresent: ["lay"], acceptPast: ["laid"], acceptParticiple: ["laid"],
+    distractors: ["Lied", "Lain", "Layed"]
+  },
+  {
+    id: 49, level: 5,
+    present: "Lead", past: "Led", participle: "Led", meaning: "Guiar",
+    acceptPresent: ["lead"], acceptPast: ["led"], acceptParticiple: ["led"],
+    distractors: ["Leaded", "Leden", "Lad"]
+  },
+  {
+    id: 50, level: 5,
+    present: "Learn", past: "Learnt", participle: "Learnt", meaning: "Aprender",
+    acceptPresent: ["learn"], acceptPast: ["learnt"], acceptParticiple: ["learnt"],
+    americanWarn: "learned",
+    distractors: ["Lent", "Learnten", "Lernt"]
+  }
+];
+
+/**
+ * ============================================================================
+ * ESTADO DE LA APLICACIÓN Y PERSISTENCIA EN LOCALSTORAGE
+ * ============================================================================
+ */
+const STORAGE_KEY = 'wisdom_corner_verbs_mastery_v2';
+
+const defaultState = {
+  studentName: '',
+  currentLevel: 1, // 1..5 o 6 (Gran Reto Final)
+  currentPhase: 1, // 1..4
+  streak: 0,
+  bestStreak: 0,
+  totalAttempts: 0,
+  correctAttempts: 0,
+  startTime: Date.now(),
+  finalCompleted: false,
+  finalStats: null,
+  levels: {
+    1: { unlocked: true, phaseCompleted: [false, false, false, false], mastered: false, studiedVerbs: [] },
+    2: { unlocked: true, phaseCompleted: [false, false, false, false], mastered: false, studiedVerbs: [] },
+    3: { unlocked: true, phaseCompleted: [false, false, false, false], mastered: false, studiedVerbs: [] },
+    4: { unlocked: true, phaseCompleted: [false, false, false, false], mastered: false, studiedVerbs: [] },
+    5: { unlocked: true, phaseCompleted: [false, false, false, false], mastered: false, studiedVerbs: [] }
+  }
+};
+
+let appState = loadState();
+
+let sessionState = {
+  // Fase 1
+  hidePast: false,
+  hideParticiple: false,
+  hideMeaning: false,
+
+  // Fase 2
+  p2SubRound: 'A', // 'A' = Parejas, 'B' = Cazador de Trampas
+  p2SelectedLeft: null,
+  p2SelectedRight: null,
+  p2MatchedIds: [],
+  p2LeftOrder: [],
+  p2RightOrder: [],
+  p2Queue: [],
+  p2CurrentQ: null,
+  p2Answered: false,
+
+  // Fase 3
+  p3SubStage: 1, // 1 = Guiada (Present visible), 2 = Blind Recall (Solo significado)
+  p3MasteryMap: {},
+  p3Queue: [],
+  p3NeedsCorrection: false,
+  p3LastErrors: {},
+
+  // Fase 4
+  p4Stage: 'exam', // 'exam' -> 'recovery'
+  p4Queue: [],
+  p4MissedIds: [],
+  p4Answered: false,
+  p4LastResult: null,
+
+  // Reto Final 50/50
+  finalQueue: [],
+  finalCompletedCount: 0,
+  finalMistakes: 0,
+  finalStartTime: null,
+  finalAnswered: false,
+  finalLastResult: null
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const merged = { ...defaultState, ...parsed };
+      for (let l = 1; l <= 5; l++) {
+        if (!merged.levels[l]) {
+          merged.levels[l] = { unlocked: true, phaseCompleted: [false, false, false, false], mastered: false, studiedVerbs: [] };
+        }
+        merged.levels[l].unlocked = true;
+      }
+      return merged;
+    }
+  } catch (e) {
+    console.warn("No se pudo cargar el progreso:", e);
+  }
+  return JSON.parse(JSON.stringify(defaultState));
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {
+    console.warn("No se pudo guardar el progreso:", e);
+  }
+  updateHeaderUI();
+}
+
+/**
+ * ============================================================================
+ * SÍNTESIS DE VOZ (WEB SPEECH API)
+ * ============================================================================
+ */
+let preferredVoice = null;
+
+function initVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  preferredVoice =
+    voices.find(v => v.lang === 'en-GB' && v.name.includes('Google')) ||
+    voices.find(v => v.lang === 'en-GB') ||
+    voices.find(v => v.lang.startsWith('en-')) ||
+    null;
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = initVoices;
+  initVoices();
+}
+
+function cleanTextForSpeech(text) {
+  return String(text || '')
+    .replace(/To be \(is \/ are\)/i, 'to be, is, are')
+    .replace(/Was \/ were/i, 'was, were')
+    .replace(/Got\/Gotten/i, 'got, gotten')
+    .replace(/\//g, ', ');
+}
+
+function speakText(text, rate = 0.9) {
+  if (!('speechSynthesis' in window)) {
+    showToast("Tu navegador no soporta audio de pronunciación.", "warning");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(cleanTextForSpeech(text));
+  utter.lang = 'en-GB';
+  if (preferredVoice) utter.voice = preferredVoice;
+  utter.rate = rate;
+  window.speechSynthesis.speak(utter);
+}
+
+function speakVerbForms(verb) {
+  const fullPhrase = `${cleanTextForSpeech(verb.present)} ... ${cleanTextForSpeech(verb.past)} ... ${cleanTextForSpeech(verb.participle)}`;
+  speakText(fullPhrase, 0.88);
+}
+
+function speakVerbById(id) {
+  const verb = VERBS_DATA.find(v => v.id === id);
+  if (verb) speakVerbForms(verb);
+}
+
+/**
+ * ============================================================================
+ * UTILIDADES Y VALIDACIÓN ESTRICTA DE RESPUESTAS
+ * ============================================================================
+ */
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getLevelVerbs(level) {
+  return VERBS_DATA.filter(v => v.level === level);
+}
+
+function normalizeInput(str) {
+  return String(str || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s*\/\s*/g, '/')
+    .replace(/\s+/g, ' ');
+}
+
+function validateVerbField(verb, field, userValue) {
+  const norm = normalizeInput(userValue);
+  if (!norm) return { valid: false, isAmerican: false };
+
+  if ((field === 'past' || field === 'participle') && verb.americanWarn && norm === verb.americanWarn) {
+    return { valid: false, isAmerican: true };
+  }
+
+  let acceptedList = [];
+  if (field === 'present') acceptedList = verb.acceptPresent;
+  if (field === 'past') acceptedList = verb.acceptPast;
+  if (field === 'participle') acceptedList = verb.acceptParticiple;
+
+  const isValid = acceptedList.some(acc => normalizeInput(acc) === norm);
+  return { valid: isValid, isAmerican: false };
+}
+
+function recordAttempt(isCorrect) {
+  appState.totalAttempts++;
+  if (isCorrect) {
+    appState.correctAttempts++;
+    appState.streak++;
+    if (appState.streak > appState.bestStreak) {
+      appState.bestStreak = appState.streak;
+    }
+  } else {
+    appState.streak = 0;
+  }
+  saveState();
+}
+
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+  const toast = document.createElement('div');
+  const colors = {
+    success: 'bg-emerald-600 text-white border-emerald-400',
+    error: 'bg-red-600 text-white border-red-400',
+    warning: 'bg-amber-500 text-wisdom-navy border-amber-300',
+    info: 'bg-wisdom-navy text-white border-wisdom-gold'
+  };
+  toast.className = `${colors[type] || colors.info} pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold animate-pop flex items-center justify-between gap-2`;
+  toast.innerHTML = `<span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+function openModal(htmlContent) {
+  const modal = document.getElementById('custom-modal');
+  const box = document.getElementById('custom-modal-box');
+  box.innerHTML = htmlContent;
+  modal.classList.remove('hidden');
+}
+
+function closeModal() {
+  const modal = document.getElementById('custom-modal');
+  modal.classList.add('hidden');
+}
+
+/**
+ * ============================================================================
+ * ACTUALIZACIÓN DE CABECERA Y NAVEGACIÓN
+ * ============================================================================
+ */
+function updateHeaderUI() {
+  const streakEl = document.getElementById('streak-counter');
+  if (streakEl) streakEl.textContent = `${appState.streak} acierto${appState.streak === 1 ? '' : 's'}`;
+
+  let masteredVerbsCount = 0;
+  for (let l = 1; l <= 5; l++) {
+    if (appState.levels[l].mastered) {
+      masteredVerbsCount += 10;
+    } else {
+      const phasesDone = appState.levels[l].phaseCompleted.filter(Boolean).length;
+      masteredVerbsCount += Math.round((phasesDone / 4) * 10);
+    }
+  }
+  masteredVerbsCount = Math.min(50, masteredVerbsCount);
+
+  const progText = document.getElementById('global-progress-text');
+  const progBar = document.getElementById('global-progress-bar');
+  if (progText) progText.textContent = `${masteredVerbsCount} / 50`;
+  if (progBar) progBar.style.width = `${(masteredVerbsCount / 50) * 100}%`;
+}
+
+function renderLevelSelector() {
+  const container = document.getElementById('level-selector-container');
+  if (!container) return;
+
+  let html = '';
+  for (let l = 1; l <= 5; l++) {
+    const lvlData = appState.levels[l];
+    const isActive = appState.currentLevel === l;
+    const isMastered = lvlData.mastered;
+    const completedPhases = lvlData.phaseCompleted.filter(Boolean).length;
+
+    let btnClass = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-wisdom-navy';
+    if (isActive) {
+      btnClass = 'navy-gradient text-white border-wisdom-gold ring-2 ring-wisdom-gold/50 shadow-md';
+    } else if (isMastered) {
+      btnClass = 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900';
+    }
+
+    html += `
+      <button type="button" onclick="selectLevel(${l})" class="p-3 rounded-xl border-2 text-left transition flex flex-col justify-between ${btnClass}">
+        <div class="flex items-center justify-between w-full mb-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider ${isActive ? 'text-wisdom-gold' : 'text-wisdom-blue'}">Nivel ${l}</span>
+          <span class="text-sm">${isMastered ? '🏅' : '🔓'}</span>
+        </div>
+        <div class="text-[11px] font-medium ${isActive ? 'text-slate-200' : 'text-slate-500'}">
+          ${isMastered ? 'Dominado (10/10)' : `${completedPhases}/4 fases`}
+        </div>
+      </button>
+    `;
+  }
+
+  // Botón Gran Reto Final 50/50
+  const isFinalActive = appState.currentLevel === 6;
+  let finalClass = 'bg-amber-50 hover:bg-amber-100 border-amber-300 text-wisdom-navy';
+  if (isFinalActive) {
+    finalClass = 'gold-gradient text-wisdom-navy border-wisdom-navy ring-2 ring-wisdom-navy/30 shadow-md';
+  } else if (appState.finalCompleted) {
+    finalClass = 'bg-emerald-600 text-white border-emerald-400 shadow-sm';
+  }
+
+  html += `
+    <button type="button" onclick="selectLevel(6)" class="p-3 rounded-xl border-2 text-left transition flex flex-col justify-between ${finalClass}">
+      <div class="flex items-center justify-between w-full mb-1">
+        <span class="text-xs font-extrabold uppercase tracking-wider">Reto Final</span>
+        <span class="text-sm">${appState.finalCompleted ? '🎓' : '🏆'}</span>
+      </div>
+      <div class="text-[11px] font-bold">
+        ${appState.finalCompleted ? 'Ver Diploma 50/50' : 'Examen 50 Verbos'}
+      </div>
+    </button>
+  `;
+
+  container.innerHTML = html;
+}
+
+function renderPhaseStepper() {
+  const bar = document.getElementById('phase-stepper-bar');
+  if (!bar) return;
+
+  if (appState.currentLevel === 6) {
+    bar.classList.add('hidden');
+    return;
+  }
+  bar.classList.remove('hidden');
+
+  const lvl = appState.currentLevel;
+  const lvlData = appState.levels[lvl];
+
+  document.getElementById('current-level-badge').textContent = `NIVEL ${lvl}`;
+  document.getElementById('current-level-title').textContent = `Ruta de Dominio — Verbos ${(lvl - 1) * 10 + 1} al ${lvl * 10}`;
+  document.getElementById('level-mastery-status').textContent = lvlData.mastered
+    ? '🏅 ¡Nivel Dominado al 100%!'
+    : 'Acceso libre a todas las fases • Completa las 4 para dominar el nivel';
+
+  const phases = [
+    { num: 1, title: '1. Estudio Activo', desc: 'Tabla y Audio' },
+    { num: 2, title: '2. Parejas y Trampas', desc: 'Discriminación' },
+    { num: 3, title: '3. Escritura Espaciada', desc: 'Memoria Activa' },
+    { num: 4, title: '4. Prueba de Fuego', desc: 'Las 3 Formas' }
+  ];
+
+  const container = document.getElementById('phase-steps-container');
+  container.innerHTML = phases.map(p => {
+    const isCurrent = appState.currentPhase === p.num;
+    const isDone = lvlData.phaseCompleted[p.num - 1];
+
+    let cls = 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700';
+    if (isCurrent) {
+      cls = 'bg-wisdom-navy text-white border-wisdom-gold shadow-sm';
+    } else if (isDone) {
+      cls = 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900';
+    }
+
+    return `
+      <button type="button" onclick="selectPhase(${p.num})" class="px-3 py-2 rounded-xl border text-left transition flex items-center justify-between ${cls}">
+        <div>
+          <div class="text-xs font-bold ${isCurrent ? 'text-wisdom-gold' : ''}">${p.title}</div>
+          <div class="text-[11px] ${isCurrent ? 'text-slate-300' : 'text-slate-500'}">${p.desc}</div>
+        </div>
+        <span class="text-sm">${isDone ? '✅' : (isCurrent ? '▶️' : '⚪')}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectLevel(level) {
+  appState.currentLevel = level;
+  if (level >= 1 && level <= 5) {
+    appState.currentPhase = 1;
+  }
+  saveState();
+  renderAll();
+}
+
+function selectPhase(phase) {
+  appState.currentPhase = phase;
+  saveState();
+  renderAll();
+}
+
+function completePhase(level, phaseNum) {
+  appState.levels[level].phaseCompleted[phaseNum - 1] = true;
+  saveState();
+  renderPhaseStepper();
+}
+
+function completeLevelMastery(level) {
+  appState.levels[level].phaseCompleted = [true, true, true, true];
+  appState.levels[level].mastered = true;
+  saveState();
+  renderLevelSelector();
+  renderPhaseStepper();
+
+  const nextLevel = level < 5 ? level + 1 : 6;
+  const nextLabel = level < 5 ? `Continuar al Nivel ${nextLevel} →` : 'Ir al Gran Reto Final 50/50 🏆';
+
+  openModal(`
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-2xl gold-gradient flex items-center justify-center text-3xl mx-auto mb-4 shadow-md">🏅</div>
+      <h3 class="text-2xl font-extrabold text-wisdom-navy mb-2">¡Nivel ${level} Dominado (10/10)!</h3>
+      <p class="text-sm text-slate-600 mb-6">
+        Has superado las 4 fases de consolidación y demostrado que dominas las 3 formas de los 10 verbos de este nivel.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50">
+          Quedarme aquí
+        </button>
+        <button type="button" onclick="closeModal(); selectLevel(${nextLevel});" class="px-5 py-2.5 rounded-xl gold-gradient text-wisdom-navy font-extrabold text-xs shadow-md hover:brightness-105">
+          ${nextLabel}
+        </button>
+      </div>
+    </div>
+  `);
+}
+
+/**
+ * ============================================================================
+ * FASE 1: ESTUDIO ACTIVO Y PRONUNCIACIÓN
+ * ============================================================================
+ */
+function renderPhase1() {
+  const lvl = appState.currentLevel;
+  const verbs = getLevelVerbs(lvl);
+  const studied = appState.levels[lvl].studiedVerbs || [];
+
+  const container = document.getElementById('app-content');
+  container.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="navy-gradient text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-wisdom-gold mb-1">Fase 1 de 4 • Estudio Activo y Pronunciación</span>
+          <h3 class="text-xl sm:text-2xl font-bold">Tabla Oficial — Nivel ${lvl}</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Escucha la pronunciación en inglés y oculta columnas para poner a prueba tu memoria antes de jugar.
+          </p>
+        </div>
+
+        <!-- Botones Ocultar Columnas -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="toggleStudyColumn('hidePast')" class="px-3 py-2 rounded-xl text-xs font-bold border transition ${sessionState.hidePast ? 'bg-wisdom-gold text-wisdom-navy border-wisdom-gold' : 'bg-white/10 text-white border-white/20 hover:bg-white/20'}">
+            ${sessionState.hidePast ? '👁️ Mostrar Past' : '🙈 Ocultar Past'}
+          </button>
+          <button type="button" onclick="toggleStudyColumn('hideParticiple')" class="px-3 py-2 rounded-xl text-xs font-bold border transition ${sessionState.hideParticiple ? 'bg-wisdom-gold text-wisdom-navy border-wisdom-gold' : 'bg-white/10 text-white border-white/20 hover:bg-white/20'}">
+            ${sessionState.hideParticiple ? '👁️ Mostrar Participle' : '🙈 Ocultar Participle'}
+          </button>
+          <button type="button" onclick="toggleStudyColumn('hideMeaning')" class="px-3 py-2 rounded-xl text-xs font-bold border transition ${sessionState.hideMeaning ? 'bg-wisdom-gold text-wisdom-navy border-wisdom-gold' : 'bg-white/10 text-white border-white/20 hover:bg-white/20'}">
+            ${sessionState.hideMeaning ? '👁️ Mostrar Significado' : '🙈 Ocultar Significado'}
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabla de Verbos -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200 text-xs font-extrabold uppercase tracking-wider text-wisdom-navy">
+              <th class="py-3.5 px-4">Present</th>
+              <th class="py-3.5 px-4">Past</th>
+              <th class="py-3.5 px-4">Participle</th>
+              <th class="py-3.5 px-4">Meaning</th>
+              <th class="py-3.5 px-4 text-center">Audio</th>
+              <th class="py-3.5 px-4 text-center">Dominio</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            ${verbs.map(v => {
+              const isStudied = studied.includes(v.id);
+              return `
+                <tr class="hover:bg-slate-50 transition ${isStudied ? 'bg-emerald-50/40' : ''}">
+                  <td class="py-3.5 px-4 font-bold text-wisdom-navy">
+                    <div class="flex items-center gap-2">
+                      <span>${v.present}</span>
+                      <button type="button" onclick='speakText(${JSON.stringify(v.present)})' class="text-slate-400 hover:text-wisdom-blue text-xs" title="Escuchar Present">🔊</button>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-slate-700">
+                    ${sessionState.hidePast
+                      ? `<button type="button" onclick="revealSingleCell(this, '${v.past}')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-bold">Tap para ver</button>`
+                      : `<div class="flex items-center gap-2"><span>${v.past}</span><button type="button" onclick='speakText(${JSON.stringify(v.past)})' class="text-slate-400 hover:text-wisdom-blue text-xs">🔊</button></div>`
+                    }
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-slate-700">
+                    ${sessionState.hideParticiple
+                      ? `<button type="button" onclick="revealSingleCell(this, '${v.participle}')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-bold">Tap para ver</button>`
+                      : `<div class="flex items-center gap-2"><span>${v.participle}</span><button type="button" onclick='speakText(${JSON.stringify(v.participle)})' class="text-slate-400 hover:text-wisdom-blue text-xs">🔊</button></div>`
+                    }
+                  </td>
+                  <td class="py-3.5 px-4 font-medium text-wisdom-blue">
+                    ${sessionState.hideMeaning
+                      ? `<button type="button" onclick="revealSingleCell(this, '${v.meaning}')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-bold">Tap para ver</button>`
+                      : v.meaning
+                    }
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <button type="button" onclick="speakVerbById(${v.id})" class="px-3 py-1.5 rounded-xl bg-wisdom-navy hover:bg-wisdom-blue text-wisdom-gold text-xs font-bold transition shadow-sm">
+                      🔊 3 formas
+                    </button>
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <button type="button" onclick="toggleVerbStudied(${v.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isStudied ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-300 hover:border-wisdom-blue'}">
+                      ${isStudied ? '✅ Estudiado' : 'Marcar listo'}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pie de Fase 1 -->
+      <div class="p-5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-xs text-slate-600 font-medium">
+          Marcados como estudiados: <strong class="text-wisdom-navy">${studied.length} / 10</strong>
+        </div>
+        <button type="button" onclick="finishPhase1()" class="w-full sm:w-auto px-6 py-3 rounded-xl gold-gradient text-wisdom-navy font-extrabold text-sm shadow-md hover:brightness-105 transition">
+          Continuar a Fase 2: Parejas y Trampas →
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function toggleStudyColumn(key) {
+  sessionState[key] = !sessionState[key];
+  renderPhase1();
+}
+
+function revealSingleCell(btn, value) {
+  btn.outerHTML = `<span class="font-bold text-wisdom-navy animate-pop">${value}</span>`;
+}
+
+function toggleVerbStudied(verbId) {
+  const lvl = appState.currentLevel;
+  const list = appState.levels[lvl].studiedVerbs;
+  const idx = list.indexOf(verbId);
+  if (idx === -1) {
+    list.push(verbId);
+  } else {
+    list.splice(idx, 1);
+  }
+  saveState();
+  renderPhase1();
+}
+
+function finishPhase1() {
+  const lvl = appState.currentLevel;
+  appState.levels[lvl].studiedVerbs = getLevelVerbs(lvl).map(v => v.id);
+  completePhase(lvl, 1);
+  selectPhase(2);
+}
+
+/**
+ * ============================================================================
+ * FASE 2: DISCRIMINACIÓN VISUAL (RONDA A: PAREJAS + RONDA B: TRAMPAS)
+ * ============================================================================
+ */
+function initPhase2() {
+  const verbs = getLevelVerbs(appState.currentLevel);
+  sessionState.p2SubRound = 'A';
+  sessionState.p2SelectedLeft = null;
+  sessionState.p2SelectedRight = null;
+  sessionState.p2MatchedIds = [];
+  sessionState.p2LeftOrder = shuffleArray(verbs);
+  sessionState.p2RightOrder = shuffleArray(verbs);
+  sessionState.p2Queue = [];
+  sessionState.p2CurrentQ = null;
+  sessionState.p2Answered = false;
+  renderPhase2();
+}
+
+function renderPhase2() {
+  if (sessionState.p2SubRound === 'A') {
+    renderPhase2RoundA();
+  } else {
+    renderPhase2RoundB();
+  }
+}
+
+function renderPhase2RoundA() {
+  const lvl = appState.currentLevel;
+  const container = document.getElementById('app-content');
+
+  container.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden max-w-5xl mx-auto">
+      <div class="navy-gradient text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-wisdom-gold mb-1">Fase 2 de 4 • Ronda A: Parejas Relámpago</span>
+          <h3 class="text-xl sm:text-2xl font-bold">Conecta Presente con Significado — Nivel ${lvl}</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Selecciona un verbo en inglés a la izquierda y su significado correcto en español a la derecha.
+          </p>
+        </div>
+        <div class="bg-white/15 border border-white/25 px-4 py-2 rounded-xl text-center shrink-0">
+          <span class="text-[11px] uppercase text-slate-200 block">Emparejados</span>
+          <span class="text-lg font-extrabold text-wisdom-gold">${sessionState.p2MatchedIds.length} / 10</span>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Columna Izquierda: Inglés -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">1. Verbo en Inglés (Present)</div>
+            ${sessionState.p2LeftOrder.map(v => {
+              const isMatched = sessionState.p2MatchedIds.includes(v.id);
+              const isSelected = sessionState.p2SelectedLeft === v.id;
+              let cls = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-wisdom-navy';
+              if (isMatched) cls = 'bg-emerald-50 border-emerald-400 text-emerald-800 opacity-60 cursor-default';
+              else if (isSelected) cls = 'bg-wisdom-navy text-wisdom-gold border-wisdom-gold ring-2 ring-wisdom-gold/40 shadow-md';
+
+              return `
+                <button type="button" id="p2-left-${v.id}" ${isMatched ? 'disabled' : ''} onclick="selectP2Left(${v.id})"
+                  class="w-full p-3.5 rounded-xl border-2 font-bold text-sm text-left transition flex items-center justify-between ${cls}">
+                  <span>${v.present}</span>
+                  <span>${isMatched ? '✅' : '🔊'}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Columna Derecha: Español -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">2. Significado en Español</div>
+            ${sessionState.p2RightOrder.map(v => {
+              const isMatched = sessionState.p2MatchedIds.includes(v.id);
+              const isSelected = sessionState.p2SelectedRight === v.id;
+              let cls = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700';
+              if (isMatched) cls = 'bg-emerald-50 border-emerald-400 text-emerald-800 opacity-60 cursor-default';
+              else if (isSelected) cls = 'bg-wisdom-blue text-white border-wisdom-gold ring-2 ring-wisdom-gold/40 shadow-md';
+
+              return `
+                <button type="button" id="p2-right-${v.id}" ${isMatched ? 'disabled' : ''} onclick="selectP2Right(${v.id})"
+                  class="w-full p-3.5 rounded-xl border-2 font-bold text-sm text-left transition flex items-center justify-between ${cls}">
+                  <span>${v.meaning}</span>
+                  <span>${isMatched ? '✅' : ''}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectP2Left(id) {
+  if (sessionState.p2MatchedIds.includes(id)) return;
+  const verb = VERBS_DATA.find(v => v.id === id);
+  if (verb) speakText(verb.present);
+  sessionState.p2SelectedLeft = id;
+  checkP2Match();
+}
+
+function selectP2Right(id) {
+  if (sessionState.p2MatchedIds.includes(id)) return;
+  sessionState.p2SelectedRight = id;
+  checkP2Match();
+}
+
+function checkP2Match() {
+  const left = sessionState.p2SelectedLeft;
+  const right = sessionState.p2SelectedRight;
+  if (!left || !right) {
+    renderPhase2RoundA();
+    return;
+  }
+
+  if (left === right) {
+    recordAttempt(true);
+    sessionState.p2MatchedIds.push(left);
+    sessionState.p2SelectedLeft = null;
+    sessionState.p2SelectedRight = null;
+
+    if (sessionState.p2MatchedIds.length === 10) {
+      showToast("¡Ronda A superada! Pasamos al Cazador de Formas Trampa.", "success");
+      startPhase2RoundB();
+    } else {
+      renderPhase2RoundA();
+    }
+  } else {
+    recordAttempt(false);
+    renderPhase2RoundA();
+    const leftBtn = document.getElementById(`p2-left-${left}`);
+    const rightBtn = document.getElementById(`p2-right-${right}`);
+    if (leftBtn) {
+      leftBtn.classList.add('animate-shake', '!bg-red-100', '!border-red-500', '!text-red-900');
+    }
+    if (rightBtn) {
+      rightBtn.classList.add('animate-shake', '!bg-red-100', '!border-red-500', '!text-red-900');
+    }
+    setTimeout(() => {
+      sessionState.p2SelectedLeft = null;
+      sessionState.p2SelectedRight = null;
+      renderPhase2RoundA();
+    }, 450);
+  }
+}
+
+function startPhase2RoundB() {
+  const verbs = getLevelVerbs(appState.currentLevel);
+  sessionState.p2SubRound = 'B';
+  sessionState.p2Queue = shuffleArray(verbs).map(v => ({
+    verb: v,
+    askType: Math.random() < 0.5 ? 'past' : 'participle'
+  }));
+  prepareNextP2BQuestion();
+}
+
+function buildTrapOptions(verb, askType) {
+  const correctAnswer = askType === 'past' ? verb.past : verb.participle;
+  const validNorms = (askType === 'past' ? verb.acceptPast : verb.acceptParticiple).map(normalizeInput);
+
+  const pool = [...verb.distractors];
+  const otherForm = askType === 'past' ? verb.participle : verb.past;
+  if (!validNorms.includes(normalizeInput(otherForm)) && !pool.includes(otherForm)) {
+    pool.unshift(otherForm);
+  }
+
+  const filtered = pool.filter(opt => !validNorms.includes(normalizeInput(opt)));
+  const selectedWrong = shuffleArray(filtered).slice(0, 3);
+  return shuffleArray([correctAnswer, ...selectedWrong]);
+}
+
+function prepareNextP2BQuestion() {
+  if (sessionState.p2Queue.length === 0) {
+    completePhase(appState.currentLevel, 2);
+    showToast("🎉 ¡Fase 2 completada! Pasamos a Escritura Espaciada.", "success");
+    selectPhase(3);
+    return;
+  }
+
+  const item = sessionState.p2Queue[0];
+  sessionState.p2CurrentQ = {
+    verb: item.verb,
+    askType: item.askType,
+    correctAnswer: item.askType === 'past' ? item.verb.past : item.verb.participle,
+    options: buildTrapOptions(item.verb, item.askType),
+    chosenOption: null
+  };
+  sessionState.p2Answered = false;
+  renderPhase2RoundB();
+}
+
+function renderPhase2RoundB() {
+  const q = sessionState.p2CurrentQ;
+  if (!q) return;
+
+  const lvl = appState.currentLevel;
+  const labelType = q.askType === 'past' ? 'PAST (Pasado Simple)' : 'PARTICIPLE (Participio)';
+
+  const container = document.getElementById('app-content');
+  container.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden max-w-3xl mx-auto">
+      <div class="navy-gradient text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-wisdom-gold mb-1">Fase 2 de 4 • Ronda B: Cazador de Formas Trampa</span>
+          <h3 class="text-xl sm:text-2xl font-bold">Evita los Falsos Regulares — Nivel ${lvl}</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Selecciona la forma irregular correcta. Si fallas, volverá al final de la cola.
+          </p>
+        </div>
+        <div class="bg-white/15 border border-white/25 px-4 py-2 rounded-xl text-center shrink-0">
+          <span class="text-[11px] uppercase text-slate-200 block">Pendientes</span>
+          <span class="text-lg font-extrabold text-wisdom-gold">${sessionState.p2Queue.length}</span>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 text-center mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-wisdom-blue block mb-1">
+            ¿Cuál es el ${labelType} de:
+          </span>
+          <div class="text-3xl font-extrabold text-wisdom-navy mb-1">${q.verb.present}</div>
+          <div class="text-sm font-medium text-slate-500">(${q.verb.meaning})</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          ${q.options.map(opt => {
+            let btnClass = 'bg-white hover:bg-slate-50 border-slate-300 text-wisdom-navy';
+            if (sessionState.p2Answered) {
+              if (opt === q.correctAnswer) {
+                btnClass = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-extrabold';
+              } else if (opt === q.chosenOption) {
+                btnClass = 'bg-red-100 border-red-500 text-red-950 animate-shake';
+              } else {
+                btnClass = 'bg-slate-50 border-slate-200 text-slate-400';
+              }
+            }
+            return `
+              <button type="button" ${sessionState.p2Answered ? 'disabled' : ''} onclick='submitP2BOption(${JSON.stringify(opt)})'
+                class="p-4 rounded-xl border-2 font-bold text-base transition ${btnClass}">
+                ${opt}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${sessionState.p2Answered ? `
+          <div class="mt-6 p-4 rounded-xl ${q.chosenOption === q.correctAnswer ? 'bg-emerald-50 border border-emerald-300 text-emerald-900' : 'bg-red-50 border border-red-300 text-red-900'} text-center animate-pop">
+            <p class="font-bold text-sm mb-2">
+              ${q.chosenOption === q.correctAnswer
+                ? '✅ ¡Exacto! Forma irregular cazada.'
+                : `❌ Trampa detectada. La forma correcta es: <strong>${q.correctAnswer}</strong>`}
+            </p>
+            <button type="button" onclick="prepareNextP2BQuestion()" class="px-6 py-2.5 rounded-xl bg-wisdom-navy text-wisdom-gold font-bold text-sm hover:bg-wisdom-blue transition">
+              Continuar →
+            </button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function submitP2BOption(selectedOpt) {
+  if (sessionState.p2Answered) return;
+  const q = sessionState.p2CurrentQ;
+  q.chosenOption = selectedOpt;
+  sessionState.p2Answered = true;
+
+  const isCorrect = selectedOpt === q.correctAnswer;
+  recordAttempt(isCorrect);
+  speakVerbForms(q.verb);
+
+  const currentItem = sessionState.p2Queue.shift();
+  if (!isCorrect) {
+    sessionState.p2Queue.push(currentItem);
+  }
+
+  renderPhase2RoundB();
+}
+
+/**
+ * ============================================================================
+ * FASE 3: LABORATORIO DE ESCRITURA ESPACIADA (2 SUB-ETAPAS: 2/2 PUNTOS)
+ * ============================================================================
+ */
+function initPhase3() {
+  const verbs = getLevelVerbs(appState.currentLevel);
+  sessionState.p3SubStage = 1; // 1 = Guiada (Present dado), 2 = Blind Recall Total
+  sessionState.p3MasteryMap = {};
+  verbs.forEach(v => { sessionState.p3MasteryMap[v.id] = 0; });
+  sessionState.p3Queue = shuffleArray(verbs);
+  sessionState.p3NeedsCorrection = false;
+  sessionState.p3LastErrors = null;
+  renderPhase3();
+}
+
+function renderPhase3() {
+  const lvl = appState.currentLevel;
+  const verbs = getLevelVerbs(lvl);
+
+  if (sessionState.p3Queue.length === 0) {
+    if (sessionState.p3SubStage === 1) {
+      sessionState.p3SubStage = 2;
+      sessionState.p3Queue = shuffleArray(verbs);
+      sessionState.p3NeedsCorrection = false;
+      sessionState.p3LastErrors = null;
+      showToast("🔥 ¡Sub-etapa 1 superada! Ahora Blind Recall Total sin pistas en inglés.", "info");
+      renderPhase3();
+      return;
+    } else {
+      completePhase(lvl, 3);
+      showToast("🎉 ¡Escritura Espaciada (20/20 puntos) dominada!", "success");
+      selectPhase(4);
+      return;
+    }
+  }
+
+  const currentVerb = sessionState.p3Queue[0];
+  const isBlind = sessionState.p3SubStage === 2;
+  const totalMasteryPoints = Object.values(sessionState.p3MasteryMap).reduce((a, b) => a + b, 0);
+
+  const container = document.getElementById('app-content');
+  container.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden max-w-4xl mx-auto">
+      <div class="navy-gradient text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-wisdom-gold mb-1">
+            Fase 3 de 4 • Laboratorio de Escritura Espaciada (${isBlind ? 'Sub-etapa 2: Blind Recall' : 'Sub-etapa 1: Escritura Guiada'})
+          </span>
+          <h3 class="text-xl sm:text-2xl font-bold">
+            ${isBlind ? 'Memoria Total Sin Pistas — Nivel ' + lvl : 'Completa Past y Participle — Nivel ' + lvl}
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            ${isBlind
+              ? 'Escribe las 3 formas en inglés (Present, Past y Participle) viendo solo su significado en español.'
+              : 'Escribe el Past y el Participle del verbo mostrado. Si fallas, volverá en 2 turnos.'}
+          </p>
+        </div>
+        <div class="bg-white/15 border border-white/25 px-4 py-2 rounded-xl text-center shrink-0">
+          <span class="text-[11px] uppercase text-slate-200 block">Puntos Nivel</span>
+          <span class="text-lg font-extrabold text-wisdom-gold">${totalMasteryPoints} / 20</span>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Tarjeta de Consigna -->
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 mb-6 text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-wisdom-blue block mb-1">Significado en Español</span>
+          <div class="text-2xl sm:text-3xl font-extrabold text-wisdom-navy mb-2">${currentVerb.meaning}</div>
+          ${!isBlind ? `
+            <div class="inline-flex items-center gap-2 bg-wisdom-navy text-white px-4 py-1.5 rounded-xl text-sm font-bold">
+              <span>Present: <span class="text-wisdom-gold">${currentVerb.present}</span></span>
+              <button type="button" onclick='speakText(${JSON.stringify(currentVerb.present)})' class="text-xs hover:scale-110 transition">🔊</button>
+            </div>
+          ` : `
+            <span class="inline-block text-xs font-semibold text-amber-700 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+              Modo Blind Recall: Escribe también el Present
+            </span>
+          `}
+        </div>
+
+        <form onsubmit="submitPhase3Form(event)" class="space-y-5">
+          <div class="grid grid-cols-1 ${isBlind ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-4">
+            ${isBlind ? `
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">1. Present</label>
+                <input id="p3-input-present" type="text" ${sessionState.p3NeedsCorrection ? 'disabled' : ''}
+                  value="${sessionState.p3LastErrors?.presentUser || ''}"
+                  autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                  placeholder="Escribe el Present..."
+                  class="w-full p-3.5 rounded-xl border-2 font-bold text-wisdom-navy focus:outline-none ${
+                    sessionState.p3NeedsCorrection
+                      ? (sessionState.p3LastErrors.presentOk ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50')
+                      : 'border-slate-300 focus:border-wisdom-blue'
+                  }" />
+              </div>
+            ` : ''}
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">${isBlind ? '2. Past' : '1. Past (Pasado)'}</label>
+              <input id="p3-input-past" type="text" ${sessionState.p3NeedsCorrection ? 'disabled' : ''}
+                value="${sessionState.p3LastErrors?.pastUser || ''}"
+                autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                placeholder="Escribe el Past..."
+                class="w-full p-3.5 rounded-xl border-2 font-bold text-wisdom-navy focus:outline-none ${
+                  sessionState.p3NeedsCorrection
+                    ? (sessionState.p3LastErrors.pastOk ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50')
+                    : 'border-slate-300 focus:border-wisdom-blue'
+                }" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">${isBlind ? '3. Participle' : '2. Participle (Participio)'}</label>
+              <input id="p3-input-participle" type="text" ${sessionState.p3NeedsCorrection ? 'disabled' : ''}
+                value="${sessionState.p3LastErrors?.participleUser || ''}"
+                autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                placeholder="Escribe el Participle..."
+                class="w-full p-3.5 rounded-xl border-2 font-bold text-wisdom-navy focus:outline-none ${
+                  sessionState.p3NeedsCorrection
+                    ? (sessionState.p3LastErrors.participleOk ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50')
+                    : 'border-slate-300 focus:border-wisdom-blue'
+                }" />
+            </div>
+          </div>
+
+          ${!sessionState.p3NeedsCorrection ? `
+            <div class="pt-2 flex justify-center">
+              <button type="submit" class="w-full sm:w-auto px-10 py-3.5 rounded-xl gold-gradient text-wisdom-navy font-extrabold text-sm shadow-md hover:brightness-105 transition">
+                Comprobar Respuesta ✓
+              </button>
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl bg-red-50 border border-red-300 text-red-950 text-center animate-pop">
+              <p class="font-bold text-sm mb-1">❌ Revisa la forma correcta. Este verbo volverá en 2 turnos para consolidarlo.</p>
+              ${sessionState.p3LastErrors?.americanNotice ? `
+                <p class="text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 p-2 rounded-lg mb-2 inline-block">
+                  💡 Recuerda que en nuestra tabla usamos la terminación británica en -t (<strong>burnt / dreamt / learnt</strong>).
+                </p>
+              ` : ''}
+              <p class="text-xs mb-3">
+                Forma oficial: <strong>${currentVerb.present} — ${currentVerb.past} — ${currentVerb.participle}</strong>
+                <button type="button" onclick="speakVerbById(${currentVerb.id})" class="ml-2 px-2 py-0.5 bg-wisdom-navy text-wisdom-gold rounded font-bold">🔊</button>
+              </p>
+              <button type="button" onclick="nextPhase3Item()" class="px-6 py-2.5 rounded-xl bg-wisdom-navy text-wisdom-gold font-bold text-sm hover:bg-wisdom-blue transition">
+                Entendido, continuar →
+              </button>
+            </div>
+          `}
+        </form>
+      </div>
+    </div>
+  `;
+
+  if (!sessionState.p3NeedsCorrection) {
+    setTimeout(() => {
+      const firstInp = document.getElementById(isBlind ? 'p3-input-present' : 'p3-input-past');
+      if (firstInp) firstInp.focus();
+    }, 50);
+  }
+}
+
+function submitPhase3Form(e) {
+  e.preventDefault();
+  if (sessionState.p3NeedsCorrection) return;
+
+  const currentVerb = sessionState.p3Queue[0];
+  const isBlind = sessionState.p3SubStage === 2;
+
+  const presentUser = isBlind ? document.getElementById('p3-input-present').value : currentVerb.present;
+  const pastUser = document.getElementById('p3-input-past').value;
+  const participleUser = document.getElementById('p3-input-participle').value;
+
+  const presentCheck = isBlind ? validateVerbField(currentVerb, 'present', presentUser) : { valid: true, isAmerican: false };
+  const pastCheck = validateVerbField(currentVerb, 'past', pastUser);
+  const participleCheck = validateVerbField(currentVerb, 'participle', participleUser);
+
+  const allOk = presentCheck.valid && pastCheck.valid && participleCheck.valid;
+  const americanNotice = pastCheck.isAmerican || participleCheck.isAmerican;
+
+  recordAttempt(allOk);
+  speakVerbForms(currentVerb);
+
+  if (allOk) {
+    sessionState.p3MasteryMap[currentVerb.id] = Math.min(2, (sessionState.p3MasteryMap[currentVerb.id] || 0) + 1);
+    sessionState.p3Queue.shift();
+    sessionState.p3NeedsCorrection = false;
+    sessionState.p3LastErrors = null;
+    showToast(`✅ ¡Correcto! ${currentVerb.present} — ${currentVerb.past} — ${currentVerb.participle}`, "success");
+    renderPhase3();
+  } else {
+    sessionState.p3NeedsCorrection = true;
+    sessionState.p3LastErrors = {
+      presentOk: presentCheck.valid,
+      pastOk: pastCheck.valid,
+      participleOk: participleCheck.valid,
+      presentUser,
+      pastUser,
+      participleUser,
+      americanNotice
+    };
+    renderPhase3();
+  }
+}
+
+function nextPhase3Item() {
+  const failedVerb = sessionState.p3Queue.shift();
+  const reinsertIndex = Math.min(2, sessionState.p3Queue.length);
+  sessionState.p3Queue.splice(reinsertIndex, 0, failedVerb);
+  sessionState.p3NeedsCorrection = false;
+  sessionState.p3LastErrors = null;
+  renderPhase3();
+}
+
+/**
+ * ============================================================================
+ * FASE 4: PRUEBA DE FUEGO (EXAMEN DE LAS 3 FORMAS + CERO ESCAPES)
+ * ============================================================================
+ */
+function initPhase4() {
+  const verbs = getLevelVerbs(appState.currentLevel);
+  sessionState.p4Stage = 'exam';
+  sessionState.p4Queue = shuffleArray(verbs);
+  sessionState.p4MissedIds = [];
+  sessionState.p4Answered = false;
+  sessionState.p4LastResult = null;
+  renderPhase4();
+}
+
+function renderPhase4() {
+  const lvl = appState.currentLevel;
+
+  if (sessionState.p4Queue.length === 0) {
+    if (sessionState.p4MissedIds.length > 0) {
+      const recoveryVerbs = VERBS_DATA.filter(v => sessionState.p4MissedIds.includes(v.id));
+      sessionState.p4Stage = 'recovery';
+      sessionState.p4Queue = shuffleArray(recoveryVerbs);
+      sessionState.p4MissedIds = [];
+      sessionState.p4Answered = false;
+      sessionState.p4LastResult = null;
+      showToast("⚠️ Regla Cero Escapes: Ronda de Recuperación Obligatoria activada.", "warning");
+      renderPhase4();
+      return;
+    } else {
+      completeLevelMastery(lvl);
+      return;
+    }
+  }
+
+  const currentVerb = sessionState.p4Queue[0];
+  const isRecovery = sessionState.p4Stage === 'recovery';
+
+  const container = document.getElementById('app-content');
+  container.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden max-w-4xl mx-auto">
+      <div class="${isRecovery ? 'bg-amber-700' : 'navy-gradient'} text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-wisdom-gold mb-1">
+            ${isRecovery ? '🔥 RONDA DE RECUPERACIÓN OBLIGATORIA (Cero Escapes)' : `Fase 4 de 4 • Prueba de Fuego — Nivel ${lvl}`}
+          </span>
+          <h3 class="text-xl sm:text-2xl font-bold">Examen Final de Nivel (Las 3 Formas)</h3>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1">
+            Escribe de memoria las 3 formas en inglés del verbo indicado. Si fallas alguno, pasará a recuperación obligatoria.
+          </p>
+        </div>
+        <div class="bg-white/15 border border-white/25 px-4 py-2 rounded-xl text-center shrink-0">
+          <span class="text-[11px] uppercase text-slate-200 block">Restantes</span>
+          <span class="text-lg font-extrabold text-wisdom-gold">${sessionState.p4Queue.length}</span>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 mb-6 text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-wisdom-blue block mb-1">Significado en Español</span>
+          <div class="text-2xl sm:text-3xl font-extrabold text-wisdom-navy">
+            ${currentVerb.meaning}
+          </div>
+        </div>
+
+        <form onsubmit="submitPhase4Form(event)" class="space-y-5">
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 text-center">
+              Escribe las 3 formas del verbo (Present — Past — Participle)
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">1. Present</label>
+                <input id="p4-triad-present" type="text" ${sessionState.p4Answered ? 'disabled' : ''}
+                  value="${sessionState.p4LastResult?.presentUser || ''}"
+                  autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                  placeholder="Present"
+                  class="w-full p-3.5 rounded-xl border-2 font-bold text-wisdom-navy focus:outline-none ${
+                    sessionState.p4Answered
+                      ? (sessionState.p4LastResult.presentOk ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50')
+                      : 'border-slate-300 focus:border-wisdom-blue'
+                  }" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">2. Past</label>
+                <input id="p4-triad-past" type="text" ${sessionState.p4Answered ? 'disabled' : ''}
+                  value="${sessionState.p4LastResult?.pastUser || ''}"
+                  autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                  placeholder="Past"
+                  class="w-full p-3.5 rounded-xl border-2 font-bold text-wisdom-navy focus:outline-none ${
+                    sessionState.p4Answered
+                      ? (sessionState.p4LastResult.pastOk ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50')
+                      : 'border-slate-300 focus:border-wisdom-blue'
+                  }" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">3. Participle</label>
+                <input id="p4-triad-participle" type="text" ${sessionState.p4Answered ? 'disabled' : ''}
+                  value="${sessionState.p4LastResult?.participleUser || ''}"
+                  autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                  placeholder="Participle"
+                  class="w-full p-3.5 rounded-xl border-2 font-bold text-wisdom-navy focus:outline-none ${
+                    sessionState.p4Answered
+                      ? (sessionState.p4LastResult.participleOk ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50')
+                      : 'border-slate-300 focus:border-wisdom-blue'
+                  }" />
+              </div>
+            </div>
+          </div>
+
+          ${!sessionState.p4Answered ? `
+            <div class="pt-2 flex justify-center">
+              <button type="submit" class="w-full sm:w-auto px-10 py-3.5 rounded-xl gold-gradient text-wisdom-navy font-extrabold text-sm shadow-md hover:brightness-105 transition">
+                Validar Examen del Verbo ✓
+              </button>
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl ${sessionState.p4LastResult.allOk ? 'bg-emerald-50 border border-emerald-300 text-emerald-950' : 'bg-red-50 border border-red-300 text-red-950'} text-center animate-pop">
+              <p class="font-bold text-sm mb-1">
+                ${sessionState.p4LastResult.allOk
+                  ? '🏆 ¡Impecable! Dominas las 3 formas del verbo.'
+                  : '⚠️ Fallo detectado. Este verbo pasará a la Ronda de Recuperación Obligatoria.'}
+              </p>
+              ${sessionState.p4LastResult.americanNotice ? `
+                <p class="text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 p-2 rounded-lg mb-2 inline-block">
+                  💡 En la tabla oficial de este nivel usamos la forma británica en -t (<strong>burnt / dreamt / learnt</strong>).
+                </p>
+              ` : ''}
+              <p class="text-xs mb-3">
+                Tabla oficial: <strong>${currentVerb.present} — ${currentVerb.past} — ${currentVerb.participle}</strong>
+                <button type="button" onclick="speakVerbById(${currentVerb.id})" class="ml-2 px-2 py-0.5 bg-wisdom-navy text-wisdom-gold rounded font-bold">🔊</button>
+              </p>
+              <button type="button" onclick="nextPhase4Item()" class="px-6 py-2.5 rounded-xl bg-wisdom-navy text-wisdom-gold font-bold text-sm hover:bg-wisdom-blue transition">
+                Siguiente →
+              </button>
+            </div>
+          `}
+        </form>
+      </div>
+    </div>
+  `;
+
+  if (!sessionState.p4Answered) {
+    setTimeout(() => {
+      const inp = document.getElementById('p4-triad-present');
+      if (inp) inp.focus();
+    }, 50);
+  }
+}
+
+function submitPhase4Form(e) {
+  e.preventDefault();
+  if (sessionState.p4Answered) return;
+
+  const currentVerb = sessionState.p4Queue[0];
+  const presentUser = document.getElementById('p4-triad-present').value;
+  const pastUser = document.getElementById('p4-triad-past').value;
+  const participleUser = document.getElementById('p4-triad-participle').value;
+
+  const presentCheck = validateVerbField(currentVerb, 'present', presentUser);
+  const pastCheck = validateVerbField(currentVerb, 'past', pastUser);
+  const participleCheck = validateVerbField(currentVerb, 'participle', participleUser);
+
+  const allOk = presentCheck.valid && pastCheck.valid && participleCheck.valid;
+  const americanNotice = pastCheck.isAmerican || participleCheck.isAmerican;
+
+  recordAttempt(allOk);
+  speakVerbForms(currentVerb);
+
+  sessionState.p4Answered = true;
+  sessionState.p4LastResult = {
+    allOk,
+    americanNotice,
+    presentOk: presentCheck.valid,
+    pastOk: pastCheck.valid,
+    participleOk: participleCheck.valid,
+    presentUser,
+    pastUser,
+    participleUser
+  };
+
+  sessionState.p4Queue.shift();
+  if (!allOk) {
+    if (!sessionState.p4MissedIds.includes(currentVerb.id)) {
+      sessionState.p4MissedIds.push(currentVerb.id);
+    }
+  }
+
+  renderPhase4();
+}
+
+function nextPhase4Item() {
+  sessionState.p4Answered = false;
+  sessionState.p4LastResult = null;
+  renderPhase4();
+}
+
+/**
+ * ============================================================================
+ * GRAN RETO FINAL 50/50 Y DIPLOMA DE EXCELENCIA IMPRIMIBLE
+ * ============================================================================
+ */
+function initFinalChallenge() {
+  if (appState.finalCompleted) {
+    renderDiploma();
+    return;
+  }
+  sessionState.finalQueue = shuffleArray(VERBS_DATA);
+  sessionState.finalCompletedCount = 0;
+  sessionState.finalMistakes = 0;
+  sessionState.finalStartTime = Date.now();
+  sessionState.finalAnswered = false;
+  sessionState.finalLastResult = null;
+  renderFinalChallenge();
+}
+
+function renderFinalChallenge() {
+  if (appState.finalCompleted) {
+    renderDiploma();
+    return;
+  }
+
+  if (sessionState.finalQueue.length === 0) {
+    const elapsedSec = Math.max(1, Math.round((Date.now() - (sessionState.finalStartTime || Date.now())) / 1000));
+    const totalTries = 50 + sessionState.finalMistakes;
+    const accuracy = Math.round((50 / totalTries) * 100);
+
+    appState.finalCompleted = true;
+    appState.finalStats = {
+      accuracy,
+      elapsedSec,
+      date: new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })
+    };
+    saveState();
+    renderLevelSelector();
+    renderDiploma();
+    return;
+  }
+
+  const currentVerb = sessionState.finalQueue[0];
+
+  const container = document.getElementById('app-content');
+  container.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-sm border-2 border-wisdom-gold overflow-hidden max-w-4xl mx-auto">
+      <div class="navy-gradient text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-wisdom-gold mb-1">
+            🏆 Certificación Final • Los 50 Verbos Irregulares
+          </span>
+          <h3 class="text-xl sm:text-2xl font-bold">Gran Reto Final (50 / 50)</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Supera los 50 verbos escribiendo sus 3 formas de memoria para desbloquear tu Diploma Oficial.
+          </p>
+        </div>
+        <div class="bg-white/15 border border-white/25 px-4 py-2 rounded-xl text-center shrink-0">
+          <span class="text-[11px] uppercase text-slate-200 block">Superados</span>
+          <span class="text-lg font-extrabold text-wisdom-gold">${sessionState.finalCompletedCount} / 50</span>
+        </div>
+      </div>
+
+      <!-- Barra de progreso 50/50 -->
+      <div class="w-full bg-slate-200 h-2">
+        <div class="gold-gradient h-2 transition-all duration-300" style="width: ${(sessionState.finalCompletedCount / 50) * 100}%"></div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 mb-6 text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-wisdom-blue block mb-1">
+            Nivel ${currentVerb.level} • Significado en Español
+          </span>
+          <div class="text-2xl sm:text-3xl font-extrabold text-wisdom-navy">
+            ${currentVerb.meaning}
+          </div>
+        </div>
+
+        <form onsubmit="submitFinalChallengeForm(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">1. Present</label>
+              <input id="final-present" type="text" ${sessionState.finalAnswered ? 'disabled' : ''}
+                value="${sessionState.finalLastResult?.presentUser || ''}"
+                autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                placeholder="Present"
+                class="w-full p-3.5 rounded-xl border-2 font-bold text-wisdom-navy focus:outline-none ${
+                  sessionState.finalAnswered
+                    ? (sessionState.finalLastResult.presentOk ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50')
+                    : 'border-slate-300 focus:border-wisdom-blue'
+                }" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">2. Past</label>
+              <input id="final-past" type="text" ${sessionState.finalAnswered ? 'disabled' : ''}
+                value="${sessionState.finalLastResult?.pastUser || ''}"
+                autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                placeholder="Past"
+                class="w-full p-3.5 rounded-xl border-2 font-bold text-wisdom-navy focus:outline-none ${
+                  sessionState.finalAnswered
+                    ? (sessionState.finalLastResult.pastOk ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50')
+                    : 'border-slate-300 focus:border-wisdom-blue'
+                }" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">3. Participle</label>
+              <input id="final-participle" type="text" ${sessionState.finalAnswered ? 'disabled' : ''}
+                value="${sessionState.finalLastResult?.participleUser || ''}"
+                autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                placeholder="Participle"
+                class="w-full p-3.5 rounded-xl border-2 font-bold text-wisdom-navy focus:outline-none ${
+                  sessionState.finalAnswered
+                    ? (sessionState.finalLastResult.participleOk ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50')
+                    : 'border-slate-300 focus:border-wisdom-blue'
+                }" />
+            </div>
+          </div>
+
+          ${!sessionState.finalAnswered ? `
+            <div class="pt-2 flex justify-center">
+              <button type="submit" class="w-full sm:w-auto px-10 py-3.5 rounded-xl gold-gradient text-wisdom-navy font-extrabold text-sm shadow-md hover:brightness-105 transition">
+                Validar Verbo Final ✓
+              </button>
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl ${sessionState.finalLastResult.allOk ? 'bg-emerald-50 border border-emerald-300 text-emerald-950' : 'bg-red-50 border border-red-300 text-red-950'} text-center animate-pop">
+              <p class="font-bold text-sm mb-1">
+                ${sessionState.finalLastResult.allOk
+                  ? '✅ ¡Excelente! Verbo superado en el Reto Final.'
+                  : '⚠️ Error detectado. Este verbo volverá a aparecer más adelante hasta que lo domines.'}
+              </p>
+              ${sessionState.finalLastResult.americanNotice ? `
+                <p class="text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 p-2 rounded-lg mb-2 inline-block">
+                  💡 Recuerda la forma británica en -t de nuestra tabla (<strong>burnt / dreamt / learnt</strong>).
+                </p>
+              ` : ''}
+              <p class="text-xs mb-3">
+                Tabla oficial: <strong>${currentVerb.present} — ${currentVerb.past} — ${currentVerb.participle}</strong>
+                <button type="button" onclick="speakVerbById(${currentVerb.id})" class="ml-2 px-2 py-0.5 bg-wisdom-navy text-wisdom-gold rounded font-bold">🔊</button>
+              </p>
+              <button type="button" onclick="nextFinalChallengeItem()" class="px-6 py-2.5 rounded-xl bg-wisdom-navy text-wisdom-gold font-bold text-sm hover:bg-wisdom-blue transition">
+                Siguiente →
+              </button>
+            </div>
+          `}
+        </form>
+      </div>
+    </div>
+  `;
+
+  if (!sessionState.finalAnswered) {
+    setTimeout(() => {
+      const inp = document.getElementById('final-present');
+      if (inp) inp.focus();
+    }, 50);
+  }
+}
+
+function submitFinalChallengeForm(e) {
+  e.preventDefault();
+  if (sessionState.finalAnswered) return;
+
+  const currentVerb = sessionState.finalQueue[0];
+  const presentUser = document.getElementById('final-present').value;
+  const pastUser = document.getElementById('final-past').value;
+  const participleUser = document.getElementById('final-participle').value;
+
+  const presentCheck = validateVerbField(currentVerb, 'present', presentUser);
+  const pastCheck = validateVerbField(currentVerb, 'past', pastUser);
+  const participleCheck = validateVerbField(currentVerb, 'participle', participleUser);
+
+  const allOk = presentCheck.valid && pastCheck.valid && participleCheck.valid;
+  const americanNotice = pastCheck.isAmerican || participleCheck.isAmerican;
+
+  recordAttempt(allOk);
+  speakVerbForms(currentVerb);
+
+  sessionState.finalAnswered = true;
+  sessionState.finalLastResult = {
+    allOk,
+    americanNotice,
+    presentOk: presentCheck.valid,
+    pastOk: pastCheck.valid,
+    participleOk: participleCheck.valid,
+    presentUser,
+    pastUser,
+    participleUser
+  };
+
+  const verbItem = sessionState.finalQueue.shift();
+  if (allOk) {
+    sessionState.finalCompletedCount++;
+  } else {
+    sessionState.finalMistakes++;
+    const idx = Math.min(3, sessionState.finalQueue.length);
+    sessionState.finalQueue.splice(idx, 0, verbItem);
+  }
+
+  renderFinalChallenge();
+}
+
+function nextFinalChallengeItem() {
+  sessionState.finalAnswered = false;
+  sessionState.finalLastResult = null;
+  renderFinalChallenge();
+}
+
+function renderDiploma() {
+  const stats = appState.finalStats || {
+    accuracy: 100,
+    elapsedSec: 120,
+    date: new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })
+  };
+
+  const mins = Math.floor(stats.elapsedSec / 60);
+  const secs = stats.elapsedSec % 60;
+  const timeFormatted = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+
+  const container = document.getElementById('app-content');
+  container.innerHTML = `
+    <div class="max-w-4xl mx-auto space-y-6">
+      <!-- Controles de Personalización e Impresión -->
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+        <div class="flex-1 w-full">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre del Alumno/a para el Diploma</label>
+          <input type="text" value="${appState.studentName}" oninput="updateStudentName(this.value)"
+            placeholder="Escribe tu nombre y apellidos aquí..."
+            class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-wisdom-blue font-bold text-wisdom-navy focus:outline-none" />
+        </div>
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end pt-2 sm:pt-5">
+          <button type="button" onclick="retakeFinalChallenge()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 transition">
+            Repetir Reto 50/50
+          </button>
+          <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl gold-gradient text-wisdom-navy font-extrabold text-xs shadow-md hover:brightness-105 transition flex items-center gap-1.5">
+            <span>🖨️</span> Imprimir / Guardar PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- CERTIFICADO OFICIAL IMPRIMIBLE -->
+      <div id="diploma-printable" class="bg-white rounded-2xl shadow-xl border-8 border-double border-wisdom-gold p-8 sm:p-12 text-center relative overflow-hidden">
+        <!-- Logotipo Oficial Completo Wisdom Corner Academy -->
+        <div class="w-40 h-40 sm:w-44 sm:h-44 mx-auto mb-3">
+          <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo Oficial Wisdom Corner Academy">
+            <defs>
+              <path id="wcDiplomaTopArc" d="M 32,102 A 88,88 0 0,1 208,102" />
+              <linearGradient id="wcGoldGradDiploma" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D9A843"/>
+                <stop offset="50%" stop-color="#C59332"/>
+                <stop offset="100%" stop-color="#A87820"/>
+              </linearGradient>
+            </defs>
+            <!-- Texto Curvo Superior: WISDOM CORNER -->
+            <text fill="#13438E" font-family="Inter, sans-serif" font-weight="600" font-size="21" letter-spacing="2.4">
+              <textPath href="#wcDiplomaTopArc" startOffset="50%" text-anchor="middle">WISDOM CORNER</textPath>
+            </text>
+            <!-- Corona de Laurel -->
+            <g fill="none" stroke="url(#wcGoldGradDiploma)" stroke-width="2.6" stroke-linecap="round">
+              <path d="M 134,195 Q 66,182 52,102"/>
+              <path d="M 106,195 Q 174,182 188,102"/>
+            </g>
+            <g fill="url(#wcGoldGradDiploma)">
+              <ellipse cx="48" cy="108" rx="3.5" ry="8" transform="rotate(-25 48 108)"/>
+              <ellipse cx="59" cy="112" rx="3.5" ry="7.5" transform="rotate(25 59 112)"/>
+              <ellipse cx="49" cy="126" rx="3.5" ry="8" transform="rotate(-35 49 126)"/>
+              <ellipse cx="62" cy="128" rx="3.5" ry="7.5" transform="rotate(15 62 128)"/>
+              <ellipse cx="54" cy="144" rx="3.5" ry="8" transform="rotate(-48 54 144)"/>
+              <ellipse cx="68" cy="144" rx="3.5" ry="7.5" transform="rotate(5 68 144)"/>
+              <ellipse cx="64" cy="161" rx="3.5" ry="8" transform="rotate(-60 64 161)"/>
+              <ellipse cx="78" cy="158" rx="3.5" ry="7.5" transform="rotate(-10 78 158)"/>
+              <ellipse cx="78" cy="175" rx="3.5" ry="8" transform="rotate(-72 78 175)"/>
+              <ellipse cx="91" cy="170" rx="3.5" ry="7.5" transform="rotate(-22 91 170)"/>
+              <ellipse cx="95" cy="186" rx="3.5" ry="8" transform="rotate(-82 95 186)"/>
+              <ellipse cx="106" cy="180" rx="3.5" ry="7.5" transform="rotate(-35 106 180)"/>
+              <ellipse cx="192" cy="108" rx="3.5" ry="8" transform="rotate(25 192 108)"/>
+              <ellipse cx="181" cy="112" rx="3.5" ry="7.5" transform="rotate(-25 181 112)"/>
+              <ellipse cx="191" cy="126" rx="3.5" ry="8" transform="rotate(35 191 126)"/>
+              <ellipse cx="178" cy="128" rx="3.5" ry="7.5" transform="rotate(-15 178 128)"/>
+              <ellipse cx="186" cy="144" rx="3.5" ry="8" transform="rotate(48 186 144)"/>
+              <ellipse cx="172" cy="144" rx="3.5" ry="7.5" transform="rotate(-5 172 144)"/>
+              <ellipse cx="176" cy="161" rx="3.5" ry="8" transform="rotate(60 176 161)"/>
+              <ellipse cx="162" cy="158" rx="3.5" ry="7.5" transform="rotate(10 162 158)"/>
+              <ellipse cx="162" cy="175" rx="3.5" ry="8" transform="rotate(72 162 175)"/>
+              <ellipse cx="149" cy="170" rx="3.5" ry="7.5" transform="rotate(22 149 170)"/>
+              <ellipse cx="145" cy="186" rx="3.5" ry="8" transform="rotate(82 145 186)"/>
+              <ellipse cx="134" cy="180" rx="3.5" ry="7.5" transform="rotate(35 134 180)"/>
+            </g>
+            <!-- Libro Abierto Dorado -->
+            <g fill="none" stroke="url(#wcGoldGradDiploma)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M 120,164 C 106,154 88,152 72,156 L 82,138 C 96,135 110,138 120,147 C 130,138 144,135 158,138 L 168,156 C 152,152 134,154 120,164 Z"/>
+              <path d="M 68,160 C 86,156 105,158 120,168 C 135,158 154,156 172,160"/>
+              <path d="M 88,144 C 98,143 107,145 114,150"/>
+              <path d="M 152,144 C 142,143 133,145 126,150"/>
+            </g>
+            <!-- Casquillo de Bombilla Dorado -->
+            <g fill="url(#wcGoldGradDiploma)">
+              <rect x="110" y="119" width="20" height="3.5" rx="1.75"/>
+              <rect x="111.5" y="124" width="17" height="3.5" rx="1.75"/>
+              <rect x="113" y="129" width="14" height="3.5" rx="1.75"/>
+              <path d="M 116,134 L 124,134 L 120,141 Z"/>
+            </g>
+            <!-- Cerebro Izquierdo (Orgánico Dorado) -->
+            <g fill="none" stroke="url(#wcGoldGradDiploma)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 117,60 C 106,58 98,64 97,72 C 90,74 87,82 90,89 C 86,96 89,105 96,108 C 98,114 105,117 113,116 L 117,116 Z"/>
+              <path d="M 116,71 C 109,70 105,75 107,80 C 101,81 99,87 104,90"/>
+              <path d="M 116,86 C 109,87 107,93 112,96 C 106,98 104,104 110,107"/>
+              <path d="M 97,77 C 101,78 102,83 98,86"/>
+              <path d="M 95,95 C 100,95 102,100 98,103"/>
+            </g>
+            <!-- Cerebro Derecho (Circuitos Azul Real) -->
+            <g fill="none" stroke="#13438E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 123,60 L 135,60 L 143,68 L 143,76 L 149,82 L 149,96 L 142,103 L 142,111 L 134,116 L 123,116 Z"/>
+              <polyline points="123,70 132,70 136,74 136,82"/>
+              <polyline points="123,84 130,84 134,88 134,98 128,104"/>
+              <polyline points="123,97 128,97 128,109"/>
+              <polyline points="143,68 153,68 153,58"/>
+              <line x1="143" y1="75" x2="162" y2="75"/>
+              <polyline points="149,85 162,85 167,80"/>
+              <polyline points="149,93 164,93 170,99"/>
+              <polyline points="142,104 156,104 161,109"/>
+              <line x1="138" y1="114" x2="152" y2="114"/>
+            </g>
+            <g fill="#13438E">
+              <circle cx="136" cy="82" r="2"/>
+              <circle cx="128" cy="104" r="2"/>
+              <circle cx="153" cy="58" r="2.5"/>
+              <circle cx="162" cy="75" r="2.5"/>
+              <circle cx="167" cy="80" r="2.5"/>
+              <circle cx="170" cy="99" r="2.5"/>
+              <circle cx="161" cy="109" r="2.5"/>
+              <circle cx="152" cy="114" r="2.5"/>
+            </g>
+            <!-- Texto Inferior: ACADEMY -->
+            <text x="120" y="226" fill="#13438E" font-family="Inter, sans-serif" font-weight="500" font-size="22" letter-spacing="3.5" text-anchor="middle">ACADEMY</text>
+          </svg>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wisdom-navy mb-3">Certificado de Excelencia Gramatical</h2>
+        <p class="text-sm text-slate-600 max-w-xl mx-auto mb-6">
+          Se otorga el presente reconocimiento académico a:
+        </p>
+
+        <div class="font-serif italic text-3xl sm:text-4xl font-bold text-wisdom-navy border-b-2 border-wisdom-gold inline-block px-8 pb-2 mb-6 min-w-[260px]">
+          ${appState.studentName.trim() || 'Alumno/a de Wisdom Corner Academy'}
+        </div>
+
+        <p class="text-sm text-slate-700 max-w-2xl mx-auto leading-relaxed mb-8">
+          Por haber completado satisfactoriamente el programa intensivo <strong>Wisdom Mastery Loop™</strong> y demostrado el dominio total (<strong>50 de 50 verbos irregulares</strong> en Present, Past, Participle y Meaning) correspondientes a los Niveles 1 al 5.
+        </p>
+
+        <!-- Estadísticas -->
+        <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto mb-8 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <span class="text-[11px] uppercase font-bold text-slate-400 block">Precisión</span>
+            <span class="text-lg font-extrabold text-wisdom-navy">${stats.accuracy}%</span>
+          </div>
+          <div>
+            <span class="text-[11px] uppercase font-bold text-slate-400 block">Tiempo Reto</span>
+            <span class="text-lg font-extrabold text-wisdom-navy">${timeFormatted}</span>
+          </div>
+          <div>
+            <span class="text-[11px] uppercase font-bold text-slate-400 block">Fecha</span>
+            <span class="text-xs font-bold text-wisdom-navy">${stats.date}</span>
+          </div>
+        </div>
+
+        <!-- Resumen de los 50 Verbos Dominados -->
+        <div class="text-left border-t border-slate-200 pt-6">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-wisdom-navy text-center mb-3">
+            Repertorio Oficial Dominado (50 Verbos Irregulares)
+          </h4>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[10px] text-slate-600">
+            ${VERBS_DATA.map(v => `
+              <div class="bg-slate-50 px-2 py-1 rounded border border-slate-100 truncate">
+                <strong class="text-wisdom-navy">${v.present}</strong> · ${v.past} · ${v.participle}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateStudentName(val) {
+  appState.studentName = val;
+  saveState();
+  const displayEl = document.querySelector('#diploma-printable .font-serif.italic');
+  if (displayEl) {
+    displayEl.textContent = val.trim() || 'Alumno/a de Wisdom Corner Academy';
+  }
+}
+
+function retakeFinalChallenge() {
+  appState.finalCompleted = false;
+  appState.finalStats = null;
+  saveState();
+  renderLevelSelector();
+  initFinalChallenge();
+}
+
+/**
+ * ============================================================================
+ * CONTROLES DOCENTE Y REINICIO
+ * ============================================================================
+ */
+function toggleTeacherMenu() {
+  const menu = document.getElementById('teacher-menu');
+  if (menu) menu.classList.toggle('hidden');
+}
+
+function teacherCompleteAllLevels() {
+  toggleTeacherMenu();
+  for (let l = 1; l <= 5; l++) {
+    appState.levels[l].phaseCompleted = [true, true, true, true];
+    appState.levels[l].mastered = true;
+    appState.levels[l].studiedVerbs = getLevelVerbs(l).map(v => v.id);
+  }
+  appState.finalCompleted = true;
+  appState.finalStats = {
+    accuracy: 100,
+    elapsedSec: 95,
+    date: new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })
+  };
+  appState.currentLevel = 6;
+  saveState();
+  renderAll();
+  showToast("🏆 Simulación docente activada: Diploma 50/50 desbloqueado.", "success");
+}
+
+function requestResetProgress() {
+  const menu = document.getElementById('teacher-menu');
+  if (menu) menu.classList.add('hidden');
+
+  openModal(`
+    <div class="text-center">
+      <div class="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl mx-auto mb-3">🔄</div>
+      <h3 class="text-lg font-extrabold text-wisdom-navy mb-2">¿Reiniciar todo el progreso?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mb-6">
+        Se borrarán las marcas de niveles completados, rachas y diploma guardado. Todos los niveles seguirán teniendo acceso libre.
+      </p>
+      <div class="flex justify-center gap-3">
+        <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50">
+          Cancelar
+        </button>
+        <button type="button" onclick="confirmResetProgress()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-sm">
+          Sí, reiniciar ahora
+        </button>
+      </div>
+    </div>
+  `);
+}
+
+function confirmResetProgress() {
+  localStorage.removeItem(STORAGE_KEY);
+  appState = JSON.parse(JSON.stringify(defaultState));
+  saveState();
+  closeModal();
+  renderAll();
+  showToast("Progreso reiniciado correctamente.", "info");
+}
+
+/**
+ * ============================================================================
+ * RENDERIZADO MAESTRO E INICIALIZACIÓN
+ * ============================================================================
+ */
+function renderAll() {
+  updateHeaderUI();
+  renderLevelSelector();
+  renderPhaseStepper();
+
+  if (appState.currentLevel === 6) {
+    initFinalChallenge();
+    return;
+  }
+
+  switch (appState.currentPhase) {
+    case 1:
+      renderPhase1();
+      break;
+    case 2:
+      initPhase2();
+      break;
+    case 3:
+      initPhase3();
+      break;
+    case 4:
+      initPhase4();
+      break;
+    default:
+      renderPhase1();
+  }
+}
+
+window.addEventListener('click', (e) => {
+  const menu = document.getElementById('teacher-menu');
+  if (menu && !menu.classList.contains('hidden')) {
+    if (!e.target.closest('#teacher-menu') && !e.target.closest('button[onclick="toggleTeacherMenu()"]')) {
+      menu.classList.add('hidden');
+    }
+  }
+});
+
+window.onload = function () {
+  initVoices();
+  renderAll();
+};
+</script>
+</body>
+</html>
