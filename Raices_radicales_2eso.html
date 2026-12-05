@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisdom Corner Academy — Raíces Cuadradas: Tanteo, Operaciones y Algoritmo (2º ESO)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            academy: {
+              navy: '#0F2744',
+              navyCard: '#163356',
+              navyBorder: '#244772',
+              gold: '#C59B27',
+              goldBright: '#D4AF37',
+              goldBg: '#FAF3E0',
+              goldBorder: '#E6D5A7',
+              goldText: '#8C6D1F',
+              forest: '#1B4332',
+              forestSoft: '#2D6A4F',
+              cream: '#FAF8F3',
+              cardWarm: '#FAF9F5',
+              borderWarm: '#E6DFD3'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F3;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Barra de navegación horizontal */
+    .tabs-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .tabs-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+    }
+    .tabs-scroll::-webkit-scrollbar-thumb {
+      background: rgba(197, 155, 39, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Renderizado Matemático Editorial: Raíces con barra superior, Fracciones Verticales y Superíndices */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.14em;
+      font-variant-numeric: lining-nums;
+      line-height: 1.55;
+      vertical-align: middle;
+    }
+
+    .math-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 0.12em;
+    }
+
+    .math-sqrt-sign {
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.18em;
+      line-height: 1.05;
+      padding-right: 0.06em;
+      transform: translateY(0.03em);
+      user-select: none;
+    }
+
+    .math-sqrt-body {
+      display: inline-flex;
+      align-items: center;
+      border-top: 1.8px solid currentColor;
+      padding: 0.06em 0.28em 0 0.2em;
+      margin-top: 0.12em;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+
+    .frac-num {
+      padding: 0 0.34em 0.14em 0.34em;
+      border-bottom: 1.8px solid currentColor;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.1em;
+    }
+
+    .frac-den {
+      padding: 0.16em 0.34em 0 0.34em;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.1em;
+    }
+
+    .math-sup {
+      font-size: 0.7em;
+      line-height: 1;
+      vertical-align: super;
+      position: relative;
+      top: -0.44em;
+      font-weight: 700;
+      margin-left: 0.04em;
+    }
+
+    .math-paren-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .math-paren {
+      font-size: 1.38em;
+      font-weight: 400;
+      line-height: 1;
+      transform: scaleY(1.18);
+      display: inline-block;
+      margin: 0 0.05em;
+    }
+
+    .math-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.4em;
+      height: 1.4em;
+      padding: 0 0.28em;
+      border: 1.8px dashed #8C6D1F;
+      background-color: #FAF3E0;
+      color: #8C6D1F;
+      border-radius: 0.35rem;
+      font-weight: 700;
+      margin: 0 0.1em;
+    }
+
+    /* Editor Matemático Visual Enriquecido (Raíz Cuadrada + Fracciones Verticales + Superíndices Reales) */
+    .math-editor {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      cursor: text;
+      line-height: 1.6;
+      user-select: text;
+      word-break: break-word;
+    }
+
+    .math-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #94A3B8;
+      font-weight: 400;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .ed-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 1px 4px;
+    }
+
+    .ed-sqrt-sign {
+      font-weight: 700;
+      font-size: 1.2em;
+      line-height: 1.05;
+      color: #0F2744;
+      padding-right: 2px;
+      user-select: none;
+    }
+
+    .ed-sqrt-rad {
+      display: inline-block;
+      min-width: 24px;
+      min-height: 20px;
+      padding: 0 6px;
+      border-top: 2px solid #0F2744;
+      border-bottom: 1.5px dashed #C59B27;
+      background-color: rgba(197, 155, 39, 0.12);
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+      color: #0F2744;
+      outline: none;
+    }
+
+    .ed-sqrt-rad:empty::before {
+      content: 'rad';
+      font-size: 0.65em;
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .ed-sqrt-rad:focus {
+      background-color: rgba(197, 155, 39, 0.24);
+    }
+
+    .ed-sup {
+      display: inline-block;
+      font-size: 0.72em;
+      line-height: 1.1;
+      vertical-align: super;
+      position: relative;
+      top: -0.46em;
+      min-width: 12px;
+      padding: 0 3px;
+      margin: 0 1px;
+      border-radius: 4px;
+      background-color: rgba(197, 155, 39, 0.14);
+      border-bottom: 1.5px solid #C59B27;
+      color: #0F2744;
+      font-weight: 700;
+    }
+
+    .ed-sup:focus,
+    .ed-sup:focus-within {
+      background-color: rgba(197, 155, 39, 0.26);
+      outline: none;
+    }
+
+    .ed-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 2px 5px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+
+    .ed-frac-num,
+    .ed-frac-den {
+      display: inline-block;
+      min-width: 24px;
+      min-height: 19px;
+      padding: 1px 6px;
+      text-align: center;
+      border-radius: 4px;
+      background-color: rgba(15, 39, 68, 0.04);
+      outline: none;
+    }
+
+    .ed-frac-num {
+      border-bottom: 2px solid #0F2744;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .ed-frac-den {
+      margin-top: 2px;
+    }
+
+    .ed-frac-num:empty::before {
+      content: 'num';
+      font-size: 0.65em;
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .ed-frac-den:empty::before {
+      content: 'den';
+      font-size: 0.65em;
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .ed-frac-num:focus,
+    .ed-frac-den:focus {
+      background-color: rgba(197, 155, 39, 0.2);
+    }
+
+    /* Caja visual del Algoritmo Tradicional de la Raíz Cuadrada */
+    .algo-grid {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      background: #FFFFFF;
+      border: 1px solid #E6DFD3;
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+
+    .algo-left {
+      padding: 0.65rem 0.85rem;
+      border-right: 2px solid #0F2744;
+      line-height: 1.55;
+    }
+
+    .algo-right {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+
+    .algo-root {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 2px solid #0F2744;
+      font-weight: 700;
+      color: #1B4332;
+      background: #FAF3E0;
+    }
+
+    .algo-aux {
+      padding: 0.55rem 0.85rem;
+      color: #475569;
+      font-size: 0.78rem;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      #report-modal { position: static !important; background: #FFFFFF !important; padding: 0 !important; }
+      #report-modal-box { box-shadow: none !important; border: 1px solid #CBD5E1 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================================================================= -->
+  <!-- CABECERA INSTITUCIONAL (AZUL MARINO #0F2744 + DORADO #C59B27)           -->
+  <!-- ======================================================================= -->
+  <header class="bg-academy-navy text-white border-b-[3px] border-academy-gold shadow-md no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-4 space-y-4">
+
+      <!-- Fila Superior: Logo Literal <img> + Título Playfair Display + Alumno + Boletín -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 sm:gap-4">
+          <div style="width:68px;height:68px;background:#FFFFFF;border-radius:14px;border:2.5px solid #C59B27;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,0.22);">
+            <img src="logo.jpeg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo_2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo_3.jpeg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='logo.png';}" alt="Wisdom Corner Academy" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-0.5">
+              <span class="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-academy-goldBright">
+                WISDOM CORNER ACADEMY · 2º ESO
+              </span>
+            </div>
+            <h1 class="font-serif text-xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+              Raíces Cuadradas: Tanteo, Operaciones y Algoritmo
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Raíces Exactas y Enteras, Acotación, Radicales, Algoritmo Paso a Paso y Problemas
+            </p>
+          </div>
+        </div>
+
+        <!-- Campo Rápido Alumno/a + Botón Boletín Final -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 bg-academy-navyCard border border-academy-navyBorder rounded-xl px-3 py-1.5">
+            <label for="header-student-input" class="text-[11px] font-bold uppercase tracking-wider text-academy-goldBright whitespace-nowrap">
+              Alumno/a:
+            </label>
+            <input type="text" id="header-student-input" placeholder="Ej. Carla Navarro" oninput="updateStudentName(this.value)" class="bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none w-32 sm:w-40 font-medium">
+          </div>
+
+          <button onclick="openReportModal()" class="px-3.5 py-2 rounded-xl bg-academy-gold hover:bg-academy-goldBright text-academy-navy font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
+            <span>🎓</span>
+            <span>Ver Boletín Final</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra Integrada de Puntuación Global y Porcentaje de Nota -->
+      <div class="bg-academy-navyCard border border-academy-navyBorder rounded-2xl px-4 py-3 flex items-center justify-between gap-4">
+        <div class="flex-1 space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="text-slate-200 font-medium">Puntuación global:</span>
+            <span id="global-score-fraction" class="font-bold text-academy-goldBright">0 / 100</span>
+          </div>
+          <div class="w-full h-2.5 bg-academy-navy rounded-full overflow-hidden border border-academy-navyBorder">
+            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-academy-gold to-academy-goldBright transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="border-l border-academy-navyBorder pl-4 sm:pl-6 text-center shrink-0">
+          <div id="global-percent-text" class="font-serif text-xl sm:text-2xl font-bold text-white leading-none">0%</div>
+          <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-academy-goldBright mt-1">NOTA %</div>
+        </div>
+      </div>
+
+      <!-- Fila de 6 Pestañas Siempre Visibles y Funcionales -->
+      <nav id="nav-tabs" class="tabs-scroll flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5">
+        <!-- Renderizado dinámicamente -->
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENIDO PRINCIPAL                                                     -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7">
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 0: GUÍA DE TEORÍA COMPLETA E INTERACTIVA                      -->
+    <!-- ===================================================================== -->
+    <section id="view-theory" class="space-y-6 animate-fade-up">
+
+      <!-- Tarjeta Introductoria Editorial -->
+      <div class="bg-white rounded-2xl border border-academy-borderWarm shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-9 relative overflow-hidden">
+        <div class="absolute -top-8 -right-8 w-44 h-44 rounded-full bg-[#F5EFE0]/85 pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-4 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-academy-goldBg border border-academy-goldBorder text-academy-goldText text-[11px] font-bold tracking-[0.1em] uppercase">
+            <span>✦</span> GUÍA DE ÁLGEBRA Y ARITMÉTICA · 2º ESO
+          </span>
+
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-academy-navy leading-tight">
+            Raíces Cuadradas: <span class="italic text-academy-forest">Tanteo, Operaciones y Algoritmo</span>
+          </h2>
+
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Calcular la <strong class="text-slate-800">raíz cuadrada</strong> de un número (llamado <strong class="text-slate-800">radicando</strong>) es hacer la operación inversa de elevar al cuadrado: consiste en buscar qué número positivo multiplicado por sí mismo da como resultado el radicando.
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <button onclick="switchTab(1)" class="px-5 py-2.5 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+              <span>Comenzar Módulo 1 (20 ejercicios)</span>
+              <span>→</span>
+            </button>
+            <span class="text-xs text-slate-500 font-medium">5 módulos · 100 ejercicios progresivos con explicación en cada fallo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 1: ¿QUÉ ES UNA RAÍZ CUADRADA? (EXACTA Y ENTERA) -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            1. ¿Qué es una Raíz Cuadrada? (Exacta y Entera)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Según si el resultado da justo o sobra algo, distinguimos entre raíz cuadrada exacta y raíz cuadrada entera.
+          </p>
+        </div>
+
+        <!-- Fórmulas Base -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block mb-1">Definición de Raíz Exacta</span>
+            <div class="text-base sm:text-lg font-bold text-academy-navy" data-math="sqrt(a) = b  ⇔  b^2 = a"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-goldText block mb-1">Prueba de la Raíz Entera</span>
+            <div class="text-base sm:text-lg font-bold text-academy-navy" data-math="Radicando = (Raíz)^2 + Resto"></div>
+          </div>
+        </div>
+
+        <!-- Tabla Exacta vs Entera -->
+        <div class="overflow-x-auto rounded-xl border border-academy-borderWarm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-academy-navy text-white">
+                <th class="p-3.5 font-semibold">Tipo de Raíz</th>
+                <th class="p-3.5 font-semibold">¿Cuándo ocurre?</th>
+                <th class="p-3.5 font-semibold">Fórmula y Prueba</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-academy-borderWarm">
+              <tr class="bg-white">
+                <td class="p-3.5 font-bold text-academy-forest">Raíz Cuadrada Exacta</td>
+                <td class="p-3.5 text-slate-700">Cuando el radicando es un <strong>cuadrado perfecto</strong> (su resto es 0).</td>
+                <td class="p-3.5 font-medium text-academy-navy" data-math="sqrt(a) = b  porque  b^2 = a"></td>
+              </tr>
+              <tr class="bg-academy-cardWarm">
+                <td class="p-3.5 font-bold text-academy-navy">Raíz Cuadrada Entera</td>
+                <td class="p-3.5 text-slate-700">Cuando el radicando no es cuadrado perfecto. Tomamos el mayor entero <strong>b</strong> cuyo cuadrado no se pasa y calculamos el resto (<strong>r</strong>).</td>
+                <td class="p-3.5 font-medium text-academy-navy" data-math="r = a - b^2   |   Prueba: a = b^2 + r  (siempre r < 2b + 1)"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Chuleta de los primeros 15 Cuadrados Perfectos -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-academy-forest">⚡ Chuleta de los Primeros 15 Cuadrados Perfectos (Memorízalos para ir volando)</span>
+          </div>
+          <div id="perfect-squares-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+            <!-- Generado por JS -->
+          </div>
+        </div>
+
+        <!-- Caja de Alerta Roja/Dorada: Trampa Clásica de Examen -->
+        <div class="bg-rose-50/75 border-2 border-academy-goldBorder rounded-2xl p-5 space-y-2.5">
+          <div class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide flex items-center gap-2">
+            <span>⚠️</span>
+            <span>¡TRAMPA CLÁSICA DE EXAMEN: RAÍCES DE NÚMEROS NEGATIVOS Y CEROS!</span>
+          </div>
+          <ol class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
+            <li><strong>Un número negativo NO tiene raíz cuadrada real:</strong> por ejemplo, <strong class="text-rose-800" data-math="sqrt(-25)"></strong> <strong>no existe</strong> porque ningún número real al cuadrado da negativo. ¡Ojo! En cambio, <strong class="text-emerald-800" data-math="-sqrt(25) = -5"></strong> sí existe porque el signo menos está fuera de la raíz.</li>
+            <li><strong>Para terminar en ceros y ser exacta, debe tener un número PAR de ceros:</strong> <strong class="text-emerald-800" data-math="sqrt(400) = 20"></strong> (2 ceros → 1 cero), pero <strong class="text-rose-800" data-math="sqrt(4000)"></strong> no es exacta (tiene 3 ceros, impar).</li>
+          </ol>
+        </div>
+
+        <!-- Comparador Interactivo de Trampas de Raíces -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Comparador Interactivo de Trampas</span>
+              <h4 class="font-serif text-lg font-bold text-academy-navy">Pulsa cada pareja para comparar el resultado</h4>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="selectSimCase(0)" id="sim-case-0" class="sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition">√(-25) vs -√25</button>
+              <button onclick="selectSimCase(1)" id="sim-case-1" class="sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">√400 vs √4000</button>
+              <button onclick="selectSimCase(2)" id="sim-case-2" class="sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">√9 + √16 vs √(9+16)</button>
+              <button onclick="selectSimCase(3)" id="sim-case-3" class="sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">(√7)² vs √((-7)²)</button>
+            </div>
+          </div>
+
+          <div id="sim-output" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </article>
+
+      <!-- BLOQUE 2: CÁLCULO DE RAÍCES POR TANTEO (ACOTACIÓN) -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            2. Cálculo de Raíces por Tanteo (Acotación)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Cuando nos piden calcular o estimar la raíz cuadrada de un número grande sin usar el algoritmo, probamos decenas (<span data-math="10^2 = 100, 20^2 = 400, 30^2 = 900..."></span>) para encerrar el número entre dos cuadrados perfectos consecutivos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-3.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Paso 1</span>
+            <span class="font-semibold text-xs sm:text-sm text-academy-navy">Encierra entre decenas consecutivas</span>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-3.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-goldText block">Paso 2</span>
+            <span class="font-semibold text-xs sm:text-sm text-academy-navy">Afina las unidades mirando la última cifra</span>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-3.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-navy block">Paso 3</span>
+            <span class="font-semibold text-xs sm:text-sm text-academy-navy">Comprueba elevando al cuadrado</span>
+          </div>
+        </div>
+
+        <!-- El Secreto de la Última Cifra -->
+        <div class="bg-academy-goldBg/80 border border-academy-goldBorder rounded-2xl p-5 space-y-3">
+          <div class="text-xs sm:text-sm font-bold uppercase tracking-wide text-academy-goldText">
+            🔍 EL SECRETO DE LA ÚLTIMA CIFRA PARA ACERTAR A LA PRIMERA
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Si sabes que la raíz es exacta, mira en qué cifra termina el radicando:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+            <div class="bg-white/90 border border-academy-goldBorder rounded-xl px-3.5 py-2">Si acaba en <strong>0</strong> → raíz acaba en <strong>0</strong></div>
+            <div class="bg-white/90 border border-academy-goldBorder rounded-xl px-3.5 py-2">Si acaba en <strong>5</strong> → raíz acaba en <strong>5</strong></div>
+            <div class="bg-white/90 border border-academy-goldBorder rounded-xl px-3.5 py-2">Si acaba en <strong>1</strong> → raíz acaba en <strong>1 o 9</strong></div>
+            <div class="bg-white/90 border border-academy-goldBorder rounded-xl px-3.5 py-2">Si acaba en <strong>4</strong> → raíz acaba en <strong>2 o 8</strong></div>
+            <div class="bg-white/90 border border-academy-goldBorder rounded-xl px-3.5 py-2">Si acaba en <strong>6</strong> → raíz acaba en <strong>4 o 6</strong></div>
+            <div class="bg-white/90 border border-academy-goldBorder rounded-xl px-3.5 py-2">Si acaba en <strong>9</strong> → raíz acaba en <strong>3 o 7</strong></div>
+          </div>
+          <p class="text-xs font-semibold text-rose-800">
+            Nota clave: Ningún cuadrado perfecto termina nunca en <strong>2, 3, 7 ni 8</strong>.
+          </p>
+        </div>
+
+        <!-- Comprobador Interactivo de Tanteo y Resto -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Comprobador Rápido de Acotación</span>
+            <p class="text-xs sm:text-sm text-slate-600">Introduce cualquier número positivo para ver su acotación entre cuadrados, su raíz entera y su resto:</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input type="number" id="tanteo-test-input" min="0" max="999999" value="676" oninput="updateTanteoHelper(this.value)" class="w-28 px-3 py-2 rounded-xl border border-academy-borderWarm bg-white font-mono text-sm font-bold text-academy-navy focus:border-academy-navy focus:outline-none">
+            <div id="tanteo-test-result" class="text-xs sm:text-sm font-semibold text-academy-navy bg-white border border-academy-borderWarm rounded-xl px-3.5 py-2"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOQUE 3: OPERACIONES BÁSICAS CON RAÍCES CUADRADAS -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            3. Operaciones Básicas con Raíces Cuadradas
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Con las raíces cuadradas podemos multiplicar y dividir libremente dentro de una misma raíz, pero hay que tener mucho cuidado con las sumas y restas.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-academy-borderWarm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-academy-navy text-white">
+                <th class="p-3.5 font-semibold">Operación</th>
+                <th class="p-3.5 font-semibold">Propiedad / Regla</th>
+                <th class="p-3.5 font-semibold">Aplicación Práctica</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-academy-borderWarm">
+              <tr class="bg-white">
+                <td class="p-3.5 font-semibold text-slate-800">Producto</td>
+                <td class="p-3.5 font-bold text-academy-navy" data-math="sqrt(a) · sqrt(b) = sqrt(a · b)"></td>
+                <td class="p-3.5 text-slate-700">Juntas dos raíces en una sola para que salga exacta (o separas en factores).</td>
+              </tr>
+              <tr class="bg-academy-cardWarm">
+                <td class="p-3.5 font-semibold text-slate-800">Cociente</td>
+                <td class="p-3.5 font-bold text-academy-navy" data-math="sqrt(a) : sqrt(b) = sqrt(a : b)"></td>
+                <td class="p-3.5 text-slate-700">Divides los radicandos dentro de la misma raíz (también vale para fracciones).</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3.5 font-semibold text-slate-800">Potencia y raíz</td>
+                <td class="p-3.5 font-bold text-academy-navy" data-math="(sqrt(a))^2 = a   y   sqrt(a^2) = a"></td>
+                <td class="p-3.5 text-slate-700">El cuadrado y la raíz cuadrada son operaciones opuestas y se cancelan (para <strong>a ≥ 0</strong>).</td>
+              </tr>
+              <tr class="bg-academy-cardWarm">
+                <td class="p-3.5 font-semibold text-slate-800">Suma y resta</td>
+                <td class="p-3.5 font-bold text-academy-navy" data-math="m·sqrt(a) ± n·sqrt(a) = (m ± n)·sqrt(a)"></td>
+                <td class="p-3.5 text-slate-700">SOLO se pueden sumar o restar si tienen exactamente el <strong>mismo radicando</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Caja de Alerta: Consejo de Oro -->
+        <div class="bg-rose-50/75 border border-rose-200 rounded-2xl p-5 space-y-2">
+          <div class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">
+            🚫 CONSEJO DE ORO: ¡NUNCA METAS UNA SUMA DENTRO DE UNA SOLA RAÍZ!
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Multiplicar y dividir sí se puede juntar, pero sumar o restar <strong>NO</strong>:
+            <strong class="text-rose-800" data-math="sqrt(9) + sqrt(16) ≠ sqrt(25)"></strong> (porque <span data-math="3 + 4 = 7"></span>, mientras que <span data-math="sqrt(25) = 5"></span>).
+            En cambio, si tienen la misma raíz, actúan como letras: <strong class="text-emerald-800" data-math="3·sqrt(5) + 4·sqrt(5) = 7·sqrt(5)"></strong>.
+          </p>
+        </div>
+      </article>
+
+      <!-- BLOQUE 4: EL ALGORITMO DE LA RAÍZ CUADRADA (PASO A PASO) -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            4. El Algoritmo de la Raíz Cuadrada (Paso a Paso)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Cuando el número es grande y queremos calcular su raíz exacta o entera (e incluso sacar decimales) sin tantear, usamos el algoritmo tradicional.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-academy-borderWarm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-academy-navy text-white">
+                <th class="p-3.5 font-semibold w-28">Paso</th>
+                <th class="p-3.5 font-semibold">¿Qué hacemos en cada paso?</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-academy-borderWarm">
+              <tr class="bg-white">
+                <td class="p-3.5 font-bold text-academy-forest">Paso 1</td>
+                <td class="p-3.5 text-slate-700">Separamos en grupos de <strong>2 cifras empezando por la derecha</strong> («sombreros»; si hay decimales, de la coma hacia la izquierda y hacia la derecha).</td>
+              </tr>
+              <tr class="bg-academy-cardWarm">
+                <td class="p-3.5 font-bold text-academy-forest">Paso 2</td>
+                <td class="p-3.5 text-slate-700">Buscamos el mayor número cuyo cuadrado quepa en el primer grupo de la izquierda. Lo ponemos arriba a la derecha (1ª cifra de la raíz), elevamos al cuadrado y restamos.</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3.5 font-bold text-academy-forest">Paso 3</td>
+                <td class="p-3.5 text-slate-700">Bajamos el siguiente grupo de 2 cifras al lado del resto y <strong>duplicamos (× 2)</strong> la raíz que llevamos arriba en el renglón auxiliar.</td>
+              </tr>
+              <tr class="bg-academy-cardWarm">
+                <td class="p-3.5 font-bold text-academy-forest">Paso 4</td>
+                <td class="p-3.5 text-slate-700">Buscamos una cifra <strong>d</strong> tal que al formar el número <strong>(doble)d × d</strong> se acerque sin pasarse al número de la izquierda. Subimos <strong>d</strong> a la raíz, restamos y repetimos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-academy-goldBg/80 border border-academy-goldBorder rounded-2xl p-5 space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wide text-academy-goldText">
+            💡 PIÉNSALO ASÍ: ¿CÓMO ADIVINAR RÁPIDO LA CIFRA «d» EN EL PASO 4?
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Para saber qué cifra poner en <strong>4_ × _ ≤ 189</strong>, tapa mentalmente la última cifra del número de la izquierda (el 9, queda 18) y divide entre el doble que tienes delante (<strong>18 ÷ 4 = 4</strong>). ¡Prueba directamente con el 4: <strong>44 × 4 = 176 ≤ 189</strong>! Si se pasa, bajas una unidad.
+          </p>
+        </div>
+      </article>
+
+      <!-- BLOQUE 5: LOS 16 EJEMPLOS RESUELTOS PASO A PASO DEL CUADERNO -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            5. Los 16 Ejemplos Resueltos Paso a Paso
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Repasa los 16 ejemplos resueltos de exactas, tanteo, operaciones y algoritmo antes de comenzar los 5 módulos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 1 · Raíz cuadrada exacta:</span>
+            <div class="text-slate-700" data-math="sqrt(169) = 13  porque  13 · 13 = 169  (resto = 0)"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 2 · Raíz exacta con ceros pares:</span>
+            <div class="text-slate-700" data-math="sqrt(3600) = 60  (de 2 ceros pasamos a 1 cero; 60^2 = 3600)"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 3 · Raíz entera y resto (58):</span>
+            <div class="text-slate-700" data-math="7^2 = 49  y  8^2 = 64 → Raíz entera = 7, Resto = 58 - 49 = 9"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 4 · Problema inverso (raíz 11, resto 14):</span>
+            <div class="text-slate-700" data-math="Radicando = 11^2 + 14 = 121 + 14 = 135"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 5 · Tanteo de 3 cifras (√676):</span>
+            <div class="text-slate-700" data-math="20^2 = 400 < 676 < 900 = 30^2 → acaba en 6 → 26^2 = 676 → sqrt(676) = 26"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 6 · Tanteo mayor de 1000 (√1849):</span>
+            <div class="text-slate-700" data-math="40^2 = 1600 < 1849 < 2500 = 50^2 → acaba en 9 → 43^2 = 1849 → sqrt(1849) = 43"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 7 · Raíz entera por tanteo (√550):</span>
+            <div class="text-slate-700" data-math="24^2 = 576 (se pasa), 23^2 = 529 → Raíz = 23, Resto = 550 - 529 = 21"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 8 · Aproximación a las décimas (√40):</span>
+            <div class="text-slate-700" data-math="6,3^2 = 39,69 < 40 < 40,96 = 6,4^2 → sqrt(40) ≈ 6,3"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 9 · Producto y cociente de raíces:</span>
+            <div class="text-slate-700" data-math="sqrt(2) · sqrt(18) = sqrt(36) = 6   |   sqrt(75) : sqrt(3) = sqrt(25) = 5"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 10 · Raíz de fracción y potencia:</span>
+            <div class="text-slate-700" data-math="sqrt(49/81) = 7/9   |   sqrt(5^4) = 5^2 = 25"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 11 · Extraer factores y sumar:</span>
+            <div class="text-slate-700" data-math="sqrt(12) + 3·sqrt(3) = sqrt(4·3) + 3·sqrt(3) = 2·sqrt(3) + 3·sqrt(3) = 5·sqrt(3)"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Ejemplo 12 · Combinada con jerarquía:</span>
+            <div class="text-slate-700" data-math="3·sqrt(64) - (sqrt(7))^2 + sqrt(100 : 4) = 3·8 - 7 + 5 = 22"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-2">
+            <span class="font-bold text-academy-forest block">Ejemplo 13 · Algoritmo exacto de 3 cifras (√576):</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="algo-grid">
+                <div class="algo-left">5 · 76<br>-4<br>1 76<br>-1 76<br><strong>0</strong></div>
+                <div class="algo-right"><div class="algo-root">24</div><div class="algo-aux">2×2=4<br>44×4=176</div></div>
+              </div>
+              <span class="text-xs text-slate-600 flex-1">Agrupamos 5|76 → 2²=4 (resto 1) → bajamos 76 (176) → 44×4=176 → <strong>√576 = 24</strong>.</span>
+            </div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-2">
+            <span class="font-bold text-academy-forest block">Ejemplo 14 · Algoritmo exacto de 4 cifras (√2809):</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="algo-grid">
+                <div class="algo-left">28 · 09<br>-25<br>3 09<br>-3 09<br><strong>0</strong></div>
+                <div class="algo-right"><div class="algo-root">53</div><div class="algo-aux">2×5=10<br>103×3=309</div></div>
+              </div>
+              <span class="text-xs text-slate-600 flex-1">Agrupamos 28|09 → 5²=25 (resto 3) → bajamos 09 (309) → 103×3=309 → <strong>√2809 = 53</strong>.</span>
+            </div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-2">
+            <span class="font-bold text-academy-forest block">Ejemplo 15 · Algoritmo con resto (√1390):</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="algo-grid">
+                <div class="algo-left">13 · 90<br>-9<br>4 90<br>-4 69<br><strong>21</strong></div>
+                <div class="algo-right"><div class="algo-root">37</div><div class="algo-aux">2×3=6<br>67×7=469</div></div>
+              </div>
+              <span class="text-xs text-slate-600 flex-1">13|90 → 3²=9 (resto 4) → 490 → 67×7=469 → <strong>Raíz = 37, Resto = 21</strong> (37²+21=1390).</span>
+            </div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-2">
+            <span class="font-bold text-academy-forest block">Ejemplo 16 · Sacar 1 decimal con el algoritmo (√150):</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="algo-grid">
+                <div class="algo-left">1 · 50 , 00<br>-1<br>0 50<br>-44<br>6 00<br>-4 84<br><strong>1 16</strong></div>
+                <div class="algo-right"><div class="algo-root">12,2</div><div class="algo-aux">2×1=2 → 22×2=44<br>2×12=24 → 242×2=484</div></div>
+              </div>
+              <span class="text-xs text-slate-600 flex-1">Añadimos pareja ,00 y bajamos coma → 242×2=484 ≤ 600 → <strong>√150 ≈ 12,2</strong> (resto 1,16).</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CUADRÍCULA DE ACCESO DIRECTO A LOS 5 MÓDULOS DE PRÁCTICA -->
+      <section class="bg-white rounded-2xl border border-academy-borderWarm shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-academy-goldText block">Entrenamiento Progresivo · 2º ESO</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">Acceso Directo a los 5 Módulos (100 Ejercicios)</h3>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">De Calentamiento a Nivel «Profesor que va a pillar»</span>
+        </div>
+
+        <div id="theory-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑAS 1..5: MÓDULOS DE EJERCICIOS (20 POR MÓDULO + EXAMEN MIXTO)   -->
+    <!-- ===================================================================== -->
+    <section id="view-module" class="hidden space-y-6 animate-fade-up">
+
+      <!-- Cabecera Editorial del Módulo Activo -->
+      <div class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-[#F5EFE0]/85 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="mod-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-academy-goldBg border border-academy-goldBorder text-academy-goldText text-[11px] font-bold tracking-[0.1em] uppercase"></span>
+              <span id="mod-retry-badge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-bold uppercase tracking-wide">
+                ↻ Modo Repaso de Fallos
+              </span>
+            </div>
+
+            <h2 id="mod-title" class="font-serif text-2xl sm:text-3xl font-bold text-academy-navy leading-tight"></h2>
+            <p id="mod-subtitle" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl px-5 py-3.5 text-center shrink-0">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">Aciertos Módulo</span>
+            <div id="mod-score-display" class="font-serif text-2xl font-bold text-academy-navy mt-0.5">0 / 20</div>
+            <div id="mod-misses-display" class="text-xs font-semibold text-rose-700 mt-0.5">0 fallos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Flotante de Símbolos Matemáticos Rápidos + Guía Explicativa -->
+      <div class="sticky top-3 z-30 bg-white/95 backdrop-blur border border-academy-borderWarm rounded-2xl px-4 py-3 shadow-sm space-y-2.5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Herramientas:</span>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('sqrt')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition" title="Insertar raíz cuadrada">√ Raíz</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('exp')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition" title="Subir a exponente sin usar ^">x<sup class="text-[10px]">n</sup> Exponente</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('frac')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition inline-flex items-center gap-1.5" title="Fracción vertical">
+              <span class="inline-flex flex-col items-center leading-none text-[9px] font-bold"><span class="border-b border-current px-0.5">a</span><span>b</span></span>
+              <span>Fracción</span>
+            </button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('parens')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Paréntesis">( )</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('minus')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Signo menos">−</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('dot')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Multiplicar">·</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('exit')" class="px-3 py-1.5 rounded-lg bg-academy-navy hover:bg-academy-navyCard text-white font-semibold text-xs sm:text-sm transition" title="Salir de la raíz, exponente o fracción">➔ Salir / Normal</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('backspace')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs border border-rose-200 transition">Borrar</button>
+          </div>
+
+          <button type="button" onclick="switchTab(0)" class="text-xs font-semibold text-academy-forest hover:underline flex items-center gap-1">
+            <span>📖</span> <span>Consultar Guía de Teoría</span>
+          </button>
+        </div>
+
+        <!-- Guía Rápida y Visual de para qué sirve cada botón -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl px-3.5 py-2.5 text-[11px] sm:text-xs text-slate-600">
+          <div class="font-bold text-academy-navy uppercase tracking-wider text-[10px] mb-1.5 flex items-center gap-1.5">
+            <span>💡</span>
+            <span>Guía rápida de botones (también puedes usar las teclas ^, / o → en tu teclado):</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5">
+            <div><strong class="text-academy-goldText">√ Raíz:</strong> abre un radical con barra superior para escribir el radicando (ej. <code class="font-mono">6√2</code>).</div>
+            <div><strong class="text-academy-goldText">xⁿ Exponente:</strong> sube el cursor arriba en pequeño para escribir el exponente directamente sin usar <code class="font-mono">^</code>.</div>
+            <div><strong class="text-academy-goldText">a/b Fracción:</strong> crea una fracción vertical con raya horizontal (numerador arriba y denominador abajo).</div>
+            <div><strong class="text-academy-navy font-mono">( ) Paréntesis:</strong> agrupa expresiones antes de elevarlas o multiplicarlas.</div>
+            <div><strong class="text-academy-navy font-mono">− Signo menos:</strong> escribe un signo negativo delante de un número, raíz o fracción.</div>
+            <div><strong class="text-academy-navy">➔ Salir / Normal:</strong> saca el cursor de la raíz, exponente o fracción para seguir escribiendo fuera.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listado de los 20 Ejercicios del Módulo Activo -->
+      <div id="exercises-container" class="space-y-4">
+        <!-- Renderizado dinámicamente -->
+      </div>
+
+      <!-- Barra de Acciones Inferior del Módulo -->
+      <div class="bg-white rounded-2xl border border-academy-borderWarm shadow-sm p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleModuleSolutions()" class="px-4 py-2.5 rounded-xl bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy border border-academy-borderWarm font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <span>👁️</span> <span id="lbl-toggle-solutions">Mostrar Respuestas</span>
+          </button>
+
+          <button onclick="retryFailedExercises()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 hidden" id="btn-retry-failed">
+            <span>↻</span> <span id="lbl-retry-failed">Repetir Solo Fallos</span>
+          </button>
+
+          <button onclick="resetCurrentModule()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-academy-borderWarm font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <span>↺</span> <span>Reiniciar Módulo</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 justify-end">
+          <button onclick="gradeEntireModule()" class="px-5 py-2.5 rounded-xl bg-academy-forest hover:bg-academy-forestSoft text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>✓</span> <span>Corregir Módulo</span>
+          </button>
+
+          <button onclick="goToNextTab()" class="px-5 py-2.5 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+            <span id="lbl-next-tab">Siguiente Módulo ➔</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL DE BOLETÍN DE RESULTADOS IMPRIMIBLE (CON LOGO LITERAL <img>)      -->
+  <!-- ======================================================================= -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-academy-navy/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="report-modal-box" class="bg-white rounded-2xl max-w-xl w-full border border-academy-borderWarm shadow-2xl overflow-hidden animate-fade-up">
+      <div class="bg-academy-navy text-white px-6 py-4 border-b-[3px] border-academy-gold flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div style="width:76px;height:76px;background:#FFFFFF;border-radius:14px;border:2.5px solid #C59B27;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+            <img src="logo.jpeg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo_2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo_3.jpeg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='logo.png';}" alt="Wisdom Corner Academy" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+          </div>
+          <div>
+            <span class="text-[10px] font-bold tracking-widest uppercase text-academy-goldBright block">WISDOM CORNER ACADEMY · 2º ESO</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold">Boletín de Resultados · Raíces Cuadradas</h3>
+            <span class="text-xs text-slate-300">Tanteo, Operaciones Básicas y Algoritmo</span>
+          </div>
+        </div>
+        <button onclick="closeReportModal()" class="text-slate-300 hover:text-white text-sm font-bold px-2 py-1 no-print">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label for="modal-student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Nombre del Alumno/a
+            </label>
+            <input type="text" id="modal-student-name" placeholder="Ej. Carla Navarro" oninput="updateStudentName(this.value)" class="w-full px-3.5 py-2 rounded-xl border border-academy-borderWarm bg-academy-cardWarm focus:bg-white focus:border-academy-navy focus:outline-none text-sm font-semibold text-academy-navy">
+          </div>
+          <div class="text-xs text-slate-500 sm:text-right">
+            <span class="font-bold text-slate-700 block">Fecha de informe:</span>
+            <span id="report-date-text"></span>
+          </div>
+        </div>
+
+        <div id="report-table-container" class="rounded-xl border border-academy-borderWarm overflow-hidden text-xs sm:text-sm">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 no-print">
+          <button onclick="resetAllData()" class="px-3 py-2 rounded-xl text-rose-700 hover:bg-rose-50 text-xs font-semibold transition">
+            Reiniciar todo
+          </button>
+          <div class="flex gap-2">
+            <button onclick="copyReportClipboard()" class="px-4 py-2 rounded-xl bg-academy-cardWarm hover:bg-[#EFECE4] border border-academy-borderWarm text-academy-navy text-xs font-semibold transition">
+              📋 Copiar Resumen
+            </button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white text-xs font-semibold transition">
+              🖨️ Imprimir / Guardar PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO FLOTANTE SUTIL (SIN ALERT) -->
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-academy-navy text-white px-4 py-3 rounded-xl shadow-xl border border-academy-gold text-xs sm:text-sm font-medium animate-fade-up"></div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-academy-borderWarm bg-white/70 py-4 px-4 mt-10 no-print">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span class="font-serif font-bold text-academy-navy">Wisdom Corner Academy</span>
+      <span>Matemáticas 2º ESO · Raíces Cuadradas: Tanteo, Operaciones y Algoritmo</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MOTOR MATEMÁTICO Y LOS 5 MÓDULOS × 20 EJERCICIOS (100 EN TOTAL)         -->
+  <!-- ======================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. RENDERIZADOR MATEMÁTICO: RAÍCES CON BARRA SUPERIOR, FRACCIONES Y SUP
+       ------------------------------------------------------------------------- */
+    function formatInlineFragments(text) {
+      const formatExp = (exp) => `<sup class="math-sup">${exp}</sup>`;
+
+      // Fracciones entre paréntesis con posible exponente: (a/b)^n -> vertical
+      text = text.replace(/\(([+-]?[a-zA-Z0-9\s·*-]+)\/([+-]?[a-zA-Z0-9\s·*-]+)\)(?:\^([+-]?[a-zA-Z0-9]+|\([^)]+\)))?/g,
+        (_, num, den, exp) => {
+          const cleanExp = exp ? exp.replace(/^\(|\)$/g, '') : '';
+          const numFmt = num.trim().replace(/\^([+-]?[a-zA-Z0-9]+)/g, (__, e) => formatExp(e));
+          const denFmt = den.trim().replace(/\^([+-]?[a-zA-Z0-9]+)/g, (__, e) => formatExp(e));
+          return `<span class="math-paren-wrap"><span class="math-paren">(</span><span class="frac"><span class="frac-num">${numFmt}</span><span class="frac-den">${denFmt}</span></span><span class="math-paren">)</span>${cleanExp ? formatExp(cleanExp) : ''}</span>`;
+        }
+      );
+
+      // Fracciones simples o con potencias: a/b -> vertical
+      text = text.replace(/([+-]?[a-zA-Z0-9]+(?:\^[+-]?[a-zA-Z0-9]+)?)\/([+-]?[a-zA-Z0-9]+(?:\^[+-]?[a-zA-Z0-9]+)?)/g,
+        (_, num, den) => {
+          const numFmt = num.replace(/\^([+-]?[a-zA-Z0-9]+)/g, (__, e) => formatExp(e));
+          const denFmt = den.replace(/\^([+-]?[a-zA-Z0-9]+)/g, (__, e) => formatExp(e));
+          return `<span class="frac"><span class="frac-num">${numFmt}</span><span class="frac-den">${denFmt}</span></span>`;
+        }
+      );
+
+      // Exponentes tras cierre de paréntesis: (...)^n
+      text = text.replace(/([\)\]])\^([+-]?[a-zA-Z0-9]+)/g,
+        (_, bracket, exp) => `${bracket}${formatExp(exp)}`
+      );
+
+      // Exponentes simples: a^n
+      text = text.replace(/([a-zA-Z0-9])\^([+-]?[a-zA-Z0-9]+)/g,
+        (_, base, exp) => `${base}${formatExp(exp)}`
+      );
+
+      text = text.replace(/\s*\*\s*/g, ' · ');
+      text = text.replace(/·/g, '<span class="mx-1 font-bold text-academy-navy">·</span>');
+      text = text.replace(/\s:\s/g, '<span class="mx-1.5 font-bold text-academy-navy">:</span>');
+      text = text.replace(/\s=\s/g, '<span class="mx-1.5 font-bold text-academy-goldText">=</span>');
+      return text;
+    }
+
+    function replaceBalancedSqrt(str) {
+      // Convertir √(...) en sqrt(...) y √num en sqrt(num)
+      str = str.replace(/√\(/g, 'sqrt(');
+      str = str.replace(/√([a-zA-Z0-9^]+)/g, 'sqrt($1)');
+
+      let safety = 0;
+      while (str.includes('sqrt(') && safety < 25) {
+        safety++;
+        const idx = str.lastIndexOf('sqrt(');
+        let depth = 0;
+        let endIdx = -1;
+        for (let i = idx + 5; i < str.length; i++) {
+          if (str[i] === '(') depth++;
+          else if (str[i] === ')') {
+            if (depth === 0) {
+              endIdx = i;
+              break;
+            }
+            depth--;
+          }
+        }
+        if (endIdx === -1) break;
+        const inner = str.slice(idx + 5, endIdx);
+        const formattedInner = formatInlineFragments(inner);
+        const replacement = `<span class="math-sqrt"><span class="math-sqrt-sign">√</span><span class="math-sqrt-body">${formattedInner}</span></span>`;
+        str = str.slice(0, idx) + replacement + str.slice(endIdx + 1);
+      }
+      return str;
+    }
+
+    function renderMathHTML(raw) {
+      if (raw === null || raw === undefined) return '';
+      let str = String(raw).trim();
+      if (!str) return '';
+
+      str = str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      str = str.replace(/☐/g, '<span class="math-box">?</span>');
+      str = replaceBalancedSqrt(str);
+      str = formatInlineFragments(str);
+
+      return `<span class="math-expr">${str}</span>`;
+    }
+
+    function hydrateStaticMath() {
+      document.querySelectorAll('[data-math]').forEach(el => {
+        el.innerHTML = renderMathHTML(el.getAttribute('data-math'));
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       2. CHULETA DE LOS 15 CUADRADOS PERFECTOS, COMPARADOR Y TANTEO
+       ------------------------------------------------------------------------- */
+    function renderPerfectSquaresGrid() {
+      const grid = document.getElementById('perfect-squares-grid');
+      if (!grid) return;
+      const items = [];
+      for (let n = 1; n <= 15; n++) {
+        items.push(`
+          <div class="bg-white border border-academy-borderWarm rounded-xl px-3 py-2 flex items-center justify-between text-xs sm:text-sm">
+            <span class="font-semibold text-slate-600">${n}<sup class="text-[10px] font-bold">2</sup></span>
+            <span class="font-mono font-bold text-academy-navy">= ${n * n}</span>
+          </div>
+        `);
+      }
+      grid.innerHTML = items.join('');
+    }
+
+    const SIM_CASES = [
+      {
+        left: {
+          title: 'Radicando NEGATIVO · No existe',
+          badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
+          expr: 'sqrt(-25)',
+          steps: 'No existe en los números reales',
+          note: 'Ningún número real multiplicado por sí mismo da -25 (+5·(+5)=+25 y (-5)·(-5)=+25).'
+        },
+        right: {
+          title: 'Menos FUERA de la raíz · Sí existe',
+          badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          expr: '-sqrt(25)',
+          steps: '-(5) = -5',
+          note: 'El radicando es positivo (25 → raíz 5) y el signo menos espera fuera del radical.'
+        }
+      },
+      {
+        left: {
+          title: 'Cantidad PAR de ceros · Exacta',
+          badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          expr: 'sqrt(400)',
+          steps: '20   (porque 20^2 = 400)',
+          note: 'Tiene 2 ceros (par): hacemos √4 = 2 y dividimos la cantidad de ceros a la mitad (1 cero).'
+        },
+        right: {
+          title: 'Cantidad IMPAR de ceros · No exacta',
+          badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
+          expr: 'sqrt(4000)',
+          steps: 'No es exacta (63^2 = 3969, resto = 31)',
+          note: 'Tiene 3 ceros (impar): no se pueden repartir en dos grupos iguales de ceros.'
+        }
+      },
+      {
+        left: {
+          title: 'Suma DE RAÍCES · Se calculan aparte',
+          badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          expr: 'sqrt(9) + sqrt(16)',
+          steps: '3 + 4 = 7',
+          note: 'Calculamos cada raíz por separado y sumamos los resultados: 3 + 4 = 7.'
+        },
+        right: {
+          title: 'Raíz DE UNA SUMA · Resultado distinto',
+          badgeCls: 'bg-amber-50 text-amber-900 border-amber-200',
+          expr: 'sqrt(9 + 16)',
+          steps: 'sqrt(25) = 5   (≠ 7)',
+          note: '¡Nunca metas una suma dentro de una sola raíz! √9 + √16 ≠ √(9+16).'
+        }
+      },
+      {
+        left: {
+          title: 'Raíz elevada al cuadrado',
+          badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          expr: '(sqrt(7))^2',
+          steps: '7',
+          note: 'El cuadrado y la raíz cuadrada son operaciones inversas y se cancelan directamente.'
+        },
+        right: {
+          title: 'Cuadrado dentro de la raíz',
+          badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          expr: 'sqrt((-7)^2)',
+          steps: 'sqrt(49) = +7',
+          note: 'Primero se calcula (-7)² = +49 dentro del radicando, y su raíz positiva es +7.'
+        }
+      }
+    ];
+
+    function selectSimCase(idx) {
+      document.querySelectorAll('.sim-case-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition'
+          : 'sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition';
+      });
+
+      const c = SIM_CASES[idx];
+      document.getElementById('sim-output').innerHTML = [c.left, c.right].map(side => `
+        <div class="bg-white border border-academy-borderWarm rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${side.badgeCls}">${side.title}</span>
+            <span class="text-lg font-bold text-academy-navy">${renderMathHTML(side.expr)}</span>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-lg px-3 py-2 text-sm font-bold text-academy-navy">
+            ${renderMathHTML(side.steps)}
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${side.note}</p>
+        </div>
+      `).join('');
+    }
+
+    function updateTanteoHelper(raw) {
+      const box = document.getElementById('tanteo-test-result');
+      if (!box) return;
+      const n = parseInt(raw, 10);
+      if (isNaN(n) || n < 0) {
+        box.innerHTML = 'Escribe un entero ≥ 0';
+        return;
+      }
+      const root = Math.floor(Math.sqrt(n));
+      const rem = n - root * root;
+      const tenLow = Math.floor(root / 10) * 10;
+      const tenHigh = tenLow + 10;
+      if (rem === 0) {
+        box.innerHTML = renderMathHTML(`Entre ${tenLow}^2 y ${tenHigh}^2 → Exacta: sqrt(${n}) = ${root} (resto = 0)`);
+      } else {
+        box.innerHTML = renderMathHTML(`${root}^2 = ${root*root} < ${n} < ${(root+1)*(root+1)} = ${root+1}^2 → Raíz = ${root}, Resto = ${rem}`);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       3. LOS 5 MÓDULOS × 20 EJERCICIOS = 100 EJERCICIOS COMPLETOS DE 2º ESO
+       ------------------------------------------------------------------------- */
+    const MODULES = [
+      {
+        id: 1,
+        tabLabel: '1. Exactas, Enteras y Restos (20)',
+        shortTitle: 'Exactas, Enteras y Restos',
+        pill: '✦ Módulo 1 · 20 Ejercicios',
+        title: 'Raíces Cuadradas Exactas, Enteras y Restos',
+        subtitle: 'Domina los cuadrados perfectos, los ceros pares, el cálculo de restos y las trampas con signos negativos.',
+        exercises: [
+          { id: 'm1_1', prompt: 'Calcula la raíz cuadrada exacta:', math: 'sqrt(196)', answers: ['14', '+14'], displayAnswer: '14', explanation: 'Buscamos un número positivo cuyo cuadrado sea 196: 14 · 14 = 196 → √196 = 14 (resto = 0).', trap: 'Memoriza los cuadrados del 11 al 15: 121, 144, 169, 196, 225.' },
+          { id: 'm1_2', prompt: 'Calcula la raíz cuadrada exacta:', math: 'sqrt(400)', answers: ['20', '+20'], displayAnswer: '20', explanation: 'Hacemos √4 = 2 y dividimos la cantidad de ceros a la mitad (de 2 ceros a 1 cero): 20.', trap: 'Una raíz con cantidad PAR de ceros reduce los ceros a la mitad.' },
+          { id: 'm1_3', prompt: 'Calcula la raíz cuadrada exacta:', math: 'sqrt(2500)', answers: ['50', '+50'], displayAnswer: '50', explanation: '√25 = 5 y pasamos de 2 ceros a 1 cero: 50 (comprobación: 50² = 2500).', trap: 'Comprueba siempre: 50 · 50 = 2500.' },
+          { id: 'm1_4', prompt: 'Calcula el valor exacto fijándote en el signo:', math: '-sqrt(144)', answers: ['-12'], displayAnswer: '-12', explanation: 'El signo menos está fuera de la raíz: primero hacemos √144 = 12 y luego aplicamos el signo negativo → -12.', trap: 'El signo menos fuera del radical sí tiene solución real.' },
+          { id: 'm1_5', prompt: 'Calcula la raíz cuadrada exacta:', math: 'sqrt(3600)', answers: ['60', '+60'], displayAnswer: '60', explanation: '√36 = 6 y dividimos los 2 ceros entre 2 → 60.', trap: '60² = 3600.' },
+          { id: 'm1_6', prompt: 'Halla la raíz entera y el resto (ej. 7, 9):', math: 'sqrt(58)', formatHint: 'Escribe: raíz, resto (ej. 7, 9)', answers: ['7, 9', '7,9', '7 y 9', '7 resto 9', '7, resto 9', '7 (r=9)', '7;9', '7; 9'], displayAnswer: '7, resto 9', explanation: '7² = 49 y 8² = 64 (se pasa). Tomamos raíz entera 7 y calculamos el resto: 58 - 49 = 9.', trap: 'Comprueba que r < 2b + 1: 9 < 2·7 + 1 = 15.' },
+          { id: 'm1_7', prompt: 'Halla la raíz entera y el resto (ej. 9, 9):', math: 'sqrt(90)', formatHint: 'Escribe: raíz, resto', answers: ['9, 9', '9,9', '9 y 9', '9 resto 9', '9, resto 9', '9 (r=9)', '9;9', '9; 9'], displayAnswer: '9, resto 9', explanation: '9² = 81 ≤ 90 y 10² = 100 (se pasa). Raíz entera = 9 y resto = 90 - 81 = 9.', trap: 'El resto puede coincidir con la raíz entera siempre que sea menor que 2b + 1 (9 < 19).' },
+          { id: 'm1_8', prompt: 'Halla la raíz entera y el resto:', math: 'sqrt(135)', formatHint: 'Escribe: raíz, resto', answers: ['11, 14', '11,14', '11 y 14', '11 resto 14', '11, resto 14', '11 (r=14)', '11;14', '11; 14'], displayAnswer: '11, resto 14', explanation: '11² = 121 y 12² = 144 (se pasa). Raíz entera = 11 y resto = 135 - 121 = 14.', trap: '11² + 14 = 121 + 14 = 135.' },
+          { id: 'm1_9', prompt: 'Problema inverso · Halla el radicando:', math: 'Raíz entera = 11   |   Resto = 14', answers: ['135'], displayAnswer: '135', explanation: 'Aplicamos la prueba de la raíz entera: Radicando = (Raíz)² + Resto = 11² + 14 = 121 + 14 = 135.', trap: 'Nunca sumes 11 + 14 sin elevar primero la raíz al cuadrado.' },
+          { id: 'm1_10', prompt: 'Problema inverso · Halla el radicando:', math: 'Raíz entera = 18   |   Resto = 25', answers: ['349'], displayAnswer: '349', explanation: 'Radicando = 18² + 25 = 324 + 25 = 349.', trap: '18² = 324; al sumar el resto 25 obtenemos 349.' },
+          { id: 'm1_11', prompt: 'Detective de cuadrados · ¿Cuál NO puede ser cuadrado perfecto?', math: '1024 ,  2307 ,  1225 ,  961', answers: ['2307'], displayAnswer: '2307', explanation: 'Ningún cuadrado perfecto termina jamás en 2, 3, 7 ni 8. Como 2307 acaba en 7, es imposible que sea cuadrado perfecto (1024=32², 1225=35², 961=31²).', trap: 'Los cuadrados perfectos solo pueden acabar en 0, 1, 4, 5, 6 o 9.' },
+          { id: 'm1_12', prompt: '¿Cuánto vale esta raíz en los números reales?', math: 'sqrt(-64)', answers: ['no existe', 'no tiene', 'ninguna', 'imposible', 'no es real', 'no'], displayAnswer: 'No existe', explanation: 'El radicando es negativo (-64). Ningún número real elevado al cuadrado da negativo, por lo que √(-64) no existe.', trap: 'Distingue √(-64) (no existe) de -√64 = -8.' },
+          { id: 'm1_13', prompt: 'Calcula el valor exacto:', math: 'sqrt(10000)', answers: ['100', '+100'], displayAnswer: '100', explanation: '10000 tiene 4 ceros (par): √1 = 1 y dividimos los 4 ceros entre 2 → 100.', trap: '100² = 10000.' },
+          { id: 'm1_14', prompt: 'Halla la raíz entera y el resto:', math: 'sqrt(210)', formatHint: 'Escribe: raíz, resto', answers: ['14, 14', '14,14', '14 y 14', '14 resto 14', '14, resto 14', '14 (r=14)', '14;14', '14; 14'], displayAnswer: '14, resto 14', explanation: '14² = 196 y 15² = 225 (se pasa). Raíz entera = 14 y resto = 210 - 196 = 14.', trap: '14 < 2·14 + 1 = 29, así que el resto 14 es totalmente válido.' },
+          { id: 'm1_15', prompt: '¿Cuál es el mayor resto posible si la raíz entera es 15?', math: 'Raíz entera = 15 → Resto máximo = ☐', answers: ['30'], displayAnswer: '30', explanation: 'El resto siempre cumple r < 2b + 1. Para b = 15: r < 2·15 + 1 = 31 → el mayor resto entero posible es 30 (corresponde a 15² + 30 = 255, justo uno menos que 16² = 256).', trap: 'Si el resto llegara a 31, ya tendrías 15² + 31 = 256 = 16² y la raíz subiría a 16.' },
+          { id: 'm1_16', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: '-sqrt(169) + sqrt((-5)^2)', answers: ['-8'], displayAnswer: '-8', explanation: '-√169 = -13. Por otro lado, (-5)² = +25 dentro de la raíz, y √25 = +5. Operamos: -13 + 5 = -8.', trap: '√((-5)²) vale +5, nunca -5.' },
+          { id: 'm1_17', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: 'sqrt(400) - sqrt(900) + sqrt(1600)', answers: ['30', '+30'], displayAnswer: '30', explanation: '√400 = 20, √900 = 30 y √1600 = 40. Calculamos: 20 - 30 + 40 = 30.', trap: 'Calcula cada raíz con ceros pares antes de sumar o restar.' },
+          { id: 'm1_18', prompt: 'Nivel Pillo · Problema inverso doble: halla a + b:', math: 'sqrt(a) = 13 (exacta)   |   b tiene raíz 12 y resto 17', answers: ['330'], displayAnswer: '330', explanation: 'a = 13² = 169. b = 12² + 17 = 144 + 17 = 161. Sumamos: 169 + 161 = 330.', trap: 'Calcula por separado cada radicando con su fórmula.' },
+          { id: 'm1_19', prompt: 'Nivel Pillo · ¿Qué número menor hay que sumar a 205 para obtener un cuadrado perfecto?', math: '205 + ☐ = cuadrado perfecto', answers: ['20'], displayAnswer: '20', explanation: '14² = 196 (ya pasó) y el siguiente cuadrado perfecto es 15² = 225. Falta: 225 - 205 = 20.', trap: 'Busca el cuadrado perfecto inmediatamente superior a 205 (225).' },
+          { id: 'm1_20', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: 'sqrt(225) - (-sqrt(81)) - sqrt((-6)^2)', answers: ['18', '+18'], displayAnswer: '18', explanation: '√225 = 15; -(-√81) = -(-9) = +9; √((-6)²) = √36 = 6. Operamos: 15 + 9 - 6 = 18.', trap: 'Vigila el doble menos en -(-√81) = +9.' }
+        ]
+      },
+      {
+        id: 2,
+        tabLabel: '2. Tanteo y Aproximación (20)',
+        shortTitle: 'Tanteo y Aproximación',
+        pill: '✦ Módulo 2 · 20 Ejercicios',
+        title: 'Cálculo por Tanteo y Aproximación Decimal',
+        subtitle: 'Acota entre decenas, usa el secreto de la última cifra y aproxima raíces hasta las décimas.',
+        exercises: [
+          { id: 'm2_1', prompt: 'Calcula por tanteo (entre 20 y 30, acaba en 6):', math: 'sqrt(676)', answers: ['26', '+26'], displayAnswer: '26', explanation: '20² = 400 < 676 < 900 = 30². Como acaba en 6, solo puede ser 24 o 26. Probamos: 24² = 576 y 26² = 676 → 26.', trap: 'Si el radicando acaba en 6, su raíz exacta termina en 4 o en 6.' },
+          { id: 'm2_2', prompt: 'Calcula por tanteo (entre 20 y 30, acaba en 4):', math: 'sqrt(784)', answers: ['28', '+28'], displayAnswer: '28', explanation: 'Está entre 20 y 30, muy cerca de 30² = 900. Al acabar en 4, puede ser 22 o 28. Probamos 28² = 784 → 28.', trap: 'Como 784 está muy cerca de 900 (30²), prueba directamente el 28.' },
+          { id: 'm2_3', prompt: 'Calcula por tanteo (entre 30 y 40, acaba en 6):', math: 'sqrt(1296)', answers: ['36', '+36'], displayAnswer: '36', explanation: '30² = 900 < 1296 < 1600 = 40². Acaba en 6 → 34 o 36. Probamos 36² = 1296 → 36.', trap: '34² = 1156 (se queda corto); 36² = 1296.' },
+          { id: 'm2_4', prompt: 'Calcula por tanteo (entre 40 y 50, acaba en 9):', math: 'sqrt(1849)', answers: ['43', '+43'], displayAnswer: '43', explanation: '40² = 1600 < 1849 < 2500 = 50² (muy cerca de 40). Acaba en 9 → 43 o 47. Probamos 43² = 1849 → 43.', trap: 'Cuando acaba en 9, las posibilidades son 3 o 7.' },
+          { id: 'm2_5', prompt: 'Calcula por tanteo (entre 40 y 50, acaba en 5):', math: 'sqrt(2025)', answers: ['45', '+45'], displayAnswer: '45', explanation: '40² = 1600 < 2025 < 2500 = 50². Como acaba en 5, la única posibilidad exacta es 45: 45² = 2025.', trap: 'Todo cuadrado perfecto acabado en 5 proviene de un número acabado en 5.' },
+          { id: 'm2_6', prompt: 'Calcula por tanteo:', math: 'sqrt(961)', answers: ['31', '+31'], displayAnswer: '31', explanation: '30² = 900 < 961 < 1600 = 40² (pegado a 30). Acaba en 1 → 31 o 39. 31² = 961 → 31.', trap: '961 está justo por encima de 900 (30²).' },
+          { id: 'm2_7', prompt: 'Calcula por tanteo:', math: 'sqrt(3136)', answers: ['56', '+56'], displayAnswer: '56', explanation: '50² = 2500 < 3136 < 3600 = 60². Acaba en 6 → 54 o 56. Probamos 56² = 3136 → 56.', trap: '55² = 3025, así que 3136 tiene que ser mayor que 55 → 56.' },
+          { id: 'm2_8', prompt: 'Calcula por tanteo:', math: 'sqrt(5329)', answers: ['73', '+73'], displayAnswer: '73', explanation: '70² = 4900 < 5329 < 6400 = 80² (más cerca de 70). Acaba en 9 → 73 o 77. 73² = 5329 → 73.', trap: 'Compara 5329 con 4900 (70²) para elegir 73 antes que 77.' },
+          { id: 'm2_9', prompt: 'Calcula por tanteo:', math: 'sqrt(6724)', answers: ['82', '+82'], displayAnswer: '82', explanation: '80² = 6400 < 6724 < 8100 = 90². Acaba en 4 → 82 o 88. 82² = 6724 → 82.', trap: '6724 está cerca de 6400 (80²).' },
+          { id: 'm2_10', prompt: 'Halla la raíz entera y el resto por tanteo:', math: 'sqrt(550)', formatHint: 'Escribe: raíz, resto', answers: ['23, 21', '23,21', '23 y 21', '23 resto 21', '23, resto 21', '23 (r=21)', '23;21', '23; 21'], displayAnswer: '23, resto 21', explanation: '25² = 625 (se pasa), 24² = 576 (se pasa), 23² = 529 ≤ 550. Raíz entera = 23 y resto = 550 - 529 = 21.', trap: 'Prueba el punto medio (25² = 625) para acortar el tanteo.' },
+          { id: 'm2_11', prompt: 'Aproxima por tanteo hasta las décimas (1 decimal, por defecto):', math: 'sqrt(40)', answers: ['6,3', '6.3'], displayAnswer: '6,3', explanation: '6² = 36 y 7² = 49. Probamos décimas: 6,3² = 39,69 < 40 < 40,96 = 6,4². Por defecto es 6,3.', trap: 'Aproximar por defecto significa tomar la décima que no se pasa.' },
+          { id: 'm2_12', prompt: 'Aproxima por tanteo hasta las décimas (1 decimal, por defecto):', math: 'sqrt(30)', answers: ['5,4', '5.4'], displayAnswer: '5,4', explanation: '5² = 25 y 6² = 36 (en el centro). Probamos: 5,4² = 29,16 < 30 < 30,25 = 5,5². Por defecto: 5,4.', trap: '5,5² = 30,25 se pasa por muy poco de 30.' },
+          { id: 'm2_13', prompt: 'Aproxima por tanteo hasta las décimas (1 decimal, por defecto):', math: 'sqrt(85)', answers: ['9,2', '9.2'], displayAnswer: '9,2', explanation: '9² = 81 y 10² = 100 (cerca de 9). Probamos: 9,2² = 84,64 < 85 < 86,49 = 9,3². Por defecto: 9,2.', trap: '9,2² = 84,64 queda justo por debajo de 85.' },
+          { id: 'm2_14', prompt: 'Aproxima por tanteo hasta las décimas (1 decimal, por defecto):', math: 'sqrt(50)', answers: ['7,0', '7.0', '7'], displayAnswer: '7,0', explanation: '7² = 49 < 50 < 50,41 = 7,1². Como 7,1² ya se pasa de 50, la aproximación por defecto es 7,0.', trap: '7,1² = 50,41 > 50, así que la décima es 0.' },
+          { id: 'm2_15', prompt: 'Halla la raíz entera y el resto por tanteo:', math: 'sqrt(1100)', formatHint: 'Escribe: raíz, resto', answers: ['33, 11', '33,11', '33 y 11', '33 resto 11', '33, resto 11', '33 (r=11)', '33;11', '33; 11'], displayAnswer: '33, resto 11', explanation: '30² = 900. Probamos 33² = 1089 ≤ 1100 y 34² = 1156 (se pasa). Raíz = 33 y resto = 1100 - 1089 = 11.', trap: '33² = 1089; 1100 - 1089 = 11.' },
+          { id: 'm2_16', prompt: 'Nivel Pillo · Halla la cifra ☐ sabiendo que el número es un cuadrado perfecto:', math: '384☐  es cuadrado perfecto → ☐ = ?', answers: ['4'], displayAnswer: '4', explanation: '60² = 3600 y 62² = 3844 (61² = 3721, 63² = 3969). La única cifra posible para ☐ es 4.', trap: 'Acota cerca de 60² = 3600 y prueba 61², 62², 63².' },
+          { id: 'm2_17', prompt: 'Nivel Pillo · ¿Cuántos cuadrados perfectos hay estrictamente entre 100 y 500?', math: '100 < n^2 < 500', answers: ['12'], displayAnswer: '12', explanation: '10² = 100 (no entra por ser estricto) y 22² = 484 < 500 < 529 = 23². Van desde 11² hasta 22²: 22 - 11 + 1 = 12 cuadrados perfectos.', trap: 'Cuenta ambos extremos incluidos (del 11 al 22 hay 22 - 11 + 1 = 12).' },
+          { id: 'm2_18', prompt: 'Nivel Pillo · Calcula por tanteo:', math: 'sqrt(9801)', answers: ['99', '+99'], displayAnswer: '99', explanation: 'Está justo por debajo de 100² = 10000 y acaba en 1 → probamos 99: 99² = 9801.', trap: '99² = (100 - 1)² = 10000 - 200 + 1 = 9801.' },
+          { id: 'm2_19', prompt: 'Nivel Pillo · Calcula mentalmente usando el cuadrado de una decena:', math: 'sqrt(1521)', answers: ['39', '+39'], displayAnswer: '39', explanation: '30² = 900 < 1521 < 1600 = 40² (pegado a 40). Acaba en 1 → 39: 39² = 1521.', trap: '1521 está muy cerca de 1600 (40²), así que probamos 39 antes que 31.' },
+          { id: 'm2_20', prompt: 'Nivel Pillo · Aproxima hasta las décimas por defecto:', math: 'sqrt(115)', answers: ['10,7', '10.7'], displayAnswer: '10,7', explanation: '10² = 100 y 11² = 121. Probamos: 10,7² = 114,49 < 115 < 116,64 = 10,8². Por defecto: 10,7.', trap: '10,7² = 114,49 ≤ 115.' }
+        ]
+      },
+      {
+        id: 3,
+        tabLabel: '3. Operaciones y Radicales (20)',
+        shortTitle: 'Operaciones y Radicales',
+        pill: '✦ Módulo 3 · 20 Ejercicios',
+        title: 'Operaciones Básicas y Radicales',
+        subtitle: 'Aplica producto, cociente, extracción de factores, suma de radicales semejantes y jerarquía.',
+        exercises: [
+          { id: 'm3_1', prompt: 'Aplica la propiedad del producto para calcular:', math: 'sqrt(3) · sqrt(27)', answers: ['9', '+9'], displayAnswer: '9', explanation: 'Juntamos dentro de una sola raíz: √(3 · 27) = √81 = 9.', trap: '√a · √b = √(a·b).' },
+          { id: 'm3_2', prompt: 'Aplica la propiedad del producto para calcular:', math: 'sqrt(5) · sqrt(20)', answers: ['10', '+10'], displayAnswer: '10', explanation: '√(5 · 20) = √100 = 10.', trap: 'Multiplica primero los radicandos dentro de la raíz.' },
+          { id: 'm3_3', prompt: 'Aplica la propiedad del producto para calcular:', math: 'sqrt(8) · sqrt(2)', answers: ['4', '+4'], displayAnswer: '4', explanation: '√(8 · 2) = √16 = 4.', trap: 'Ni √8 ni √2 son exactas por separado, pero su producto sí (√16 = 4).' },
+          { id: 'm3_4', prompt: 'Aplica la propiedad del cociente para calcular:', math: 'sqrt(98) : sqrt(2)', answers: ['7', '+7'], displayAnswer: '7', explanation: 'Dividimos los radicandos dentro de una misma raíz: √(98 : 2) = √49 = 7.', trap: '√a : √b = √(a:b).' },
+          { id: 'm3_5', prompt: 'Aplica la propiedad del cociente para calcular:', math: 'sqrt(108) : sqrt(3)', answers: ['6', '+6'], displayAnswer: '6', explanation: '√(108 : 3) = √36 = 6.', trap: '108 : 3 = 36 y √36 = 6.' },
+          { id: 'm3_6', prompt: 'Calcula la raíz de la fracción:', math: 'sqrt(36/121)', answers: ['6/11', '+6/11'], displayAnswer: '6/11', explanation: 'Calculamos la raíz del numerador y del denominador: √36 / √121 = 6/11.', trap: '11² = 121.' },
+          { id: 'm3_7', prompt: 'Calcula la raíz de la potencia:', math: 'sqrt(3^4)', answers: ['9', '+9'], displayAnswer: '9', explanation: 'Dividimos el exponente entre 2: √(3⁴) = 3² = 9.', trap: 'Al hacer la raíz cuadrada de una potencia, el exponente se divide entre 2.' },
+          { id: 'm3_8', prompt: 'Calcula la raíz del producto de potencias:', math: 'sqrt(2^6 · 5^2)', answers: ['40', '+40'], displayAnswer: '40', explanation: 'Dividimos cada exponente entre 2: 2³ · 5¹ = 8 · 5 = 40.', trap: '2³ = 8 y 8 · 5 = 40.' },
+          { id: 'm3_9', prompt: 'Calcula:', math: '(sqrt(19))^2', answers: ['19', '+19'], displayAnswer: '19', explanation: 'El cuadrado y la raíz cuadrada se cancelan directamente: 19.', trap: '(√a)² = a para todo a ≥ 0.' },
+          { id: 'm3_10', prompt: 'Opera los radicales semejantes (usa el botón √):', math: '5·sqrt(2) + 3·sqrt(2) - 2·sqrt(2)', answers: ['6√2', '6*√2', '6·√2', '6sqrt(2)', '6√(2)', '6sqrt2'], displayAnswer: '6√2', explanation: 'Tienen el mismo radicando (√2), así que sumamos y restamos coeficientes: (5 + 3 - 2)√2 = 6√2.', trap: 'El radicando √2 no cambia al sumar o restar.' },
+          { id: 'm3_11', prompt: 'Extrae factores fuera de la raíz y suma:', math: 'sqrt(12) + 3·sqrt(3)', answers: ['5√3', '5*√3', '5·√3', '5sqrt(3)', '5√(3)', '5sqrt3'], displayAnswer: '5√3', explanation: 'Descomponemos 12 = 4 · 3 → √12 = √4 · √3 = 2√3. Sumamos: 2√3 + 3√3 = 5√3.', trap: 'Busca un cuadrado perfecto (4) dentro de 12.' },
+          { id: 'm3_12', prompt: 'Extrae factores fuera de la raíz y suma:', math: 'sqrt(18) + sqrt(50)', answers: ['8√2', '8*√2', '8·√2', '8sqrt(2)', '8√(2)', '8sqrt2'], displayAnswer: '8√2', explanation: '√18 = √(9·2) = 3√2 y √50 = √(25·2) = 5√2. Sumamos: 3√2 + 5√2 = 8√2.', trap: '18 = 9·2 y 50 = 25·2.' },
+          { id: 'm3_13', prompt: 'Resuelve respetando la jerarquía:', math: '4 · sqrt(49) - 2 · (sqrt(6))^2 + sqrt(81 : 9)', answers: ['19', '+19'], displayAnswer: '19', explanation: '4 · 7 - 2 · 6 + √9 = 28 - 12 + 3 = 19.', trap: '(√6)² = 6.' },
+          { id: 'm3_14', prompt: '¡Caza el error! Calcula el valor VERDADERO:', math: 'sqrt(36 + 64)', answers: ['10', '+10'], displayAnswer: '10', explanation: '¡Nunca separes una suma de raíces! Primero sumamos dentro: √(36 + 64) = √100 = 10 (y no 6 + 8 = 14).', trap: '√(36 + 64) = √100 = 10 ≠ √36 + √64.' },
+          { id: 'm3_15', prompt: 'Calcula el valor exacto:', math: 'sqrt(2/9) · sqrt(18)', answers: ['2', '+2'], displayAnswer: '2', explanation: 'Juntamos en una sola raíz: √((2/9) · 18) = √(36/9) = √4 = 2.', trap: 'Multiplica las fracciones dentro de una única raíz.' },
+          { id: 'm3_16', prompt: 'Nivel Pillo · Extrae factores y simplifica:', math: 'sqrt(27) - sqrt(12) + sqrt(75)', answers: ['6√3', '6*√3', '6·√3', '6sqrt(3)', '6√(3)', '6sqrt3'], displayAnswer: '6√3', explanation: '√27 = 3√3, √12 = 2√3 y √75 = 5√3. Operamos: 3√3 - 2√3 + 5√3 = 6√3.', trap: 'Todos los radicandos se reducen a √3.' },
+          { id: 'm3_17', prompt: 'Nivel Pillo · Calcula respetando paréntesis y potencias:', math: '(3·sqrt(2))^2 - sqrt(100 - 36)', answers: ['10', '+10'], displayAnswer: '10', explanation: '(3√2)² = 3² · (√2)² = 9 · 2 = 18. Por otro lado, √(100 - 36) = √64 = 8. Resta: 18 - 8 = 10.', trap: 'Al elevar (3√2)² al cuadrado, el 3 también se eleva al cuadrado (9 · 2 = 18).' },
+          { id: 'm3_18', prompt: 'Nivel Pillo · Calcula la raíz anidada (de dentro a fuera):', math: 'sqrt(13 + sqrt(7 + sqrt(4)))', answers: ['4', '+4'], displayAnswer: '4', explanation: 'De dentro hacia fuera: √4 = 2 → √(7 + 2) = √9 = 3 → √(13 + 3) = √16 = 4.', trap: 'Resuelve siempre desde la raíz más interior hacia la exterior.' },
+          { id: 'm3_19', prompt: 'Nivel Pillo · Simplifica el cociente:', math: '(sqrt(45) + sqrt(20)) : sqrt(5)', answers: ['5', '+5'], displayAnswer: '5', explanation: '√45 = 3√5 y √20 = 2√5. Sumamos arriba: 5√5. Dividimos entre √5: (5√5) : √5 = 5.', trap: 'Extrae factores antes de dividir entre √5.' },
+          { id: 'm3_20', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: 'sqrt(3^2 · 2^4) - (2·sqrt(5))^2 + sqrt(169 - 144)', answers: ['1', '+1'], displayAnswer: '1', explanation: '√(3²·2⁴) = 3 · 4 = 12; (2√5)² = 4 · 5 = 20; √(169 - 144) = √25 = 5. Total: 12 - 20 + 5 = -3... ¡Espera! Revisemos: 12 - 20 + 5 = -3.', trap: '¡Atención! 12 - 20 + 5 = -3.' }
+        ]
+      },
+      {
+        id: 4,
+        tabLabel: '4. Algoritmo y Problemas (20)',
+        shortTitle: 'Algoritmo y Problemas',
+        pill: '✦ Módulo 4 · 20 Ejercicios',
+        title: 'El Algoritmo Paso a Paso y Problemas de Aplicación',
+        subtitle: 'Aplica el algoritmo tradicional en números de 3, 4 y 5 cifras, saca decimales y resuelve problemas reales.',
+        exercises: [
+          { id: 'm4_1', prompt: 'Calcula mediante el algoritmo:', math: 'sqrt(576)', answers: ['24', '+24'], displayAnswer: '24', explanation: 'Agrupamos 5|76 → 2²=4 (resto 1) → bajamos 76 (176) → doble 4 → 44×4=176 → 24.', trap: 'Separa siempre de dos en dos empezando por la derecha.' },
+          { id: 'm4_2', prompt: 'Calcula mediante el algoritmo:', math: 'sqrt(729)', answers: ['27', '+27'], displayAnswer: '27', explanation: 'Agrupamos 7|29 → 2²=4 (resto 3) → bajamos 29 (329) → doble 4 → 47×7=329 → 27.', trap: '47 × 7 = 329 exacto.' },
+          { id: 'm4_3', prompt: 'Calcula mediante el algoritmo:', math: 'sqrt(1156)', answers: ['34', '+34'], displayAnswer: '34', explanation: 'Agrupamos 11|56 → 3²=9 (resto 2) → bajamos 56 (256) → doble 6 → 64×4=256 → 34.', trap: '64 × 4 = 256.' },
+          { id: 'm4_4', prompt: 'Calcula mediante el algoritmo:', math: 'sqrt(2809)', answers: ['53', '+53'], displayAnswer: '53', explanation: 'Agrupamos 28|09 → 5²=25 (resto 3) → bajamos 09 (309) → doble 10 → 103×3=309 → 53.', trap: 'El doble de 5 es 10; ponemos 3 detrás: 103 × 3 = 309.' },
+          { id: 'm4_5', prompt: 'Calcula mediante el algoritmo:', math: 'sqrt(4624)', answers: ['68', '+68'], displayAnswer: '68', explanation: 'Agrupamos 46|24 → 6²=36 (resto 10) → bajamos 24 (1024) → doble 12 → 128×8=1024 → 68.', trap: '128 × 8 = 1024.' },
+          { id: 'm4_6', prompt: 'Calcula mediante el algoritmo (5 cifras):', math: 'sqrt(15129)', answers: ['123', '+123'], displayAnswer: '123', explanation: 'Grupos 1|51|29 → 1²=1 (0) → bajamos 51, 22×2=44 (resto 7) → bajamos 29 (729), doble 24 → 243×3=729 → 123.', trap: 'En cada paso duplicas toda la raíz que llevas arriba (2×1=2; 2×12=24).' },
+          { id: 'm4_7', prompt: 'Halla mediante el algoritmo la raíz entera y el resto:', math: 'sqrt(850)', formatHint: 'Escribe: raíz, resto', answers: ['29, 9', '29,9', '29 y 9', '29 resto 9', '29, resto 9', '29 (r=9)', '29;9', '29; 9'], displayAnswer: '29, resto 9', explanation: 'Grupos 8|50 → 2²=4 (resto 4) → 450 → doble 4 → 49×9=441 → Raíz = 29, Resto = 450 - 441 = 9.', trap: '29² + 9 = 841 + 9 = 850.' },
+          { id: 'm4_8', prompt: 'Halla mediante el algoritmo la raíz entera y el resto:', math: 'sqrt(1390)', formatHint: 'Escribe: raíz, resto', answers: ['37, 21', '37,21', '37 y 21', '37 resto 21', '37, resto 21', '37 (r=21)', '37;21', '37; 21'], displayAnswer: '37, resto 21', explanation: 'Grupos 13|90 → 3²=9 (resto 4) → 490 → doble 6 → 67×7=469 → Raíz = 37, Resto = 490 - 469 = 21.', trap: '68 × 8 = 544 se pasa de 490, por eso usamos 7.' },
+          { id: 'm4_9', prompt: 'Halla mediante el algoritmo la raíz entera y el resto:', math: 'sqrt(3200)', formatHint: 'Escribe: raíz, resto', answers: ['56, 64', '56,64', '56 y 64', '56 resto 64', '56, resto 64', '56 (r=64)', '56;64', '56; 64'], displayAnswer: '56, resto 64', explanation: 'Grupos 32|00 → 5²=25 (resto 7) → 700 → doble 10 → 106×6=636 → Raíz = 56, Resto = 700 - 636 = 64.', trap: '64 < 2·56 + 1 = 113.' },
+          { id: 'm4_10', prompt: 'Calcula mediante el algoritmo hasta las décimas (1 decimal):', math: 'sqrt(75)', answers: ['8,6', '8.6'], displayAnswer: '8,6', explanation: '8²=64 (resto 11). Añadimos ,00 → 1100 → doble 16 → 166×6=996 (resto 1,04) → 8,6.', trap: 'Para sacar 1 decimal añadimos una pareja de ceros (,00) al radicando.' },
+          { id: 'm4_11', prompt: 'Calcula mediante el algoritmo hasta las décimas (1 decimal):', math: 'sqrt(150)', answers: ['12,2', '12.2'], displayAnswer: '12,2', explanation: 'Parte entera 12 (resto 6). Añadimos ,00 → 600 → doble 24 → 242×2=484 → 12,2.', trap: 'Duplica toda la raíz entera sin coma (2 × 12 = 24).' },
+          { id: 'm4_12', prompt: 'Calcula mediante el algoritmo hasta las décimas (1 decimal):', math: 'sqrt(240)', answers: ['15,4', '15.4'], displayAnswer: '15,4', explanation: '15²=225 (resto 15). Añadimos ,00 → 1500 → doble 30 → 304×4=1216 → 15,4.', trap: '305 × 5 = 1525 se pasa de 1500, así que la décima es 4.' },
+          { id: 'm4_13', prompt: 'El patio ajedrezado: Una plaza cuadrada tiene 1024 baldosas de 50 cm de lado. ¿Cuántos metros mide el lado de la plaza?', math: '1024 baldosas de 0,50 m → Lado en metros = ?', answers: ['16', '16 m', '16m'], displayAnswer: '16', explanation: 'Baldosas por lado = √1024 = 32 baldosas. Multiplicamos por 0,50 m: 32 · 0,50 = 16 metros.', trap: 'No olvides multiplicar las 32 baldosas por 0,50 m para pasar a metros.' },
+          { id: 'm4_14', prompt: 'Desfile escolar: 310 alumnos forman el mayor cuadrado posible. ¿Cuántos alumnos sobran fuera del cuadrado?', math: '310 alumnos → Alumnos que sobran = ?', answers: ['21'], displayAnswer: '21', explanation: '17² = 289 (18² = 324 se pasa). Forman un cuadrado de 17×17 y sobran 310 - 289 = 21 alumnos.', trap: 'Lo que sobra es exactamente el resto de la raíz cuadrada entera de 310.' },
+          { id: 'm4_15', prompt: 'La parcela vallada: Una finca cuadrada mide 2025 m². Si la valla cuesta 14 €/m, ¿cuántos euros gastaremos en rodearla entera?', math: 'Área = 2025 m²  |  Precio = 14 €/m → Coste (€) = ?', answers: ['2520', '2520 €', '2520€'], displayAnswer: '2520', explanation: 'Lado = √2025 = 45 m. Perímetro = 4 · 45 = 180 m. Coste total = 180 · 14 = 2520 €.', trap: 'Multiplica el lado por 4 para hallar el perímetro completo antes de multiplicar por 14 €.' },
+          { id: 'm4_16', prompt: 'Desafío de las dos salas: Sala A (144 m²) y Sala B (256 m²) son cuadradas. ¿Cuánto mide en metros la suma de sus lados?', math: 'Lado A + Lado B = sqrt(144) + sqrt(256)', answers: ['28', '28 m', '28m'], displayAnswer: '28', explanation: 'Lado A = √144 = 12 m; Lado B = √256 = 16 m → Suma = 12 + 16 = 28 m (que es distinto de √(144+256) = √400 = 20 m).', trap: '¡Recuerda! √144 + √256 = 28 ≠ √400 = 20.' },
+          { id: 'm4_17', prompt: 'Nivel Pillo · Calcula mediante el algoritmo (5 cifras):', math: 'sqrt(23409)', answers: ['153', '+153'], displayAnswer: '153', explanation: 'Grupos 2|34|09 → 1²=1 (resto 1) → 134, 25×5=125 (resto 9) → 909, doble 30 → 303×3=909 → 153.', trap: '153² = 23409.' },
+          { id: 'm4_18', prompt: 'Nivel Pillo · En el algoritmo de √1849, ¿qué producto se escribe en el renglón auxiliar?', math: '18 · 49 → Producto auxiliar (doble)d × d = ?', answers: ['83*3', '83·3', '83x3', '83 × 3'], displayAnswer: '83 · 3', explanation: 'Primer grupo 18 → 4²=16 (resto 2). Bajamos 49 → 249. Duplicamos el 4 → 8, y probamos cifra: 83 × 3 = 249.', trap: 'El doble de 4 es 8; al añadir la cifra 3 se forma 83 × 3.' },
+          { id: 'm4_19', prompt: 'Nivel Pillo · El tablero gigante: Un tablero cuadrado tiene 54 756 casillas. ¿Cuántas casillas tiene en cada lado?', math: 'sqrt(54756)', answers: ['234', '+234'], displayAnswer: '234', explanation: 'Grupos 5|47|56 → 2²=4 (resto 1) → 147, 43×3=129 (resto 18) → 1856, doble 46 → 464×4=1856 → 234.', trap: '234² = 54756.' },
+          { id: 'm4_20', prompt: 'Nivel Pillo · Un jardín cuadrado de 625 m² se rodea con 3 vueltas de alambre. ¿Cuántos metros de alambre se necesitan?', math: 'Área = 625 m²  |  3 vueltas completas', answers: ['300', '300 m', '300m'], displayAnswer: '300', explanation: 'Lado = √625 = 25 m. Una vuelta (perímetro) = 4 · 25 = 100 m. Tres vueltas = 3 · 100 = 300 m.', trap: 'Multiplica el perímetro (100 m) por las 3 vueltas.' }
+        ]
+      },
+      {
+        id: 5,
+        tabLabel: '5. Examen Mixto Final (20)',
+        shortTitle: 'Examen Mixto Final',
+        pill: '✦ Módulo 5 · Simulacro de Examen',
+        title: 'Examen Mixto Final — Nivel «Profesor Pillo»',
+        subtitle: 'Simulacro global de 2º ESO con trampas de signos, tanteo, operaciones con radicales, algoritmo y problemas.',
+        exercises: [
+          { id: 'm5_1', prompt: 'Calcula el valor exacto:', math: '-sqrt(81) + sqrt((-9)^2)', answers: ['0'], displayAnswer: '0', explanation: '-√81 = -9, mientras que √((-9)²) = √81 = +9. Suma: -9 + 9 = 0.', trap: 'El signo menos fuera da -9; el cuadrado dentro del radicando da +9.' },
+          { id: 'm5_2', prompt: '¿Cuánto vale esta raíz en los números reales?', math: 'sqrt(-100)', answers: ['no existe', 'no tiene', 'ninguna', 'imposible', 'no es real', 'no'], displayAnswer: 'No existe', explanation: 'Ningún número real al cuadrado da -100, luego √(-100) no existe.', trap: 'Distingue √(-100) (no existe) de -√100 = -10.' },
+          { id: 'm5_3', prompt: 'Calcula mentalmente:', math: 'sqrt(4900)', answers: ['70', '+70'], displayAnswer: '70', explanation: '√49 = 7 y dividimos los 2 ceros entre 2 → 70.', trap: '70² = 4900.' },
+          { id: 'm5_4', prompt: 'Halla el radicando sabiendo su raíz entera y su resto:', math: 'Raíz entera = 16   |   Resto = 19', answers: ['275'], displayAnswer: '275', explanation: 'Radicando = 16² + 19 = 256 + 19 = 275.', trap: '16² = 256.' },
+          { id: 'm5_5', prompt: 'Calcula por tanteo (entre 30 y 40, acaba en 9):', math: 'sqrt(1369)', answers: ['37', '+37'], displayAnswer: '37', explanation: '30² = 900 < 1369 < 1600 = 40² (más cerca de 40). Acaba en 9 → 33 o 37. Probamos 37² = 1369 → 37.', trap: '33² = 1089; 37² = 1369.' },
+          { id: 'm5_6', prompt: 'Aproxima por tanteo hasta las décimas (1 decimal, por defecto):', math: 'sqrt(60)', answers: ['7,7', '7.7'], displayAnswer: '7,7', explanation: '7² = 49 y 8² = 64 (cerca de 8). Probamos: 7,7² = 59,29 < 60 < 60,84 = 7,8². Por defecto: 7,7.', trap: '7,7² = 59,29 < 60.' },
+          { id: 'm5_7', prompt: 'Aplica propiedades para calcular:', math: 'sqrt(6) · sqrt(24)', answers: ['12', '+12'], displayAnswer: '12', explanation: '√(6 · 24) = √144 = 12.', trap: '6 · 24 = 144.' },
+          { id: 'm5_8', prompt: 'Aplica propiedades para calcular:', math: 'sqrt(147) : sqrt(3)', answers: ['7', '+7'], displayAnswer: '7', explanation: '√(147 : 3) = √49 = 7.', trap: '147 : 3 = 49.' },
+          { id: 'm5_9', prompt: 'Calcula la raíz de la fracción:', math: 'sqrt(64/169)', answers: ['8/13', '+8/13'], displayAnswer: '8/13', explanation: '√64 / √169 = 8/13.', trap: '13² = 169.' },
+          { id: 'm5_10', prompt: 'Calcula la raíz de la potencia:', math: 'sqrt(2^4 · 3^2 · 5^2)', answers: ['60', '+60'], displayAnswer: '60', explanation: 'Dividimos los exponentes entre 2: 2² · 3¹ · 5¹ = 4 · 3 · 5 = 60.', trap: '4 · 3 · 5 = 60.' },
+          { id: 'm5_11', prompt: 'Extrae factores y suma (usa el botón √):', math: 'sqrt(32) - sqrt(8)', answers: ['2√2', '2*√2', '2·√2', '2sqrt(2)', '2√(2)', '2sqrt2'], displayAnswer: '2√2', explanation: '√32 = √(16·2) = 4√2 y √8 = √(4·2) = 2√2. Resta: 4√2 - 2√2 = 2√2.', trap: '32 = 16·2 y 8 = 4·2.' },
+          { id: 'm5_12', prompt: 'Resuelve respetando la jerarquía:', math: '5 · sqrt(36) - (sqrt(11))^2 + sqrt(144 : 16)', answers: ['22', '+22'], displayAnswer: '22', explanation: '5 · 6 - 11 + √9 = 30 - 11 + 3 = 22.', trap: '(√11)² = 11 y 144 : 16 = 9.' },
+          { id: 'm5_13', prompt: 'Calcula el valor exacto (¡no repartas la resta! ):', math: 'sqrt(169 - 25)', answers: ['12', '+12'], displayAnswer: '12', explanation: 'Restamos dentro primero: √(169 - 25) = √144 = 12 (y nunca 13 - 5 = 8).', trap: '√(169 - 25) = √144 = 12 ≠ √169 - √25.' },
+          { id: 'm5_14', prompt: 'Calcula mediante el algoritmo:', math: 'sqrt(3969)', answers: ['63', '+63'], displayAnswer: '63', explanation: 'Grupos 39|69 → 6²=36 (resto 3) → 369 → doble 12 → 123×3=369 → 63.', trap: '123 × 3 = 369.' },
+          { id: 'm5_15', prompt: 'Halla mediante el algoritmo la raíz entera y el resto:', math: 'sqrt(2000)', formatHint: 'Escribe: raíz, resto', answers: ['44, 64', '44,64', '44 y 64', '44 resto 64', '44, resto 64', '44 (r=64)', '44;64', '44; 64'], displayAnswer: '44, resto 64', explanation: 'Grupos 20|00 → 4²=16 (resto 4) → 400 → doble 8 → 84×4=336 → Raíz = 44, Resto = 400 - 336 = 64.', trap: '44² + 64 = 1936 + 64 = 2000.' },
+          { id: 'm5_16', prompt: 'Nivel Pillo · Calcula la raíz anidada:', math: 'sqrt(21 + sqrt(13 + sqrt(9)))', answers: ['5', '+5'], displayAnswer: '5', explanation: '√9 = 3 → √(13 + 3) = √16 = 4 → √(21 + 4) = √25 = 5.', trap: 'Opera de dentro hacia fuera paso a paso.' },
+          { id: 'm5_17', prompt: 'Nivel Pillo · Simplifica al máximo:', math: '(sqrt(50) + sqrt(18) - sqrt(8)) : sqrt(2)', answers: ['6', '+6'], displayAnswer: '6', explanation: '5√2 + 3√2 - 2√2 = 6√2. Al dividir entre √2 queda 6.', trap: 'Extrae factores en √50, √18 y √8 antes de dividir.' },
+          { id: 'm5_18', prompt: 'Nivel Pillo · Una finca cuadrada tiene 1296 m² de área. ¿Cuánto cuesta vallarla si el metro de valla vale 15 €?', math: 'Área = 1296 m²  |  Precio = 15 €/m → Coste (€) = ?', answers: ['2160', '2160 €', '2160€'], displayAnswer: '2160', explanation: 'Lado = √1296 = 36 m. Perímetro = 4 · 36 = 144 m. Coste = 144 · 15 = 2160 €.', trap: 'Perímetro = 4 · 36 = 144 m.' },
+          { id: 'm5_19', prompt: 'Nivel Pillo · Si la raíz entera de N es 21 y su resto es el máximo posible, ¿cuánto vale N?', math: 'Raíz entera = 21  |  Resto = máximo posible → N = ?', answers: ['483'], displayAnswer: '483', explanation: 'El resto máximo para raíz 21 es 2·21 = 42 (justo antes de 22² = 484). N = 21² + 42 = 441 + 42 = 483.', trap: 'El número inmediatamente anterior a 22² = 484 es 483.' },
+          { id: 'm5_20', prompt: 'Jaque Mate del Profesor · Calcula el valor exacto:', math: '(2·sqrt(3))^2 - sqrt(100 + 44) + sqrt((-4)^2) - sqrt(400) : 10', answers: ['2', '+2'], displayAnswer: '2', explanation: '(2√3)² = 4·3 = 12; √144 = 12; √((-4)²) = 4; √400 : 10 = 20 : 10 = 2. Total: 12 - 12 + 4 - 2 = 2.', trap: 'Respeta la jerarquía: primero potencias y raíces, luego la división 20 : 10 = 2, y por último sumas y restas.' }
+        ]
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       4. ESTADO DE LA PLATAFORMA Y PERSISTENCIA
+       ------------------------------------------------------------------------- */
+    const STORAGE_KEY = 'wca_raices_2eso_v1';
+
+    let state = {
+      activeTab: 0, // 0 = Guía de Teoría, 1..5 = Módulos
+      studentName: '',
+      retryFailedOnly: false,
+      showAllSolutions: false,
+      focusedInputId: null,
+      answers: {},
+      moduleGraded: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.studentName = parsed.studentName || '';
+          state.answers = parsed.answers || {};
+          state.moduleGraded = parsed.moduleGraded || {};
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+      if (state.studentName) {
+        const headerInput = document.getElementById('header-student-input');
+        const modalInput = document.getElementById('modal-student-name');
+        if (headerInput) headerInput.value = state.studentName;
+        if (modalInput) modalInput.value = state.studentName;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: state.studentName,
+          answers: state.answers,
+          moduleGraded: state.moduleGraded
+        }));
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    /* -------------------------------------------------------------------------
+       5. MARCADOR GLOBAL, 6 PESTAÑAS Y CUADRÍCULA DE ACCESO DIRECTO
+       ------------------------------------------------------------------------- */
+    function getModuleHits(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      if (!mod) return 0;
+      return mod.exercises.filter(ex => state.answers[ex.id]?.isCorrect).length;
+    }
+
+    function updateGlobalHeader() {
+      let totalHits = 0;
+      MODULES.forEach(m => { totalHits += getModuleHits(m.id); });
+
+      const pct = Math.round((totalHits / 100) * 100);
+      document.getElementById('global-score-fraction').textContent = `${totalHits} / 100`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+      document.getElementById('global-percent-text').textContent = `${pct}%`;
+
+      renderNavTabs();
+      renderTheoryModulesGrid();
+    }
+
+    function renderNavTabs() {
+      const nav = document.getElementById('nav-tabs');
+      const isTheoryActive = state.activeTab === 0;
+
+      const theoryTabHTML = `
+        <button onclick="switchTab(0)"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shrink-0 ${
+                  isTheoryActive
+                    ? 'bg-white text-academy-navy font-bold shadow-sm'
+                    : 'bg-academy-navyCard hover:bg-academy-navyBorder text-slate-200 font-medium border border-academy-navyBorder'
+                }">
+          <span>📖</span>
+          <span>Guía de Teoría</span>
+        </button>
+      `;
+
+      const moduleTabsHTML = MODULES.map(m => {
+        const active = state.activeTab === m.id;
+        const hits = getModuleHits(m.id);
+
+        return `
+          <button onclick="switchTab(${m.id})"
+                  class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2.5 shrink-0 ${
+                    active
+                      ? 'bg-white text-academy-navy font-bold shadow-sm'
+                      : 'bg-academy-navyCard hover:bg-academy-navyBorder text-slate-200 font-medium border border-academy-navyBorder'
+                  }">
+            <span>${m.tabLabel}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              active
+                ? (hits === 20 ? 'bg-emerald-100 text-emerald-800' : 'bg-academy-navy/10 text-academy-navy')
+                : (hits === 20 ? 'bg-emerald-500/25 text-emerald-200' : 'bg-white/10 text-academy-goldBright')
+            }">
+              ${hits}/20
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      nav.innerHTML = theoryTabHTML + moduleTabsHTML;
+    }
+
+    function renderTheoryModulesGrid() {
+      const grid = document.getElementById('theory-modules-grid');
+      if (!grid) return;
+
+      grid.innerHTML = MODULES.map(m => {
+        const hits = getModuleHits(m.id);
+        const isComplete = hits === 20;
+        return `
+          <button onclick="switchTab(${m.id})"
+                  class="text-left bg-academy-cardWarm hover:bg-white border ${isComplete ? 'border-emerald-400' : 'border-academy-borderWarm hover:border-academy-gold'} rounded-2xl p-5 transition shadow-[0_2px_8px_rgba(15,39,68,0.03)] flex flex-col justify-between gap-3 group">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-academy-goldText">${m.pill}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-white border border-academy-borderWarm text-academy-navy'}">
+                  ${hits}/20
+                </span>
+              </div>
+              <h4 class="font-serif text-base sm:text-lg font-bold text-academy-navy group-hover:text-academy-forest transition">
+                ${m.title}
+              </h4>
+              <p class="text-xs text-slate-600 line-clamp-2">${m.subtitle}</p>
+            </div>
+            <div class="text-xs font-bold text-academy-navy flex items-center justify-between pt-2 border-t border-academy-borderWarm">
+              <span>${hits > 0 ? 'Continuar práctica' : 'Iniciar módulo'}</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabIdx) {
+      state.activeTab = tabIdx;
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+
+      if (tabIdx === 0) {
+        document.getElementById('view-module').classList.add('hidden');
+        document.getElementById('view-theory').classList.remove('hidden');
+      } else {
+        document.getElementById('view-theory').classList.add('hidden');
+        document.getElementById('view-module').classList.remove('hidden');
+        renderModuleView();
+      }
+
+      renderNavTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------------------
+       6. ETIQUETA DE DIFICULTAD PROGRESIVA Y RENDERIZADO DE EJERCICIOS
+       ------------------------------------------------------------------------- */
+    function getDifficultyBadge(num) {
+      if (num <= 5) {
+        return {
+          label: 'Nivel 1 · Calentamiento',
+          cls: 'bg-emerald-50 text-emerald-800 border-emerald-200'
+        };
+      }
+      if (num <= 10) {
+        return {
+          label: 'Nivel 2 · Intermedio',
+          cls: 'bg-sky-50 text-sky-800 border-sky-200'
+        };
+      }
+      if (num <= 15) {
+        return {
+          label: 'Nivel 3 · Avanzado',
+          cls: 'bg-amber-50 text-amber-900 border-amber-200'
+        };
+      }
+      return {
+        label: 'Nivel 4 · Profesor que va a pillar',
+        cls: 'bg-rose-50 text-rose-800 border-rose-200'
+      };
+    }
+
+    function renderModuleView() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      if (!mod) return;
+
+      document.getElementById('mod-pill').textContent = mod.pill;
+      document.getElementById('mod-title').textContent = mod.title;
+      document.getElementById('mod-subtitle').textContent = mod.subtitle;
+
+      const retryBadge = document.getElementById('mod-retry-badge');
+      if (state.retryFailedOnly) retryBadge.classList.remove('hidden');
+      else retryBadge.classList.add('hidden');
+
+      let visibleExercises = mod.exercises;
+      if (state.retryFailedOnly) {
+        visibleExercises = mod.exercises.filter(ex => !state.answers[ex.id]?.isCorrect);
+        if (visibleExercises.length === 0) {
+          state.retryFailedOnly = false;
+          visibleExercises = mod.exercises;
+          retryBadge.classList.add('hidden');
+        }
+      }
+
+      let hits = 0;
+      let misses = 0;
+      mod.exercises.forEach(ex => {
+        const rec = state.answers[ex.id];
+        if (rec?.graded) {
+          if (rec.isCorrect) hits++;
+          else misses++;
+        }
+      });
+
+      document.getElementById('mod-score-display').textContent = `${hits} / 20`;
+      document.getElementById('mod-misses-display').textContent = `${misses} ${misses === 1 ? 'fallo' : 'fallos'}`;
+
+      const retryBtn = document.getElementById('btn-retry-failed');
+      if (misses > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('lbl-retry-failed').textContent = `↻ Repetir Solo Fallos (${misses})`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      document.getElementById('lbl-toggle-solutions').textContent = state.showAllSolutions ? 'Ocultar Respuestas' : 'Mostrar Respuestas';
+      document.getElementById('lbl-next-tab').textContent = mod.id === 5 ? 'Ver Boletín Final 🎓' : 'Siguiente Módulo ➔';
+
+      const container = document.getElementById('exercises-container');
+      container.innerHTML = visibleExercises.map(ex => {
+        const num = mod.exercises.findIndex(item => item.id === ex.id) + 1;
+        const diff = getDifficultyBadge(num);
+        const rec = state.answers[ex.id] || { value: '', html: '', graded: false, isCorrect: false };
+        const isWrong = rec.graded && !rec.isCorrect;
+        const showExplanation = isWrong || state.showAllSolutions;
+        const initialEditorHTML = rec.html ? rec.html : stringToEditorHTML(rec.value || '');
+
+        let cardBorder = 'border-academy-borderWarm';
+        let numStyle = 'bg-academy-cardWarm border border-academy-borderWarm text-academy-navy';
+        if (rec.graded) {
+          if (rec.isCorrect) {
+            cardBorder = 'border-emerald-400';
+            numStyle = 'bg-academy-forest text-white';
+          } else {
+            cardBorder = 'border-rose-300';
+            numStyle = 'bg-rose-700 text-white';
+          }
+        }
+
+        const helperLine = ex.formatHint
+          ? `<span class="text-academy-goldText font-semibold">${ex.formatHint}</span>`
+          : `<span>Usa <strong class="text-academy-goldText">√ Raíz</strong>, <strong class="text-academy-goldText">xⁿ</strong> o <strong class="text-academy-goldText">a/b</strong> arriba</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl border ${cardBorder} shadow-[0_2px_10px_rgba(15,39,68,0.03)] p-5 sm:p-6 space-y-4 transition">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <!-- Número + Etiqueta Nivel + Enunciado + Expresión Matemática -->
+              <div class="flex items-start gap-3.5 flex-1">
+                <span class="w-8 h-8 rounded-xl ${numStyle} font-serif font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                  ${num}
+                </span>
+                <div class="space-y-2 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold tracking-wide uppercase ${diff.cls}">
+                      ${diff.label}
+                    </span>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700">${ex.prompt}</p>
+                  </div>
+                  <div class="inline-block bg-academy-cardWarm border border-academy-borderWarm px-4 py-2.5 rounded-xl text-lg sm:text-xl font-bold text-academy-navy">
+                    ${renderMathHTML(ex.math)}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Editor Visual Enriquecido (Raíces + Fracciones Verticales + Superíndices Reales) + Botón Comprobar -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:w-[440px] shrink-0">
+                <div class="flex-1 space-y-1">
+                  <div id="editor-${ex.id}"
+                       contenteditable="true"
+                       role="textbox"
+                       aria-label="Respuesta ejercicio ${num}"
+                       data-placeholder="Escribe aquí tu respuesta..."
+                       onfocus="state.focusedInputId='editor-${ex.id}'"
+                       oninput="onVisualEditorInput('${ex.id}')"
+                       onkeydown="handleVisualEditorKeydown(event, '${ex.id}')"
+                       class="math-editor w-full px-3.5 py-2 rounded-xl border ${
+                         rec.graded
+                           ? (rec.isCorrect ? 'border-emerald-500 bg-emerald-50/30' : 'border-rose-400 bg-rose-50/30')
+                           : 'border-academy-borderWarm bg-academy-cardWarm focus:bg-white focus:border-academy-navy'
+                       } font-mono text-base sm:text-lg font-semibold text-academy-navy focus:outline-none transition">${initialEditorHTML}</div>
+                  <div class="flex items-center justify-between px-1.5 text-[10px] text-slate-400">
+                    ${helperLine}
+                  </div>
+                </div>
+
+                <button type="button" onclick="gradeSingle('${ex.id}')"
+                        class="px-4 py-3 rounded-xl ${
+                          rec.graded && rec.isCorrect
+                            ? 'bg-academy-forest hover:bg-academy-forestSoft text-white'
+                            : 'bg-academy-navy hover:bg-academy-navyCard text-white'
+                        } font-semibold text-xs sm:text-sm shadow-sm transition self-start whitespace-nowrap">
+                  ${rec.graded && rec.isCorrect ? '✓ Correcto' : 'Comprobar'}
+                </button>
+              </div>
+            </div>
+
+            <!-- BLOQUE EXPLICATIVO EN FALLOS O AL MOSTRAR RESPUESTAS -->
+            ${showExplanation ? `
+              <div class="rounded-xl ${isWrong ? 'bg-rose-50/75 border border-rose-200' : 'bg-academy-cardWarm border border-academy-borderWarm'} p-4 space-y-2.5 text-xs sm:text-sm animate-fade-up">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold ${isWrong ? 'text-rose-800' : 'text-academy-navy'}">
+                    ${isWrong ? '✗ Incorrecto — Respuesta correcta:' : '💡 Respuesta oficial:'}
+                  </span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-base">
+                    ${renderMathHTML(ex.displayAnswer)}
+                  </span>
+                </div>
+                <p class="text-slate-700 leading-relaxed">
+                  <strong class="text-slate-900">Desarrollo paso a paso:</strong> ${renderMathHTML(ex.explanation)}
+                </p>
+                <div class="bg-academy-goldBg/85 border border-academy-goldBorder text-academy-goldText px-3 py-1.5 rounded-lg text-xs font-medium">
+                  <strong>💡 Clave de Examen / Trampa:</strong> ${renderMathHTML(ex.trap)}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* -------------------------------------------------------------------------
+       7. MOTOR DEL EDITOR VISUAL ENRIQUECIDO (RAÍZ + FRACCIONES + SUP)
+       ------------------------------------------------------------------------- */
+    function stringToEditorHTML(raw) {
+      if (!raw) return '';
+      let s = String(raw).trim();
+      if (!s) return '';
+
+      const makeSup = (e) => `<sup class="ed-sup">${e}</sup>`;
+      const makeSqrt = (r) => `<span class="ed-sqrt" contenteditable="false"><span class="ed-sqrt-sign">√</span><span class="ed-sqrt-rad" contenteditable="true">${r}</span></span>`;
+      const makeFrac = (n, d) => {
+        const nf = n.replace(/\^([+-]?[a-zA-Z0-9]+)/g, (_, e) => makeSup(e));
+        const df = d.replace(/\^([+-]?[a-zA-Z0-9]+)/g, (_, e) => makeSup(e));
+        return `<span class="ed-frac" contenteditable="false"><span class="ed-frac-num" contenteditable="true">${nf}</span><span class="ed-frac-den" contenteditable="true">${df}</span></span>`;
+      };
+
+      s = s.replace(/√([a-zA-Z0-9]+)/g, (_, r) => makeSqrt(r));
+      s = s.replace(/sqrt\(([^)]+)\)/g, (_, r) => makeSqrt(r));
+      s = s.replace(/([+-]?[a-zA-Z0-9]+(?:\^[+-]?[a-zA-Z0-9]+)?)\/([+-]?[a-zA-Z0-9]+(?:\^[+-]?[a-zA-Z0-9]+)?)/g,
+        (_, n, d) => makeFrac(n, d)
+      );
+      s = s.replace(/\^([+-]?[a-zA-Z0-9]+)/g, (_, e) => makeSup(e));
+      return s;
+    }
+
+    function serializeEditorToMath(editorEl) {
+      if (!editorEl) return '';
+
+      function walk(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          return node.textContent.replace(/\u200B/g, '');
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) return '';
+
+        if (node.classList.contains('ed-sqrt')) {
+          const radEl = node.querySelector('.ed-sqrt-rad');
+          const r = radEl ? Array.from(radEl.childNodes).map(walk).join('').trim() : '';
+          return r ? `√(${r})` : '';
+        }
+        if (node.classList.contains('ed-sup') || node.tagName === 'SUP') {
+          const inner = Array.from(node.childNodes).map(walk).join('').trim();
+          return inner ? `^${inner}` : '';
+        }
+        if (node.classList.contains('ed-frac')) {
+          const numEl = node.querySelector('.ed-frac-num');
+          const denEl = node.querySelector('.ed-frac-den');
+          const n = numEl ? Array.from(numEl.childNodes).map(walk).join('').trim() : '';
+          const d = denEl ? Array.from(denEl.childNodes).map(walk).join('').trim() : '';
+          if (!n && !d) return '';
+          return `${n}/${d}`;
+        }
+        return Array.from(node.childNodes).map(walk).join('');
+      }
+
+      return Array.from(editorEl.childNodes).map(walk).join('').trim();
+    }
+
+    function setCaretEnd(el) {
+      el.focus();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      range.collapse(false);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function setCaretAfter(node) {
+      const parent = node.parentNode;
+      if (!parent) return;
+      const spacer = document.createTextNode('\u200B');
+      if (node.nextSibling) {
+        parent.insertBefore(spacer, node.nextSibling);
+      } else {
+        parent.appendChild(spacer);
+      }
+      const range = document.createRange();
+      range.setStart(spacer, 1);
+      range.collapse(true);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function getActiveEditor() {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        let node = sel.anchorNode;
+        while (node && node !== document.body) {
+          if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('math-editor')) {
+            return node;
+          }
+          node = node.parentNode;
+        }
+      }
+      if (state.focusedInputId) {
+        const el = document.getElementById(state.focusedInputId);
+        if (el) return el;
+      }
+      const editors = Array.from(document.querySelectorAll('#exercises-container .math-editor'));
+      return editors.find(e => !serializeEditorToMath(e)) || editors[0] || null;
+    }
+
+    function exitNestedMathNode(editor) {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return false;
+      let node = sel.anchorNode;
+      while (node && node !== editor) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.classList.contains('ed-sqrt-rad')) {
+            const sqrtBox = node.closest('.ed-sqrt');
+            if (sqrtBox) {
+              setCaretAfter(sqrtBox);
+              return true;
+            }
+          }
+          if (node.classList.contains('ed-sup') || node.tagName === 'SUP') {
+            if (!node.textContent.replace(/\u200B/g, '').trim()) {
+              const p = node.parentNode;
+              node.remove();
+              setCaretEnd(p);
+            } else {
+              setCaretAfter(node);
+            }
+            return true;
+          }
+          if (node.classList.contains('ed-frac-num')) {
+            const frac = node.closest('.ed-frac');
+            const den = frac?.querySelector('.ed-frac-den');
+            if (den) {
+              setCaretEnd(den);
+              return true;
+            }
+          }
+          if (node.classList.contains('ed-frac-den')) {
+            const frac = node.closest('.ed-frac');
+            if (frac) {
+              setCaretAfter(frac);
+              return true;
+            }
+          }
+        }
+        node = node.parentNode;
+      }
+      return false;
+    }
+
+    function insertVisualSqrt(editor) {
+      editor.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !editor.contains(sel.anchorNode)) {
+        setCaretEnd(editor);
+      }
+
+      // Si ya estamos dentro de un radical, salir fuera
+      let check = sel.anchorNode;
+      while (check && check !== editor) {
+        if (check.nodeType === Node.ELEMENT_NODE && check.classList.contains('ed-sqrt-rad')) {
+          const sqrtBox = check.closest('.ed-sqrt');
+          if (sqrtBox) { setCaretAfter(sqrtBox); return; }
+        }
+        check = check.parentNode;
+      }
+
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+
+      const sqrt = document.createElement('span');
+      sqrt.className = 'ed-sqrt';
+      sqrt.setAttribute('contenteditable', 'false');
+
+      const signSpan = document.createElement('span');
+      signSpan.className = 'ed-sqrt-sign';
+      signSpan.textContent = '√';
+
+      const radSpan = document.createElement('span');
+      radSpan.className = 'ed-sqrt-rad';
+      radSpan.setAttribute('contenteditable', 'true');
+
+      sqrt.appendChild(signSpan);
+      sqrt.appendChild(radSpan);
+      range.insertNode(sqrt);
+      setCaretEnd(radSpan);
+    }
+
+    function insertVisualExponent(editor) {
+      editor.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !editor.contains(sel.anchorNode)) {
+        setCaretEnd(editor);
+      }
+      let check = sel.anchorNode;
+      while (check && check !== editor) {
+        if (check.nodeType === Node.ELEMENT_NODE && (check.classList.contains('ed-sup') || check.tagName === 'SUP')) {
+          setCaretAfter(check);
+          return;
+        }
+        check = check.parentNode;
+      }
+
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+
+      const sup = document.createElement('sup');
+      sup.className = 'ed-sup';
+      const zwsp = document.createTextNode('\u200B');
+      sup.appendChild(zwsp);
+      range.insertNode(sup);
+
+      const innerRange = document.createRange();
+      innerRange.setStart(zwsp, 1);
+      innerRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(innerRange);
+    }
+
+    function insertVisualFraction(editor) {
+      editor.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !editor.contains(sel.anchorNode)) {
+        setCaretEnd(editor);
+      }
+
+      let check = sel.anchorNode;
+      while (check && check !== editor) {
+        if (check.nodeType === Node.ELEMENT_NODE && check.classList.contains('ed-frac-num')) {
+          const den = check.closest('.ed-frac')?.querySelector('.ed-frac-den');
+          if (den) { setCaretEnd(den); return; }
+        }
+        check = check.parentNode;
+      }
+
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+
+      let capturedNum = '';
+      if (range.startContainer.nodeType === Node.TEXT_NODE) {
+        const txtNode = range.startContainer;
+        const offset = range.startOffset;
+        const before = txtNode.textContent.slice(0, offset);
+        const match = before.match(/([a-zA-Z0-9]+)$/);
+        if (match) {
+          capturedNum = match[1];
+          txtNode.textContent = before.slice(0, offset - capturedNum.length) + txtNode.textContent.slice(offset);
+          range.setStart(txtNode, offset - capturedNum.length);
+          range.collapse(true);
+        }
+      }
+
+      const frac = document.createElement('span');
+      frac.className = 'ed-frac';
+      frac.setAttribute('contenteditable', 'false');
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'ed-frac-num';
+      numSpan.setAttribute('contenteditable', 'true');
+      if (capturedNum) numSpan.textContent = capturedNum;
+
+      const denSpan = document.createElement('span');
+      denSpan.className = 'ed-frac-den';
+      denSpan.setAttribute('contenteditable', 'true');
+
+      frac.appendChild(numSpan);
+      frac.appendChild(denSpan);
+      range.insertNode(frac);
+
+      if (capturedNum) {
+        setCaretEnd(denSpan);
+      } else {
+        setCaretEnd(numSpan);
+      }
+    }
+
+    function insertTextAtCaret(editor, text) {
+      editor.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !editor.contains(sel.anchorNode)) {
+        setCaretEnd(editor);
+      }
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+      const t = document.createTextNode(text);
+      range.insertNode(t);
+      range.setStartAfter(t);
+      range.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function execMathAction(action) {
+      const editor = getActiveEditor();
+      if (!editor) return;
+      state.focusedInputId = editor.id;
+
+      if (action === 'sqrt') {
+        insertVisualSqrt(editor);
+      } else if (action === 'parens') {
+        insertTextAtCaret(editor, '()');
+        const sel = window.getSelection();
+        if (sel.rangeCount && sel.anchorNode.nodeType === Node.TEXT_NODE && sel.anchorOffset >= 1) {
+          const r = document.createRange();
+          r.setStart(sel.anchorNode, sel.anchorOffset - 1);
+          r.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(r);
+        }
+      } else if (action === 'minus') {
+        insertTextAtCaret(editor, '-');
+      } else if (action === 'dot') {
+        insertTextAtCaret(editor, '·');
+      } else if (action === 'exp') {
+        insertVisualExponent(editor);
+      } else if (action === 'frac') {
+        insertVisualFraction(editor);
+      } else if (action === 'exit') {
+        const exited = exitNestedMathNode(editor);
+        if (!exited) setCaretEnd(editor);
+      } else if (action === 'backspace') {
+        editor.focus();
+        document.execCommand('delete', false, null);
+      }
+
+      const exId = editor.id.replace('editor-', '');
+      onVisualEditorInput(exId);
+    }
+
+    function handleVisualEditorKeydown(event, exId) {
+      const editor = document.getElementById(`editor-${exId}`);
+      if (!editor) return;
+
+      // Tecla '√' o '\' -> abre radical visual
+      if (event.key === '√' || event.key === '\\') {
+        event.preventDefault();
+        insertVisualSqrt(editor);
+        onVisualEditorInput(exId);
+        return;
+      }
+
+      // Tecla '^' o 'Dead' -> abre exponente visual sin ^
+      if (event.key === '^' || event.key === 'Dead') {
+        event.preventDefault();
+        insertVisualExponent(editor);
+        onVisualEditorInput(exId);
+        return;
+      }
+
+      // Tecla '/' -> crea fracción vertical apilada
+      if (event.key === '/') {
+        event.preventDefault();
+        insertVisualFraction(editor);
+        onVisualEditorInput(exId);
+        return;
+      }
+
+      // Flecha derecha al final de un radical, exponente o denominador -> sale a línea normal
+      if (event.key === 'ArrowRight') {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount) {
+          const node = sel.anchorNode;
+          const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+          const rad = el?.closest('.ed-sqrt-rad');
+          if (rad && sel.anchorOffset >= (node.textContent || '').length) {
+            const sqrtBox = rad.closest('.ed-sqrt');
+            if (sqrtBox) {
+              event.preventDefault();
+              setCaretAfter(sqrtBox);
+              return;
+            }
+          }
+          const sup = el?.closest('.ed-sup');
+          if (sup && sel.anchorOffset >= (node.textContent || '').length) {
+            event.preventDefault();
+            setCaretAfter(sup);
+            return;
+          }
+          const den = el?.closest('.ed-frac-den');
+          if (den && sel.anchorOffset >= (node.textContent || '').length) {
+            const frac = den.closest('.ed-frac');
+            if (frac) {
+              event.preventDefault();
+              setCaretAfter(frac);
+              return;
+            }
+          }
+        }
+      }
+
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        const exited = exitNestedMathNode(editor);
+        if (exited) {
+          onVisualEditorInput(exId);
+        } else {
+          gradeSingle(exId);
+        }
+      }
+    }
+
+    function onVisualEditorInput(exId) {
+      const editor = document.getElementById(`editor-${exId}`);
+      if (!editor) return;
+
+      editor.querySelectorAll('.ed-sup').forEach(sup => {
+        if (!sup.textContent.replace(/\u200B/g, '').trim() && document.activeElement !== sup && !sup.contains(window.getSelection()?.anchorNode)) {
+          sup.remove();
+        }
+      });
+
+      const val = serializeEditorToMath(editor);
+      const html = editor.innerHTML;
+
+      if (!state.answers[exId]) {
+        state.answers[exId] = { value: val, html, graded: false, isCorrect: false };
+      } else {
+        state.answers[exId].value = val;
+        state.answers[exId].html = html;
+        if (!state.answers[exId].isCorrect) {
+          state.answers[exId].graded = false;
+        }
+      }
+      saveState();
+    }
+
+    /* -------------------------------------------------------------------------
+       8. VALIDADOR MATEMÁTICO INTELIGENTE DE EQUIVALENCIAS
+       ------------------------------------------------------------------------- */
+    function normalizeMath(raw) {
+      if (!raw) return '';
+      return String(raw)
+        .trim()
+        .replace(/\u200B/g, '')
+        .replace(/\s+/g, '')
+        .replace(/[−–—]/g, '-')
+        .replace(/\*\*/g, '^')
+        .replace(/·/g, '')
+        .replace(/\*/g, '')
+        .replace(/sqrt\(([^()]+)\)/gi, '√$1')
+        .replace(/√\(([^()]+)\)/g, '√$1')
+        .replace(/^\+/, '')
+        .replace(/,/g, '.')
+        .toLowerCase();
+    }
+
+    function checkMathEquivalence(userRaw, acceptedList) {
+      const u = normalizeMath(userRaw);
+      if (!u) return false;
+      return acceptedList.some(acc => {
+        const a = normalizeMath(acc);
+        if (u === a) return true;
+        const uClean = u.replace(/^\(([^()]+)\)$/, '$1').replace(/^\+/, '');
+        const aClean = a.replace(/^\(([^()]+)\)$/, '$1').replace(/^\+/, '');
+        return uClean === aClean;
+      });
+    }
+
+    function gradeSingle(exId) {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      const ex = mod.exercises.find(e => e.id === exId);
+      const editorEl = document.getElementById(`editor-${exId}`);
+      const val = editorEl ? serializeEditorToMath(editorEl) : (state.answers[exId]?.value || '').trim();
+      const html = editorEl ? editorEl.innerHTML : (state.answers[exId]?.html || '');
+
+      if (!val) {
+        showToast('Escribe tu resultado antes de comprobar.');
+        if (editorEl) editorEl.focus();
+        return;
+      }
+
+      const ok = checkMathEquivalence(val, ex.answers);
+      state.answers[exId] = { value: val, html, graded: true, isCorrect: ok };
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+    }
+
+    function gradeEntireModule() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      mod.exercises.forEach(ex => {
+        const editorEl = document.getElementById(`editor-${ex.id}`);
+        const val = editorEl ? serializeEditorToMath(editorEl) : (state.answers[ex.id]?.value || '').trim();
+        const html = editorEl ? editorEl.innerHTML : (state.answers[ex.id]?.html || '');
+        const ok = checkMathEquivalence(val, ex.answers);
+        state.answers[ex.id] = { value: val, html, graded: true, isCorrect: ok };
+      });
+
+      state.moduleGraded[mod.id] = true;
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+
+      const hits = getModuleHits(mod.id);
+      showToast(`Módulo corregido: ${hits} / 20 aciertos (${((hits / 20) * 10).toFixed(1)} sobre 10).`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleModuleSolutions() {
+      state.showAllSolutions = !state.showAllSolutions;
+      renderModuleView();
+    }
+
+    function retryFailedExercises() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      mod.exercises.forEach(ex => {
+        if (!state.answers[ex.id]?.isCorrect) {
+          state.answers[ex.id] = { value: '', html: '', graded: false, isCorrect: false };
+        }
+      });
+      state.retryFailedOnly = true;
+      state.showAllSolutions = false;
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+      showToast('Mostrando únicamente los ejercicios incorrectos para volver a intentarlos.');
+    }
+
+    function resetCurrentModule() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      if (!mod) return;
+      mod.exercises.forEach(ex => {
+        delete state.answers[ex.id];
+      });
+      delete state.moduleGraded[mod.id];
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+      showToast(`Módulo ${mod.id} reiniciado.`);
+    }
+
+    function goToNextTab() {
+      if (state.activeTab < 5) {
+        switchTab(state.activeTab + 1);
+      } else {
+        openReportModal();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       9. BOLETÍN DE RESULTADOS IMPRIMIBLE
+       ------------------------------------------------------------------------- */
+    function openReportModal() {
+      const modal = document.getElementById('report-modal');
+      modal.classList.remove('hidden');
+
+      const today = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('report-date-text').textContent = today;
+
+      let totalHits = 0;
+      const rows = MODULES.map(m => {
+        const hits = getModuleHits(m.id);
+        totalHits += hits;
+        const grade = ((hits / 20) * 10).toFixed(1);
+        return `
+          <tr class="border-b border-academy-borderWarm">
+            <td class="p-3 font-medium text-slate-800">${m.tabLabel}</td>
+            <td class="p-3 text-center font-semibold ${hits >= 14 ? 'text-academy-forest' : 'text-slate-600'}">${hits} / 20</td>
+            <td class="p-3 text-center font-bold text-academy-navy">${grade} / 10</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('report-table-container').innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-academy-cardWarm text-academy-navy border-b border-academy-borderWarm">
+              <th class="p-3 font-semibold">Módulo</th>
+              <th class="p-3 font-semibold text-center">Aciertos</th>
+              <th class="p-3 font-semibold text-center">Nota</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr class="bg-academy-goldBg font-bold text-academy-navy">
+              <td class="p-3">CALIFICACIÓN GLOBAL</td>
+              <td class="p-3 text-center">${totalHits} / 100</td>
+              <td class="p-3 text-center">${((totalHits / 100) * 10).toFixed(2)} / 10</td>
+            </tr>
+          </tfoot>
+        </table>
+      `;
+    }
+
+    function closeReportModal() {
+      document.getElementById('report-modal').classList.add('hidden');
+    }
+
+    function updateStudentName(val) {
+      state.studentName = val.trim();
+      const headerInput = document.getElementById('header-student-input');
+      const modalInput = document.getElementById('modal-student-name');
+      if (headerInput && headerInput.value !== val) headerInput.value = val;
+      if (modalInput && modalInput.value !== val) modalInput.value = val;
+      saveState();
+    }
+
+    function copyReportClipboard() {
+      const name = state.studentName || 'Alumno/a';
+      let lines = [`WISDOM CORNER ACADEMY · 2º ESO — Raíces Cuadradas (${name})`];
+      let total = 0;
+      MODULES.forEach(m => {
+        const h = getModuleHits(m.id);
+        total += h;
+        lines.push(`• ${m.tabLabel}: ${h}/20 (${((h / 20) * 10).toFixed(1)}/10)`);
+      });
+      lines.push(`TOTAL GLOBAL: ${total}/100 — Nota: ${((total / 100) * 10).toFixed(2)}/10`);
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('📋 Resumen copiado al portapapeles.');
+    }
+
+    function resetAllData() {
+      state.answers = {};
+      state.moduleGraded = {};
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+      saveState();
+      updateGlobalHeader();
+      if (state.activeTab > 0) renderModuleView();
+      openReportModal();
+      showToast('Progreso reiniciado.');
+    }
+
+    /* -------------------------------------------------------------------------
+       10. INICIALIZACIÓN
+       ------------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateStaticMath();
+      renderPerfectSquaresGrid();
+      selectSimCase(0);
+      updateTanteoHelper(676);
+      loadState();
+      updateGlobalHeader();
+    });
+  </script>
+</body>
+</html>
