@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisdom Corner Academy — Probabilidad, Árboles y Tablas de Contingencia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            academy: {
+              navy: '#0F2744',
+              navyCard: '#163356',
+              navyBorder: '#244772',
+              gold: '#C59B27',
+              goldBright: '#D4AF37',
+              goldBg: '#FAF3E0',
+              goldBorder: '#E6D5A7',
+              goldText: '#8C6D1F',
+              forest: '#1B4332',
+              forestSoft: '#2D6A4F',
+              cream: '#FAF8F3',
+              cardWarm: '#FAF9F5',
+              borderWarm: '#E6DFD3'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F3;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Barra de navegación horizontal */
+    .tabs-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .tabs-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+    }
+    .tabs-scroll::-webkit-scrollbar-thumb {
+      background: rgba(197, 155, 39, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Renderizado Matemático Editorial: Fracciones Verticales, Subíndices y Superíndices */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.14em;
+      font-variant-numeric: lining-nums;
+      line-height: 1.55;
+      vertical-align: middle;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+
+    .frac-num {
+      padding: 0 0.34em 0.14em 0.34em;
+      border-bottom: 1.8px solid currentColor;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.1em;
+    }
+
+    .frac-den {
+      padding: 0.16em 0.34em 0 0.34em;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.1em;
+    }
+
+    .math-sup {
+      font-size: 0.7em;
+      line-height: 1;
+      vertical-align: super;
+      position: relative;
+      top: -0.44em;
+      font-weight: 700;
+      margin-left: 0.04em;
+    }
+
+    .math-sub {
+      font-size: 0.7em;
+      line-height: 1;
+      vertical-align: sub;
+      position: relative;
+      bottom: -0.22em;
+      font-weight: 700;
+      margin-left: 0.02em;
+    }
+
+    .math-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.4em;
+      height: 1.4em;
+      padding: 0 0.28em;
+      border: 1.8px dashed #8C6D1F;
+      background-color: #FAF3E0;
+      color: #8C6D1F;
+      border-radius: 0.35rem;
+      font-weight: 700;
+      margin: 0 0.1em;
+    }
+
+    /* Editor Visual Enriquecido (Fracciones Verticales + Notación de Conjuntos y Probabilidad) */
+    .math-editor {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      cursor: text;
+      line-height: 1.6;
+      user-select: text;
+      word-break: break-word;
+    }
+
+    .math-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #94A3B8;
+      font-weight: 400;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .ed-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 2px 5px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+
+    .ed-frac-num,
+    .ed-frac-den {
+      display: inline-block;
+      min-width: 24px;
+      min-height: 19px;
+      padding: 1px 6px;
+      text-align: center;
+      border-radius: 4px;
+      background-color: rgba(15, 39, 68, 0.04);
+      outline: none;
+    }
+
+    .ed-frac-num {
+      border-bottom: 2px solid #0F2744;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .ed-frac-den {
+      margin-top: 2px;
+    }
+
+    .ed-frac-num:empty::before {
+      content: 'fav';
+      font-size: 0.62em;
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .ed-frac-den:empty::before {
+      content: 'tot';
+      font-size: 0.62em;
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .ed-frac-num:focus,
+    .ed-frac-den:focus {
+      background-color: rgba(197, 155, 39, 0.2);
+    }
+
+    /* Tablas de contingencia compactas y resaltados interactivos */
+    .ctable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .ctable th,
+    .ctable td {
+      border: 1px solid #E6DFD3;
+      padding: 0.45rem 0.6rem;
+      text-align: center;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .ctable thead th {
+      background-color: #0F2744;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .ctable .row-label {
+      background-color: #FAF9F5;
+      color: #0F2744;
+      font-weight: 700;
+      text-align: left;
+    }
+    .ctable .total-cell {
+      background-color: #FAF3E0;
+      color: #0F2744;
+      font-weight: 700;
+    }
+    .ctable .missing-cell {
+      background-color: #FFF1F2;
+      color: #BE123C;
+      font-weight: 700;
+      font-style: italic;
+    }
+    .ctable .hl-num {
+      background-color: #DCFCE7 !important;
+      color: #14532D !important;
+      font-weight: 800 !important;
+      outline: 2px solid #16A34A;
+      outline-offset: -2px;
+    }
+    .ctable .hl-den {
+      background-color: #FEF3C7 !important;
+      color: #78350F !important;
+      font-weight: 800 !important;
+      outline: 2px solid #C59B27;
+      outline-offset: -2px;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      #report-modal { position: static !important; background: #FFFFFF !important; padding: 0 !important; }
+      #report-modal-box { box-shadow: none !important; border: 1px solid #CBD5E1 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================================================================= -->
+  <!-- CABECERA INSTITUCIONAL (AZUL MARINO #0F2744 + DORADO #C59B27)           -->
+  <!-- ======================================================================= -->
+  <header class="bg-academy-navy text-white border-b-[3px] border-academy-gold shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 space-y-4">
+
+      <!-- Fila Superior: Logo Literal <img> + Título Playfair Display + Alumno + Boletín -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 sm:gap-4">
+          <div style="width:68px;height:68px;background:#FFFFFF;border-radius:14px;border:2.5px solid #C59B27;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,0.22);">
+            <img src="logo.jpeg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo_2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo_3.jpeg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='logo.png';}else if(this.dataset.t==3){this.dataset.t=4;this.src='https://placehold.co/120x120/FFFFFF/0F2744?text=WCA';}" alt="Wisdom Corner Academy" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-0.5">
+              <span class="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-academy-goldBright">
+                WISDOM CORNER ACADEMY · 2º–3º ESO
+              </span>
+            </div>
+            <h1 class="font-serif text-xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+              Probabilidad y Estadística
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Sucesos, Laplace, Grandes Números, Compuestas, Diagramas de Árbol, Bayes y Contingencia
+            </p>
+          </div>
+        </div>
+
+        <!-- Campo Rápido Alumno/a + Botón Boletín Final -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 bg-academy-navyCard border border-academy-navyBorder rounded-xl px-3 py-1.5">
+            <label for="header-student-input" class="text-[11px] font-bold uppercase tracking-wider text-academy-goldBright whitespace-nowrap">
+              Alumno/a:
+            </label>
+            <input type="text" id="header-student-input" placeholder="Ej. Carla Navarro" oninput="updateStudentName(this.value)" class="bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none w-32 sm:w-40 font-medium">
+          </div>
+
+          <button onclick="openReportModal()" class="px-3.5 py-2 rounded-xl bg-academy-gold hover:bg-academy-goldBright text-academy-navy font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
+            <span>🎓</span>
+            <span>Ver Boletín Final</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra Integrada de Puntuación Global y Porcentaje de Nota -->
+      <div class="bg-academy-navyCard border border-academy-navyBorder rounded-2xl px-4 py-3 flex items-center justify-between gap-4">
+        <div class="flex-1 space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="text-slate-200 font-medium">Puntuación global (5 módulos + Examen Final):</span>
+            <span id="global-score-fraction" class="font-bold text-academy-goldBright">0 / 120</span>
+          </div>
+          <div class="w-full h-2.5 bg-academy-navy rounded-full overflow-hidden border border-academy-navyBorder">
+            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-academy-gold to-academy-goldBright transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="border-l border-academy-navyBorder pl-4 sm:pl-6 text-center shrink-0">
+          <div id="global-percent-text" class="font-serif text-xl sm:text-2xl font-bold text-white leading-none">0%</div>
+          <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-academy-goldBright mt-1">NOTA %</div>
+        </div>
+      </div>
+
+      <!-- Fila de 7 Pestañas Siempre Visibles -->
+      <nav id="nav-tabs" class="tabs-scroll flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5">
+        <!-- Renderizado dinámicamente -->
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENIDO PRINCIPAL                                                     -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7">
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 0: GUÍA DE TEORÍA COMPLETA E INTERACTIVA                      -->
+    <!-- ===================================================================== -->
+    <section id="view-theory" class="space-y-6 animate-fade-up">
+
+      <!-- Tarjeta Introductoria Editorial -->
+      <div class="bg-white rounded-2xl border border-academy-borderWarm shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-9 relative overflow-hidden">
+        <div class="absolute -top-8 -right-8 w-44 h-44 rounded-full bg-[#F5EFE0]/85 pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-4 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-academy-goldBg border border-academy-goldBorder text-academy-goldText text-[11px] font-bold tracking-[0.1em] uppercase">
+            <span>✦</span> GUÍA COMPLETA DE PROBABILIDAD · 2º–3º ESO
+          </span>
+
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-academy-navy leading-tight">
+            Probabilidad: <span class="italic text-academy-forest">Del Azar al Teorema de Bayes</span>
+          </h2>
+
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Domina todo el recorrido de Probabilidad en seis bloques esenciales: <strong class="text-slate-800">sucesos aleatorios</strong>, <strong class="text-slate-800">Regla de Laplace</strong>, <strong class="text-slate-800">Ley de los Grandes Números</strong>, <strong class="text-slate-800">experiencias compuestas</strong>, <strong class="text-slate-800">diagramas de árbol y Bayes</strong>, y <strong class="text-slate-800">tablas de contingencia</strong>. Cada ejercicio es 100% inédito y explica exactamente por qué falla cualquier error.
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <button onclick="switchTab(1)" class="px-5 py-2.5 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+              <span>Comenzar Módulo 1 (20 ejercicios)</span>
+              <span>→</span>
+            </button>
+            <button onclick="switchTab(6)" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+              <span>📝</span>
+              <span>Ir directo al Examen Final</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 1: SUCESOS ALEATORIOS Y ESPACIO MUESTRAL -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-5">
+        <div class="space-y-1">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            1. Sucesos Aleatorios, Espacio Muestral y Tipos de Sucesos
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Una <strong>experiencia aleatoria</strong> depende del azar (más de un resultado posible e impredecible). Una <strong>determinista</strong> tiene resultado seguro de antemano.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs sm:text-sm">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Espacio Muestral (E)</span>
+            <p class="text-slate-600">Conjunto de todos los resultados posibles entre llaves.</p>
+            <div class="font-mono font-bold text-academy-navy pt-1">E = {1, 2, 3, 4, 5, 6}</div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-goldText block">Suceso Elemental</span>
+            <p class="text-slate-600">Formado por un solo caso individual.</p>
+            <div class="font-mono font-bold text-academy-navy pt-1">«Sacar 4» = {4}</div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-navy block">Suceso Seguro / Imposible</span>
+            <p class="text-slate-600"><strong>Seguro</strong> = todo E (P=1). <strong>Imposible</strong> = ∅ (P=0).</p>
+            <div class="font-mono font-bold text-academy-navy pt-1">P[&lt;7]=1 | P[8]=0</div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-800 block">Suceso Contrario (Ā)</span>
+            <p class="text-slate-600">Todos los casos de E que <strong>no</strong> están en A.</p>
+            <div class="font-mono font-bold text-academy-navy pt-1">P(Ā) = 1 − P(A)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOQUE 2: REGLA DE LAPLACE Y LEY DE LOS GRANDES NÚMEROS + SIMULADOR -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            2. Regla de Laplace y Ley de los Grandes Números
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Si todos los casos son <strong>equiprobables</strong> (experiencia <em>regular</em>) usamos Laplace. Si no lo son (<em>irregular</em>: chinchetas, fallos de fábrica), repetimos muchas veces el experimento y usamos la frecuencia relativa.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 text-center space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Regla de Laplace (Experiencias Regulares)</span>
+            <div class="text-base sm:text-lg font-bold text-academy-navy" data-math="P(S) = (Casos favorables a S) / (Total de casos posibles)"></div>
+            <p class="text-xs text-slate-600">Siempre se cumple <strong class="text-academy-navy">0 ≤ P(S) ≤ 1</strong>. ¡Jamás mayor que 1 ni negativa!</p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 text-center space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-goldText block">Ley de los Grandes Números (Irregulares)</span>
+            <div class="text-base sm:text-lg font-bold text-academy-navy" data-math="f_r(S) = f / N  ≈  P(S)"></div>
+            <p class="text-xs text-slate-600">Despejando: frecuencia esperada <strong class="text-academy-navy" data-math="f ≈ P(S) · N"></strong>.</p>
+          </div>
+        </div>
+
+        <!-- Simulador Interactivo de Lanzamiento de Dados (Ley de los Grandes Números) -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Simulador Interactivo · Ley de los Grandes Números</span>
+              <h4 class="font-serif text-lg font-bold text-academy-navy">Observa cómo f<sub>r</sub> converge hacia P teórica (1/6 ≈ 0,167)</h4>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="rollSimDie(10)" class="px-3 py-1.5 rounded-lg bg-academy-navy hover:bg-academy-navyCard text-white text-xs font-semibold transition">+10 tiradas</button>
+              <button type="button" onclick="rollSimDie(100)" class="px-3 py-1.5 rounded-lg bg-academy-forest hover:bg-academy-forestSoft text-white text-xs font-semibold transition">+100 tiradas</button>
+              <button type="button" onclick="rollSimDie(1000)" class="px-3 py-1.5 rounded-lg bg-academy-gold hover:bg-academy-goldBright text-academy-navy text-xs font-bold transition">+1000 tiradas</button>
+              <button type="button" onclick="toggleRiggedDie()" id="btn-rigged-toggle" class="px-3 py-1.5 rounded-lg bg-white border border-academy-borderWarm text-slate-700 text-xs font-semibold transition">Modo: Dado Normal</button>
+              <button type="button" onclick="resetSimDie()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold transition">↺</button>
+            </div>
+          </div>
+
+          <div id="sim-die-bars" class="grid grid-cols-6 gap-2 sm:gap-3 items-end h-36 pt-6 px-2 bg-white border border-academy-borderWarm rounded-xl relative">
+            <!-- Línea punteada 1/6 (16.7%) -->
+            <div class="absolute left-0 right-0 border-t-2 border-dashed border-academy-gold pointer-events-none flex justify-end pr-2" style="bottom: calc(16.67% * 2.1 + 22px);">
+              <span class="bg-academy-goldBg text-academy-goldText text-[9px] font-bold px-1.5 -mt-3 rounded border border-academy-goldBorder">Teórica 16,7%</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span id="sim-die-summary" class="font-semibold text-academy-navy">Total tiradas N = 0</span>
+            <span id="sim-die-verdict" class="italic">Pulsa un botón para lanzar el dado y analizar si está trucado.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOQUE 3: EXPERIENCIAS COMPUESTAS, DIAGRAMAS DE ÁRBOL Y TEOREMA DE BAYES -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            3. Experiencias Compuestas, Diagrama de Árbol y Teorema de Bayes
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Si hay <strong>dos elementos equiprobables</strong> (dos dados, moneda y dado), usa una <strong>Tabla de doble entrada</strong>. Si hay <strong>etapas sucesivas o sin devolución</strong>, dibuja un <strong>Diagrama de Árbol</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Regla 1 · Nudos</span>
+            <p class="text-slate-600">Las ramas que salen de un mismo punto suman siempre <strong>1 (100%)</strong>.</p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-goldText block">Regla 2 · Producto y Suma</span>
+            <p class="text-slate-600">A lo largo de un camino <strong>MULTIPLICA</strong>. Entre varios caminos válidos <strong>SUMA</strong>.</p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-rose-800 block">Regla 3 · «Al menos uno» y Bayes</span>
+            <p class="text-slate-600"><strong>Al menos 1</strong> = 1 − P(ninguno). <strong>Bayes</strong>: camino bueno ÷ suma de caminos con el dato.</p>
+          </div>
+        </div>
+
+        <!-- Selector Visual SVG de Diagramas de Árbol -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Visualizador Interactivo de Árboles</span>
+              <h4 class="font-serif text-lg font-bold text-academy-navy">Compara los tres esquemas clave de examen</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="selectTreeDemo(0)" id="tree-btn-0" class="tree-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition">Con devolución</button>
+              <button type="button" onclick="selectTreeDemo(1)" id="tree-btn-1" class="tree-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">Sin devolución</button>
+              <button type="button" onclick="selectTreeDemo(2)" id="tree-btn-2" class="tree-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">Teorema de Bayes</button>
+            </div>
+          </div>
+
+          <div id="tree-demo-output" class="bg-white border border-academy-borderWarm rounded-xl p-4 overflow-x-auto">
+            <!-- SVG inyectado dinámicamente -->
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOQUE 4: TABLAS DE CONTINGENCIA INTERACTIVAS -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            4. Tablas de Contingencia: Marginal, Conjunta, Unión y Condicionada
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Pulsa cada tipo de probabilidad para iluminar en la tabla <strong class="text-emerald-800">el numerador (verde)</strong> y <strong class="text-academy-goldText">el denominador (dorado)</strong>: ¡así nunca confundirás «Y» con «SABIENDO QUE»!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-center">
+          <div class="overflow-x-auto rounded-xl border border-academy-borderWarm">
+            <table class="ctable" id="theory-ctable">
+              <thead>
+                <tr>
+                  <th>Curso \ Deporte</th>
+                  <th>Atletismo (A)</th>
+                  <th>Natación (N)</th>
+                  <th>TOTAL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">2º ESO</td>
+                  <td id="tc-2a">24</td>
+                  <td id="tc-2n">16</td>
+                  <td id="tc-2t" class="total-cell">40</td>
+                </tr>
+                <tr>
+                  <td class="row-label">3º ESO</td>
+                  <td id="tc-3a">36</td>
+                  <td id="tc-3n">24</td>
+                  <td id="tc-3t" class="total-cell">60</td>
+                </tr>
+                <tr>
+                  <td class="total-cell text-left">TOTAL</td>
+                  <td id="tc-ta" class="total-cell">60</td>
+                  <td id="tc-tn" class="total-cell">40</td>
+                  <td id="tc-all" class="total-cell">100</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="highlightCTable('marginal')" id="ct-btn-marginal" class="ct-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition">1. Marginal P(N)</button>
+              <button type="button" onclick="highlightCTable('conjunta')" id="ct-btn-conjunta" class="ct-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">2. Conjunta P(3º ∩ A)</button>
+              <button type="button" onclick="highlightCTable('cond')" id="ct-btn-cond" class="ct-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">3. Condicionada P(A | 2º)</button>
+              <button type="button" onclick="highlightCTable('union')" id="ct-btn-union" class="ct-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">4. Unión P(2º ∪ A)</button>
+            </div>
+            <div id="ct-explain" class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 text-xs sm:text-sm space-y-1.5"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CUADRÍCULA DE ACCESO DIRECTO A LOS 6 MÓDULOS -->
+      <section class="bg-white rounded-2xl border border-academy-borderWarm shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-academy-goldText block">Entrenamiento Progresivo · 120 Ejercicios Inéditos</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">Acceso Directo a los 5 Módulos y al Examen Final</h3>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Todos los ejercicios explican exactamente el error al fallar</span>
+        </div>
+
+        <div id="theory-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑAS 1..6: MÓDULOS DE EJERCICIOS (20 C/U + EXAMEN FINAL)          -->
+    <!-- ===================================================================== -->
+    <section id="view-module" class="hidden space-y-6 animate-fade-up">
+
+      <!-- Cabecera Editorial del Módulo Activo -->
+      <div class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 relative overflow-hidden" id="mod-header-card">
+        <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-[#F5EFE0]/85 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="mod-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-academy-goldBg border border-academy-goldBorder text-academy-goldText text-[11px] font-bold tracking-[0.1em] uppercase"></span>
+              <span id="mod-retry-badge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-bold uppercase tracking-wide">
+                ↻ Modo Repaso de Fallos
+              </span>
+            </div>
+
+            <h2 id="mod-title" class="font-serif text-2xl sm:text-3xl font-bold text-academy-navy leading-tight"></h2>
+            <p id="mod-subtitle" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl px-5 py-3.5 text-center shrink-0">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">Aciertos Módulo</span>
+            <div id="mod-score-display" class="font-serif text-2xl font-bold text-academy-navy mt-0.5">0 / 20</div>
+            <div id="mod-misses-display" class="text-xs font-semibold text-rose-700 mt-0.5">0 fallos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Flotante de Herramientas Rápidas + Guía Explicativa -->
+      <div class="sticky top-3 z-30 bg-white/95 backdrop-blur border border-academy-borderWarm rounded-2xl px-4 py-3 shadow-sm space-y-2.5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Herramientas:</span>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('frac')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition inline-flex items-center gap-1.5" title="Fracción vertical">
+              <span class="inline-flex flex-col items-center leading-none text-[9px] font-bold"><span class="border-b border-current px-0.5">a</span><span>b</span></span>
+              <span>Fracción</span>
+            </button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('braces')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Llaves para sucesos y espacios muestrales">{ }</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('minus')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Signo menos">−</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('comma')" class="px-2.5 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Coma decimal o separador">,</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('pct')" class="px-2.5 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Porcentaje">%</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('exit')" class="px-3 py-1.5 rounded-lg bg-academy-navy hover:bg-academy-navyCard text-white font-semibold text-xs sm:text-sm transition" title="Salir de la fracción">➔ Salir / Normal</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('backspace')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs border border-rose-200 transition">Borrar</button>
+          </div>
+
+          <button type="button" onclick="switchTab(0)" class="text-xs font-semibold text-academy-forest hover:underline flex items-center gap-1">
+            <span>📖</span> <span>Consultar Guía de Teoría</span>
+          </button>
+        </div>
+
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl px-3.5 py-2 text-[11px] sm:text-xs text-slate-600 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1">
+          <div><strong class="text-academy-goldText">a/b Fracción:</strong> abre una fracción vertical (favorables arriba, posibles abajo; también con <code class="font-mono">/</code>).</div>
+          <div><strong class="text-academy-navy font-mono">{ } Llaves:</strong> escribe sucesos o espacios muestrales (el orden dentro no importa).</div>
+          <div><strong class="text-academy-navy">➔ Salir / Normal:</strong> saca el cursor fuera de la fracción para seguir escribiendo (o pulsa <code class="font-mono">→</code>).</div>
+          <div><strong class="text-academy-forest">Diagnóstico inteligente:</strong> si fallas, te indicaremos el motivo exacto de tu error.</div>
+        </div>
+      </div>
+
+      <!-- Listado de los 20 Ejercicios del Módulo Activo -->
+      <div id="exercises-container" class="space-y-4">
+        <!-- Renderizado dinámicamente -->
+      </div>
+
+      <!-- Barra de Acciones Inferior del Módulo -->
+      <div class="bg-white rounded-2xl border border-academy-borderWarm shadow-sm p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleModuleSolutions()" class="px-4 py-2.5 rounded-xl bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy border border-academy-borderWarm font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <span>👁️</span> <span id="lbl-toggle-solutions">Mostrar Respuestas</span>
+          </button>
+
+          <button onclick="retryFailedExercises()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 hidden" id="btn-retry-failed">
+            <span>↻</span> <span id="lbl-retry-failed">Repetir Solo Fallos</span>
+          </button>
+
+          <button onclick="resetCurrentModule()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-academy-borderWarm font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <span>↺</span> <span>Reiniciar Módulo</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 justify-end">
+          <button onclick="gradeEntireModule()" class="px-5 py-2.5 rounded-xl bg-academy-forest hover:bg-academy-forestSoft text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>✓</span> <span id="lbl-grade-btn">Corregir Módulo</span>
+          </button>
+
+          <button onclick="goToNextTab()" class="px-5 py-2.5 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+            <span id="lbl-next-tab">Siguiente Módulo ➔</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL DE BOLETÍN DE RESULTADOS IMPRIMIBLE (CON LOGO LITERAL <img>)      -->
+  <!-- ======================================================================= -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-academy-navy/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="report-modal-box" class="bg-white rounded-2xl max-w-xl w-full border border-academy-borderWarm shadow-2xl overflow-hidden animate-fade-up">
+      <div class="bg-academy-navy text-white px-6 py-4 border-b-[3px] border-academy-gold flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div style="width:76px;height:76px;background:#FFFFFF;border-radius:14px;border:2.5px solid #C59B27;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+            <img src="logo.jpeg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo_2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo_3.jpeg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='logo.png';}else if(this.dataset.t==3){this.dataset.t=4;this.src='https://placehold.co/120x120/FFFFFF/0F2744?text=WCA';}" alt="Wisdom Corner Academy" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+          </div>
+          <div>
+            <span class="text-[10px] font-bold tracking-widest uppercase text-academy-goldBright block">WISDOM CORNER ACADEMY · PROBABILIDAD</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold">Boletín de Resultados · Probabilidad</h3>
+            <span class="text-xs text-slate-300">Sucesos, Laplace, Grandes Números, Árboles y Contingencia</span>
+          </div>
+        </div>
+        <button onclick="closeReportModal()" class="text-slate-300 hover:text-white text-sm font-bold px-2 py-1 no-print">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label for="modal-student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Nombre del Alumno/a
+            </label>
+            <input type="text" id="modal-student-name" placeholder="Ej. Carla Navarro" oninput="updateStudentName(this.value)" class="w-full px-3.5 py-2 rounded-xl border border-academy-borderWarm bg-academy-cardWarm focus:bg-white focus:border-academy-navy focus:outline-none text-sm font-semibold text-academy-navy">
+          </div>
+          <div class="text-xs text-slate-500 sm:text-right">
+            <span class="font-bold text-slate-700 block">Fecha de informe:</span>
+            <span id="report-date-text"></span>
+          </div>
+        </div>
+
+        <div id="report-table-container" class="rounded-xl border border-academy-borderWarm overflow-hidden text-xs sm:text-sm">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 no-print">
+          <button onclick="resetAllData()" class="px-3 py-2 rounded-xl text-rose-700 hover:bg-rose-50 text-xs font-semibold transition">
+            Reiniciar todo
+          </button>
+          <div class="flex gap-2">
+            <button onclick="copyReportClipboard()" class="px-4 py-2 rounded-xl bg-academy-cardWarm hover:bg-[#EFECE4] border border-academy-borderWarm text-academy-navy text-xs font-semibold transition">
+              📋 Copiar Resumen
+            </button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white text-xs font-semibold transition">
+              🖨️ Imprimir / Guardar PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO FLOTANTE SUTIL (SIN ALERT) -->
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-academy-navy text-white px-4 py-3 rounded-xl shadow-xl border border-academy-gold text-xs sm:text-sm font-medium animate-fade-up"></div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-academy-borderWarm bg-white/70 py-4 px-4 mt-10 no-print">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span class="font-serif font-bold text-academy-navy">Wisdom Corner Academy</span>
+      <span>Matemáticas · Probabilidad, Diagramas de Árbol y Tablas de Contingencia</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MOTOR DE PROBABILIDAD, SIMULADORES Y 120 EJERCICIOS 100% INÉDITOS       -->
+  <!-- ======================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. RENDERIZADOR MATEMÁTICO VERTICAL (.frac, SUBÍNDICES Y SUPERÍNDICES)
+       ------------------------------------------------------------------------- */
+    function renderMathHTML(raw) {
+      if (raw === null || raw === undefined) return '';
+      let str = String(raw).trim();
+      if (!str) return '';
+
+      str = str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      str = str.replace(/☐/g, '<span class="math-box">?</span>');
+
+      const formatSub = (s) => `<sub class="math-sub">${s}</sub>`;
+      const formatExp = (e) => `<sup class="math-sup">${e}</sup>`;
+
+      // Fracciones con variables o números: a/b -> vertical
+      str = str.replace(/(\([^)]+\)|[+-]?[a-zA-Z0-9_]+)\s*\/\s*(\([^)]+\)|[+-]?[a-zA-Z0-9_]+)/g,
+        (_, num, den) => {
+          const n = num.replace(/^\(|\)$/g, '').replace(/_([a-zA-Z0-9]+)/g, (__, s) => formatSub(s));
+          const d = den.replace(/^\(|\)$/g, '').replace(/_([a-zA-Z0-9]+)/g, (__, s) => formatSub(s));
+          return `<span class="frac"><span class="frac-num">${n}</span><span class="frac-den">${d}</span></span>`;
+        }
+      );
+
+      // Subíndices simples: f_r, R_2, B_2
+      str = str.replace(/([a-zA-Z])_([a-zA-Z0-9]+)/g, (_, b, s) => `${b}${formatSub(s)}`);
+      // Superíndices simples: (5/6)^3 o 10^2
+      str = str.replace(/([a-zA-Z0-9\)])\^([+-]?[a-zA-Z0-9]+)/g, (_, b, e) => `${b}${formatExp(e)}`);
+
+      str = str.replace(/·/g, '<span class="mx-1 font-bold text-academy-navy">·</span>');
+      str = str.replace(/\s=\s/g, '<span class="mx-1.5 font-bold text-academy-goldText">=</span>');
+
+      return `<span class="math-expr">${str}</span>`;
+    }
+
+    function hydrateStaticMath() {
+      document.querySelectorAll('[data-math]').forEach(el => {
+        el.innerHTML = renderMathHTML(el.getAttribute('data-math'));
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       2. SIMULADOR INTERACTIVO DE DADO (LEY DE LOS GRANDES NÚMEROS)
+       ------------------------------------------------------------------------- */
+    let dieCounts = [0, 0, 0, 0, 0, 0];
+    let dieRigged = false;
+
+    function toggleRiggedDie() {
+      dieRigged = !dieRigged;
+      const btn = document.getElementById('btn-rigged-toggle');
+      btn.textContent = dieRigged ? 'Modo: Dado Trucado ⚠️' : 'Modo: Dado Normal';
+      btn.className = dieRigged
+        ? 'px-3 py-1.5 rounded-lg bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold transition'
+        : 'px-3 py-1.5 rounded-lg bg-white border border-academy-borderWarm text-slate-700 text-xs font-semibold transition';
+      resetSimDie();
+    }
+
+    function rollSimDie(times) {
+      for (let i = 0; i < times; i++) {
+        if (dieRigged) {
+          // El 6 tiene probabilidad 0.35 (trucado), el resto 0.13 cada uno
+          const r = Math.random();
+          if (r < 0.35) dieCounts[5]++;
+          else dieCounts[Math.floor(Math.random() * 5)]++;
+        } else {
+          dieCounts[Math.floor(Math.random() * 6)]++;
+        }
+      }
+      renderSimDieBars();
+    }
+
+    function resetSimDie() {
+      dieCounts = [0, 0, 0, 0, 0, 0];
+      renderSimDieBars();
+    }
+
+    function renderSimDieBars() {
+      const total = dieCounts.reduce((a, b) => a + b, 0);
+      const wrap = document.getElementById('sim-die-bars');
+      if (!wrap) return;
+
+      const lineHTML = `
+        <div class="absolute left-0 right-0 border-t-2 border-dashed border-academy-gold pointer-events-none flex justify-end pr-2" style="bottom: calc(16.67% * 2.1 + 24px);">
+          <span class="bg-academy-goldBg text-academy-goldText text-[9px] font-bold px-1.5 -mt-3 rounded border border-academy-goldBorder">Teórica 16,7%</span>
+        </div>
+      `;
+
+      const colsHTML = dieCounts.map((cnt, i) => {
+        const pct = total > 0 ? (cnt / total) * 100 : 0;
+        const barH = Math.min(pct * 2.1, 88);
+        const isHigh = total >= 100 && Math.abs(pct - 16.67) > 8;
+        const colorCls = isHigh ? 'bg-rose-600' : (i % 2 === 0 ? 'bg-academy-navy' : 'bg-academy-forest');
+        return `
+          <div class="flex flex-col items-center justify-end h-full gap-1 z-10">
+            <span class="text-[10px] font-mono font-bold text-slate-600">${pct.toFixed(1).replace('.', ',')}%</span>
+            <div class="w-full max-w-[44px] ${colorCls} rounded-t-lg transition-all duration-300" style="height: ${Math.max(barH, 3)}px;" title="Cara ${i + 1}: ${cnt} veces"></div>
+            <span class="text-[11px] font-bold text-academy-navy bg-academy-cardWarm border border-academy-borderWarm px-2 rounded-md">⚀⚁⚂⚃⚄⚅"[${i}]</span>
+          </div>
+        `.replace('⚀⚁⚂⚃⚄⚅"[', '<span>').replace(']</span>', '</span>');
+      }).join('');
+
+      // Renderizar correctamente los símbolos de dado
+      const diceGlyphs = ['1', '2', '3', '4', '5', '6'];
+      const cleanCols = dieCounts.map((cnt, i) => {
+        const pct = total > 0 ? (cnt / total) * 100 : 0;
+        const barH = Math.min(pct * 2.1, 88);
+        const isHigh = total >= 100 && Math.abs(pct - 16.67) > 8;
+        const colorCls = isHigh ? 'bg-rose-600' : (i % 2 === 0 ? 'bg-academy-navy' : 'bg-academy-forest');
+        return `
+          <div class="flex flex-col items-center justify-end h-full gap-1 z-10">
+            <span class="text-[10px] font-mono font-bold ${isHigh ? 'text-rose-700' : 'text-slate-600'}">${total > 0 ? pct.toFixed(1).replace('.', ',') + '%' : '0%'}</span>
+            <div class="w-full max-w-[46px] ${colorCls} rounded-t-lg transition-all duration-300" style="height: ${total > 0 ? Math.max(barH, 4) : 3}px;"></div>
+            <span class="text-[11px] font-bold text-academy-navy bg-academy-cardWarm border border-academy-borderWarm px-2 py-0.5 rounded-md">Cara ${diceGlyphs[i]}</span>
+          </div>
+        `;
+      }).join('');
+
+      wrap.innerHTML = lineHTML + cleanCols;
+
+      const summary = document.getElementById('sim-die-summary');
+      const verdict = document.getElementById('sim-die-verdict');
+      summary.textContent = `Total tiradas N = ${total}`;
+
+      if (total === 0) {
+        verdict.textContent = 'Pulsa un botón para lanzar el dado y analizar si está trucado.';
+      } else if (total < 100) {
+        verdict.textContent = 'Muestra pequeña: el azar todavía provoca variaciones grandes.';
+      } else {
+        const f6 = (dieCounts[5] / total) * 100;
+        if (Math.abs(f6 - 16.67) > 8) {
+          verdict.innerHTML = `<strong class="text-rose-700">¡Alerta de engaño!</strong> La cara 6 ha salido un ${f6.toFixed(1).replace('.', ',')}%, muy lejos del 16,7% teórico. El dado parece trucado.`;
+        } else {
+          verdict.innerHTML = `<strong class="text-emerald-700">Comportamiento regular:</strong> todas las frecuencias se acercan al 16,7% teórico (1/6).`;
+        }
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       3. VISUALIZADOR SVG DE DIAGRAMAS DE ÁRBOL (CON / SIN DEVOLUCIÓN / BAYES)
+       ------------------------------------------------------------------------- */
+    const TREE_DEMOS = [
+      {
+        caption: '<strong>Con devolución</strong> (Urna: 3 Negras, 2 Blancas → N siempre = 5): las ramas de la 2ª etapa NO cambian. P(mismo color) = 9/25 + 4/25 = <strong>13/25</strong>.',
+        svg: `
+          <svg viewBox="0 0 640 210" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="Árbol con devolución">
+            <text x="16" y="109" font-size="13" font-weight="700" fill="#0F2744">Urna (5)</text>
+            <circle cx="80" cy="105" r="5" fill="#0F2744"/>
+            <!-- Nivel 1 -->
+            <line x1="80" y1="105" x2="220" y2="55" stroke="#0F2744" stroke-width="2.2"/>
+            <line x1="80" y1="105" x2="220" y2="155" stroke="#1B4332" stroke-width="2.2"/>
+            <text x="135" y="70" font-size="12" font-weight="700" fill="#0F2744">3/5</text>
+            <text x="135" y="148" font-size="12" font-weight="700" fill="#1B4332">2/5</text>
+            <circle cx="220" cy="55" r="14" fill="#FAF9F5" stroke="#0F2744" stroke-width="2"/>
+            <text x="215" y="60" font-size="13" font-weight="700" fill="#0F2744">N</text>
+            <circle cx="220" cy="155" r="14" fill="#FAF9F5" stroke="#1B4332" stroke-width="2"/>
+            <text x="215" y="160" font-size="13" font-weight="700" fill="#1B4332">B</text>
+            <!-- Nivel 2 desde N -->
+            <line x1="234" y1="55" x2="390" y2="30" stroke="#1B4332" stroke-width="2.4"/>
+            <line x1="234" y1="55" x2="390" y2="80" stroke="#94A3B8" stroke-width="1.8"/>
+            <text x="305" y="34" font-size="12" font-weight="700" fill="#1B4332">3/5</text>
+            <text x="305" y="78" font-size="12" font-weight="700" fill="#64748B">2/5</text>
+            <!-- Nivel 2 desde B -->
+            <line x1="234" y1="155" x2="390" y2="130" stroke="#94A3B8" stroke-width="1.8"/>
+            <line x1="234" y1="155" x2="390" y2="180" stroke="#1B4332" stroke-width="2.4"/>
+            <text x="305" y="134" font-size="12" font-weight="700" fill="#64748B">3/5</text>
+            <text x="305" y="178" font-size="12" font-weight="700" fill="#1B4332">2/5</text>
+            <!-- Hojas y productos -->
+            <circle cx="395" cy="30" r="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+            <text x="390" y="34" font-size="12" font-weight="700" fill="#14532D">N</text>
+            <text x="420" y="34" font-size="12" font-weight="700" fill="#14532D">NN = 3/5 · 3/5 = 9/25 ✓</text>
+
+            <circle cx="395" cy="80" r="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+            <text x="390" y="84" font-size="12" font-weight="700" fill="#475569">B</text>
+            <text x="420" y="84" font-size="12" fill="#64748B">NB = 3/5 · 2/5 = 6/25</text>
+
+            <circle cx="395" cy="130" r="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+            <text x="390" y="134" font-size="12" font-weight="700" fill="#475569">N</text>
+            <text x="420" y="134" font-size="12" fill="#64748B">BN = 2/5 · 3/5 = 6/25</text>
+
+            <circle cx="395" cy="180" r="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+            <text x="390" y="184" font-size="12" font-weight="700" fill="#14532D">B</text>
+            <text x="420" y="184" font-size="12" font-weight="700" fill="#14532D">BB = 2/5 · 2/5 = 4/25 ✓</text>
+          </svg>
+        `
+      },
+      {
+        caption: '<strong>Sin devolución</strong> (Urna: 3 Negras, 2 Blancas → en la 2ª etapa quedan <strong>4 bolas</strong>): baja el denominador y el numerador del color que salió. P(distinto color) = 6/20 + 6/20 = <strong>12/20 = 3/5</strong>.',
+        svg: `
+          <svg viewBox="0 0 640 210" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="Árbol sin devolución">
+            <text x="16" y="109" font-size="13" font-weight="700" fill="#0F2744">Urna (5)</text>
+            <circle cx="80" cy="105" r="5" fill="#0F2744"/>
+            <line x1="80" y1="105" x2="220" y2="55" stroke="#0F2744" stroke-width="2.2"/>
+            <line x1="80" y1="105" x2="220" y2="155" stroke="#8C6D1F" stroke-width="2.2"/>
+            <text x="135" y="70" font-size="12" font-weight="700" fill="#0F2744">3/5</text>
+            <text x="135" y="148" font-size="12" font-weight="700" fill="#8C6D1F">2/5</text>
+            <circle cx="220" cy="55" r="14" fill="#FAF9F5" stroke="#0F2744" stroke-width="2"/>
+            <text x="215" y="60" font-size="13" font-weight="700" fill="#0F2744">N</text>
+            <circle cx="220" cy="155" r="14" fill="#FAF9F5" stroke="#8C6D1F" stroke-width="2"/>
+            <text x="215" y="160" font-size="13" font-weight="700" fill="#8C6D1F">B</text>
+            <!-- Nivel 2 denominador 4 -->
+            <line x1="234" y1="55" x2="390" y2="30" stroke="#94A3B8" stroke-width="1.8"/>
+            <line x1="234" y1="55" x2="390" y2="80" stroke="#1B4332" stroke-width="2.4"/>
+            <text x="305" y="34" font-size="12" font-weight="700" fill="#64748B">2/4</text>
+            <text x="305" y="78" font-size="12" font-weight="700" fill="#1B4332">2/4</text>
+            <line x1="234" y1="155" x2="390" y2="130" stroke="#1B4332" stroke-width="2.4"/>
+            <line x1="234" y1="155" x2="390" y2="180" stroke="#94A3B8" stroke-width="1.8"/>
+            <text x="305" y="134" font-size="12" font-weight="700" fill="#1B4332">3/4</text>
+            <text x="305" y="178" font-size="12" font-weight="700" fill="#64748B">1/4</text>
+
+            <circle cx="395" cy="30" r="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+            <text x="390" y="34" font-size="12" font-weight="700" fill="#475569">N</text>
+            <text x="420" y="34" font-size="12" fill="#64748B">NN = 3/5 · 2/4 = 6/20</text>
+
+            <circle cx="395" cy="80" r="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+            <text x="390" y="84" font-size="12" font-weight="700" fill="#14532D">B</text>
+            <text x="420" y="84" font-size="12" font-weight="700" fill="#14532D">NB = 3/5 · 2/4 = 6/20 ✓</text>
+
+            <circle cx="395" cy="130" r="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+            <text x="390" y="134" font-size="12" font-weight="700" fill="#14532D">N</text>
+            <text x="420" y="134" font-size="12" font-weight="700" fill="#14532D">BN = 2/5 · 3/4 = 6/20 ✓</text>
+
+            <circle cx="395" cy="180" r="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+            <text x="390" y="184" font-size="12" font-weight="700" fill="#475569">B</text>
+            <text x="420" y="184" font-size="12" fill="#64748B">BB = 2/5 · 1/4 = 2/20</text>
+          </svg>
+        `
+      },
+      {
+        caption: '<strong>Teorema de Bayes</strong> (Fábrica: Norte 60% con 4% defect., Sur 40% con 3% defect.): P(D) = 0,024 + 0,012 = 0,036. Sabiendo que es D: <strong>P(Norte | D) = 0,024 / 0,036 = 2/3</strong>.',
+        svg: `
+          <svg viewBox="0 0 650 210" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="Árbol Teorema de Bayes">
+            <text x="14" y="109" font-size="13" font-weight="700" fill="#0F2744">Pieza</text>
+            <circle cx="62" cy="105" r="5" fill="#0F2744"/>
+            <line x1="62" y1="105" x2="195" y2="55" stroke="#0F2744" stroke-width="2.4"/>
+            <line x1="62" y1="105" x2="195" y2="155" stroke="#8C6D1F" stroke-width="2.2"/>
+            <text x="115" y="70" font-size="12" font-weight="700" fill="#0F2744">0,60</text>
+            <text x="115" y="148" font-size="12" font-weight="700" fill="#8C6D1F">0,40</text>
+            <rect x="170" y="40" width="68" height="28" rx="8" fill="#FAF3E0" stroke="#0F2744" stroke-width="2"/>
+            <text x="186" y="59" font-size="12" font-weight="700" fill="#0F2744">Norte</text>
+            <rect x="170" y="141" width="68" height="28" rx="8" fill="#FAF9F5" stroke="#8C6D1F" stroke-width="2"/>
+            <text x="193" y="160" font-size="12" font-weight="700" fill="#8C6D1F">Sur</text>
+
+            <line x1="238" y1="54" x2="385" y2="30" stroke="#BE123C" stroke-width="2.6"/>
+            <line x1="238" y1="54" x2="385" y2="80" stroke="#94A3B8" stroke-width="1.6"/>
+            <text x="302" y="34" font-size="12" font-weight="700" fill="#BE123C">0,04</text>
+            <text x="302" y="79" font-size="12" fill="#64748B">0,96</text>
+
+            <line x1="238" y1="155" x2="385" y2="130" stroke="#BE123C" stroke-width="2.2"/>
+            <line x1="238" y1="155" x2="385" y2="180" stroke="#94A3B8" stroke-width="1.6"/>
+            <text x="302" y="134" font-size="12" font-weight="700" fill="#BE123C">0,03</text>
+            <text x="302" y="179" font-size="12" fill="#64748B">0,97</text>
+
+            <circle cx="395" cy="30" r="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="2"/>
+            <text x="390" y="34" font-size="12" font-weight="700" fill="#881337">D</text>
+            <text x="418" y="34" font-size="12" font-weight="700" fill="#881337">0,60 · 0,04 = 0,024 ★</text>
+
+            <circle cx="395" cy="80" r="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+            <text x="387" y="84" font-size="11" font-weight="700" fill="#475569">OK</text>
+            <text x="418" y="84" font-size="12" fill="#64748B">0,60 · 0,96 = 0,576</text>
+
+            <circle cx="395" cy="130" r="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="2"/>
+            <text x="390" y="134" font-size="12" font-weight="700" fill="#881337">D</text>
+            <text x="418" y="134" font-size="12" font-weight="700" fill="#BE123C">0,40 · 0,03 = 0,012 (D)</text>
+
+            <circle cx="395" cy="180" r="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+            <text x="387" y="184" font-size="11" font-weight="700" fill="#475569">OK</text>
+            <text x="418" y="184" font-size="12" fill="#64748B">0,40 · 0,97 = 0,388</text>
+          </svg>
+        `
+      }
+    ];
+
+    function selectTreeDemo(idx) {
+      document.querySelectorAll('.tree-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'tree-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition'
+          : 'tree-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition';
+      });
+      const d = TREE_DEMOS[idx];
+      document.getElementById('tree-demo-output').innerHTML = `
+        ${d.svg}
+        <p class="text-xs sm:text-sm text-slate-700 text-center mt-3 pt-3 border-t border-academy-borderWarm">${d.caption}</p>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       4. RESALTADOR INTERACTIVO DE TABLA DE CONTINGENCIA
+       ------------------------------------------------------------------------- */
+    function highlightCTable(mode) {
+      document.querySelectorAll('.ct-btn').forEach(b => {
+        b.className = b.id === `ct-btn-${mode}`
+          ? 'ct-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition'
+          : 'ct-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition';
+      });
+
+      document.querySelectorAll('#theory-ctable td').forEach(td => td.classList.remove('hl-num', 'hl-den'));
+      const box = document.getElementById('ct-explain');
+
+      if (mode === 'marginal') {
+        document.getElementById('tc-tn').classList.add('hl-num');
+        document.getElementById('tc-all').classList.add('hl-den');
+        box.innerHTML = `<strong class="text-academy-forest">1. Marginal — P(Natación):</strong><br>Arriba va el <strong>Total de Natación (40)</strong> y abajo el <strong>Total General (100)</strong> → ${renderMathHTML('40/100 = 2/5 = 0,4')}.`;
+      } else if (mode === 'conjunta') {
+        document.getElementById('tc-3a').classList.add('hl-num');
+        document.getElementById('tc-all').classList.add('hl-den');
+        box.innerHTML = `<strong class="text-academy-goldText">2. Conjunta («y») — P(3º ESO ∩ Atletismo):</strong><br>Arriba el cruce <strong>(36)</strong> y abajo el <strong>Total General (100)</strong> → ${renderMathHTML('36/100 = 9/25 = 0,36')}.`;
+      } else if (mode === 'cond') {
+        document.getElementById('tc-2a').classList.add('hl-num');
+        document.getElementById('tc-2t').classList.add('hl-den');
+        box.innerHTML = `<strong class="text-rose-800">3. Condicionada («sabiendo que») — P(Atletismo | 2º ESO):</strong><br>¡Ojo al denominador! Al saber que es de 2º ESO, dividimos <strong>24</strong> solo entre el <strong>Total de 2º ESO (40)</strong> → ${renderMathHTML('24/40 = 3/5 = 0,6')}.`;
+      } else if (mode === 'union') {
+        ['tc-2a', 'tc-2n', 'tc-3a'].forEach(id => document.getElementById(id).classList.add('hl-num'));
+        document.getElementById('tc-all').classList.add('hl-den');
+        box.innerHTML = `<strong class="text-academy-navy">4. Unión («o») — P(2º ESO ∪ Atletismo):</strong><br>Sumamos las 3 casillas válidas sin repetir el cruce: ${renderMathHTML('(24 + 16 + 36) / 100 = 76/100 = 19/25')}.`;
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       5. PLANTILLAS HTML PARA LAS TABLAS DE CONTINGENCIA DE LOS EJERCICIOS
+       ------------------------------------------------------------------------- */
+    const TBL_A = `<div class="mt-2 overflow-x-auto max-w-md"><table class="ctable"><thead><tr><th>Edad \\ Cine</th><th>Comedia</th><th>Acción</th><th>TOTAL</th></tr></thead><tbody><tr><td class="row-label">Jóvenes</td><td>28</td><td>42</td><td class="total-cell">70</td></tr><tr><td class="row-label">Adultos</td><td>32</td><td>18</td><td class="total-cell">50</td></tr><tr><td class="total-cell text-left">TOTAL</td><td class="total-cell">60</td><td class="total-cell">60</td><td class="total-cell">120</td></tr></tbody></table></div>`;
+
+    const TBL_B_INCOMPLETE = `<div class="mt-2 overflow-x-auto max-w-md"><table class="ctable"><thead><tr><th>Turno \\ Postre</th><th>Pide postre</th><th>No pide</th><th>TOTAL</th></tr></thead><tbody><tr><td class="row-label">Comida</td><td class="missing-cell">?</td><td class="missing-cell">?</td><td class="total-cell">50</td></tr><tr><td class="row-label">Cena</td><td class="missing-cell">?</td><td>16</td><td class="total-cell missing-cell">?</td></tr><tr><td class="total-cell text-left">TOTAL</td><td class="total-cell">44</td><td class="total-cell missing-cell">?</td><td class="total-cell">80</td></tr></tbody></table></div>`;
+
+    const TBL_C_TEXT = `<div class="mt-2 text-xs text-slate-700 bg-academy-cardWarm border border-academy-borderWarm rounded-xl px-3.5 py-2">Datos: <strong>200 socios</strong> | <strong>110 mayores</strong> | <strong>120 Novela</strong> | <strong>40 menores toman Cómic</strong> (Variables: Menor/Mayor × Novela/Cómic).</div>`;
+
+    const TBL_D_TEXT = `<div class="mt-2 text-xs text-slate-700 bg-academy-cardWarm border border-academy-borderWarm rounded-xl px-3.5 py-2">Datos: <strong>400 pruebas</strong> | <strong>55% Equipo Alfa</strong> (el <strong>90%</strong> aprobadas) | Resto <strong>Equipo Beta</strong> (el <strong>20%</strong> fallos).</div>`;
+
+    const TBL_E_TEXT = `<div class="mt-2 text-xs text-slate-700 bg-academy-cardWarm border border-academy-borderWarm rounded-xl px-3.5 py-2">Datos: <strong>300 participantes</strong> | <strong>2/5 Drones</strong> (resto Rovers) | <strong>25% de Drones</strong> son Senior | Total <strong>150 Senior</strong>.</div>`;
+
+    const TBL_D6_D4 = `<div class="mt-2 overflow-x-auto max-w-xs"><table class="ctable"><thead><tr><th>D6 \\ D4</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td class="row-label">1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td class="row-label">2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td class="row-label">3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td class="row-label">4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td class="row-label">5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><td class="row-label">6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr></tbody></table></div>`;
+
+    const TBL_EXAM_TRANS = `<div class="mt-2 overflow-x-auto max-w-md"><table class="ctable"><thead><tr><th>Curso \\ Transp.</th><th>Bici</th><th>Bus</th><th>TOTAL</th></tr></thead><tbody><tr><td class="row-label">ESO</td><td>54</td><td>126</td><td class="total-cell">180</td></tr><tr><td class="row-label">Bach.</td><td>48</td><td>72</td><td class="total-cell">120</td></tr><tr><td class="total-cell text-left">TOTAL</td><td class="total-cell">102</td><td class="total-cell">198</td><td class="total-cell">300</td></tr></tbody></table></div>`;
+
+    /* -------------------------------------------------------------------------
+       6. LOS 6 MÓDULOS × 20 EJERCICIOS = 120 EJERCICIOS 100% INÉDITOS
+       ------------------------------------------------------------------------- */
+    const MODULES = [
+      {
+        id: 1,
+        tabLabel: '1. Sucesos y Laplace (20)',
+        shortTitle: 'Sucesos y Laplace',
+        pill: '✦ Módulo 1 · 20 Ejercicios',
+        title: 'Sucesos Aleatorios, Espacio Muestral y Ley de Laplace',
+        subtitle: 'Clasifica experiencias, escribe sucesos entre llaves y domina la Regla de Laplace en dados, cartas, letras y urnas.',
+        exercises: [
+          { id: 'm1_1', type: 'text', prompt: 'Clasifica esta experiencia (escribe aleatoria o determinista):', math: 'Conectar una bombilla sana a un circuito cerrado y ver si se enciende', answers: ['determinista', 'no aleatoria'], displayAnswer: 'Determinista', explanation: 'La física garantiza con seguridad que la corriente encenderá la bombilla: NO depende del azar.', trap: 'Una experiencia solo es aleatoria si el resultado es incierto antes de hacerla.' },
+          { id: 'm1_2', type: 'text', prompt: 'Clasifica esta experiencia (escribe aleatoria o determinista):', math: 'Extraer sin mirar una ficha de una bolsa numerada del 1 al 20', answers: ['aleatoria'], displayAnswer: 'Aleatoria', explanation: 'No podemos predecir qué número saldrá de entre los 20 posibles: depende del azar.', trap: 'Hay más de un resultado posible e incierto → aleatoria.' },
+          { id: 'm1_3', type: 'set', prompt: 'En un dado de 12 caras (1 al 12), escribe entre llaves el suceso «Sacar un múltiplo de 4»:', math: 'E = {1, 2, ..., 12}', formatHint: 'Usa llaves { } y comas (ej. {4, 8, 12})', answers: ['{4, 8, 12}'], displayAnswer: '{4, 8, 12}', explanation: 'Los múltiplos de 4 comprendidos entre 1 y 12 son 4, 8 y 12 → {4, 8, 12}.', trap: 'Comprueba cada elemento: 4·1=4, 4·2=8, 4·3=12 (4·4=16 ya se sale de E).' },
+          { id: 'm1_4', type: 'set', prompt: 'En un dado normal de 6 caras, escribe el suceso CONTRARIO a «Sacar menos de 3»:', math: 'A = {1, 2}  →  Ā = ?', formatHint: 'Usa llaves { } y comas', answers: ['{3, 4, 5, 6}'], displayAnswer: '{3, 4, 5, 6}', explanation: '«Menos de 3» es {1, 2} (no incluye el 3). Su contrario son todos los demás casos del dado: {3, 4, 5, 6}.', trap: '«Menos de 3» no incluye el 3, por lo que el 3 SÍ pertenece al suceso contrario.' },
+          { id: 'm1_5', type: 'num', prompt: 'En una ruleta con 4 sectores (Norte, Sur, Este, Oeste), ¿cuántos casos tiene su espacio muestral E?', math: 'n(E) = ?', answers: ['4'], displayAnswer: '4', explanation: 'El espacio muestral es E = {Norte, Sur, Este, Oeste}, formado por exactamente 4 casos individuales.', trap: 'El cardinal del espacio muestral es el número total de resultados distintos.' },
+          { id: 'm1_6', type: 'text', prompt: 'Una caja opaca contiene 8 rotuladores amarillos idénticos. Sacamos uno sin mirar para ver si es amarillo. ¿Es aleatoria o determinista?', math: '8 rotuladores amarillos (todos iguales)', answers: ['determinista', 'no aleatoria'], displayAnswer: 'Determinista', explanation: 'Como todos los rotuladores son amarillos, sabemos con un 100% de certeza que saldrá amarillo. No interviene el azar.', trap: 'Si todos los objetos son iguales, no hay incertidumbre → experiencia determinista.' },
+          { id: 'm1_7', type: 'num', prompt: 'Lanzamos una moneda y un dado tetraédrico (4 caras). ¿Cuántos elementos tiene el espacio muestral compuesto?', math: 'Moneda (2)  +  Dado (4)  →  n(E) = ?', answers: ['8'], displayAnswer: '8', explanation: 'Cada resultado de la moneda (2 opciones) se combina con cada cara del dado (4 opciones): 2 · 4 = 8 casos.', trap: 'En experiencias compuestas los casos se multiplican (2 · 4 = 8), ¡NO se suman (2 + 4 = 6)!' , wrongHints: { '6': '¡Error típico! Has sumado 2 + 4 en lugar de multiplicar 2 · 4 = 8 combinaciones posibles.' } },
+          { id: 'm1_8', type: 'text', prompt: 'Clasifica «Lanzar un vaso de plástico al aire y ver cómo cae» en regular o irregular:', math: '¿Los casos son equiprobables?', answers: ['irregular'], displayAnswer: 'Irregular', explanation: 'Debido a la forma y peso asimétrico del vaso, no tiene la misma probabilidad de caer de pie, boca abajo o de lado.', trap: 'Solo es regular si todos los casos tienen exactamente la misma probabilidad.' },
+          { id: 'm1_9', type: 'prob', requireIrred: true, prompt: 'En un sorteo se venden papeletas del 00 al 99 (100 en total). Probabilidad de que el número premiado acabe en 7 (fracción irreducible):', math: 'P[acaba en 7] = ?', answers: ['1/10'], displayAnswer: '1/10', explanation: 'Acaban en 7 las papeletas {07, 17, 27, 37, 47, 57, 67, 77, 87, 97} (10 casos). P = 10/100 = 1/10.', trap: 'Cuenta también el 07: hay una papeleta terminada en 7 por cada decena (10 en total).' },
+          { id: 'm1_10', type: 'prob', requireIrred: true, prompt: 'Se elige una letra al azar de la palabra «MATEMATICAS». Halla la probabilidad de sacar una «A» (fracción irreducible):', math: 'M-A-T-E-M-A-T-I-C-A-S', answers: ['3/11'], displayAnswer: '3/11', explanation: 'La palabra «MATEMATICAS» tiene 11 letras en total y la letra «A» aparece 3 veces → P[A] = 3/11.', trap: 'Cuenta con calma: M(1) A(2) T(3) E(4) M(5) A(6) T(7) I(8) C(9) A(10) S(11).' },
+          { id: 'm1_11', type: 'prob', requireIrred: true, prompt: 'Una urna contiene 12 bolas azules, 8 rojas y 10 verdes. Halla P[Roja] (fracción irreducible):', math: '12 A  +  8 R  +  10 V  =  30 bolas', answers: ['4/15'], displayAnswer: '4/15', explanation: 'Casos favorables = 8; casos posibles = 12 + 8 + 10 = 30. P[Roja] = 8/30. Simplificamos entre 2 → 4/15.', trap: 'Divide arriba y abajo entre 2 para obtener la irreducible 4/15.' },
+          { id: 'm1_12', type: 'prob', requireIrred: true, prompt: 'En la misma urna (12 azules, 8 rojas, 10 verdes), halla P[NO Verde] (fracción irreducible):', math: 'P[NO Verde] = 1 − P[Verde]', answers: ['2/3'], displayAnswer: '2/3', explanation: 'Las bolas que NO son verdes son 12 + 8 = 20 de un total de 30. P = 20/30 = 2/3.', trap: 'También puedes hacer 1 − 10/30 = 1 − 1/3 = 2/3.' },
+          { id: 'm1_13', type: 'prob', requireIrred: true, prompt: 'De una baraja española de 40 cartas, halla la probabilidad de sacar una FIGURA (Sota, Caballo o Rey):', math: 'Baraja española (40 cartas · 4 palos)', answers: ['3/10'], displayAnswer: '3/10', explanation: 'Hay 3 figuras por palo × 4 palos = 12 figuras en total. P = 12/40. Simplificamos entre 4 → 3/10.', trap: 'Las figuras son Sota, Caballo y Rey (3 por palo = 12 en total, no 16).', wrongHints: { '4/10': 'Cuentan solo 3 figuras por palo (Sota, Caballo, Rey = 12 cartas), el As no es figura.', '2/5': 'El As no es figura; en cada palo solo hay 3 figuras (12 en total).' } },
+          { id: 'm1_14', type: 'prob', requireIrred: true, prompt: 'De una baraja española (40 cartas), halla la probabilidad de sacar «Espadas O el Rey de Copas»:', math: 'P[Espadas ∪ Rey de Copas]', answers: ['11/40'], displayAnswer: '11/40', explanation: 'Hay 10 cartas de Espadas y 1 Rey de Copas (son sucesos incompatibles, no comparten carta). Total: 11/40.', trap: '10 espadas + 1 rey de copas = 11 casos favorables.' },
+          { id: 'm1_15', type: 'prob', requireIrred: true, prompt: 'Se lanza un dado de 20 caras (del 1 al 20). Halla la probabilidad de sacar un número PRIMO (fracción irreducible):', math: 'E = {1, 2, ..., 20}', answers: ['2/5'], displayAnswer: '2/5', explanation: 'Los primos del 1 al 20 son {2, 3, 5, 7, 11, 13, 17, 19} (8 números). P = 8/20 = 2/5.', trap: '¡Trampa clásica! El número 1 NO es primo; el primer primo es el 2.', wrongHints: { '9/20': '¡Trampa mortal! Has contado el 1 como número primo, pero el 1 NO es primo (solo hay 8).' } },
+          { id: 'm1_16', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · De una baraja española de 40 cartas, halla P[Bastos O Sota] (fracción irreducible):', math: 'P[Bastos ∪ Sota] = ?', answers: ['13/40'], displayAnswer: '13/40', explanation: 'Hay 10 bastos y 4 sotas, pero la Sota de Bastos está en ambos grupos. Restamos 1 para no contarla dos veces: 10 + 4 − 1 = 13 → 13/40.', trap: 'No sumes 10 + 4 = 14 sin restar la carta repetida (Sota de Bastos).', wrongHints: { '14/40': 'Has contado la Sota de Bastos dos veces (una en bastos y otra en sotas). Resta 1 → 13/40.', '7/20': 'Has contado la Sota de Bastos dos veces (14/40 = 7/20). La unión tiene solo 13 cartas → 13/40.' } },
+          { id: 'm1_17', type: 'num', prompt: 'Nivel Pillo · Una bolsa tiene 14 bolas blancas y 6 negras. ¿Cuántas bolas negras debemos añadir para que P[Blanca] = 1/2?', math: '14 / (20 + x) = 1/2  →  x = ?', answers: ['8'], displayAnswer: '8', explanation: 'Para que P[Blanca] sea 1/2 tiene que haber igual número de blancas que de negras (14 de cada color). Como ya hay 6 negras, faltan 14 − 6 = 8.', trap: 'No igualas al total inicial (20), sino al número de bolas blancas (14).' },
+          { id: 'm1_18', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Se elige un entero del 1 al 30 (inclusive). Probabilidad de que sea múltiplo de 3 O múltiplo de 5:', math: 'E = {1, 2, ..., 30}', answers: ['7/15'], displayAnswer: '7/15', explanation: 'Múltiplos de 3: 10. Múltiplos de 5: 6. Comunes (múltiplos de 15: 15 y 30): 2. Favorables = 10 + 6 − 2 = 14 → 14/30 = 7/15.', trap: 'Resta los múltiplos de 15 (15 y 30) para no contarlos dos veces.', wrongHints: { '8/15': 'Has contado el 15 y el 30 dos veces (16/30). Resta esos 2 repetidos: 14/30 = 7/15.', '16/30': 'Además de sin simplificar, has contado el 15 y el 30 dos veces. Total = 14/30 = 7/15.' } },
+          { id: 'm1_19', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · En una baraja francesa (52 cartas: 26 negras y 26 rojas; figuras J, Q, K), halla P[Negra y NO figura]:', math: 'Baraja francesa (52 cartas)', answers: ['5/13'], displayAnswer: '5/13', explanation: 'De las 26 cartas negras, quitamos las 6 figuras negras (J, Q, K de Picas y Tréboles) → quedan 20 cartas. P = 20/52 = 5/13.', trap: 'Hay 2 palos negros con 3 figuras cada uno (6 figuras negras en total).' },
+          { id: 'm1_20', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Se saca una bola numerada del 1 al 100. Halla la probabilidad de obtener un cuadrado perfecto MAYOR que 10:', math: 'n² > 10  y  n² ≤ 100', answers: ['7/100'], displayAnswer: '7/100', explanation: 'Los cuadrados perfectos mayores que 10 hasta 100 son {16, 25, 36, 49, 64, 81, 100} (7 números). P = 7/100.', trap: 'Excluye 1, 4 y 9 porque no son mayores que 10, pero SÍ incluye 100 (= 10²).', wrongHints: { '10/100': 'Has incluido 1, 4 y 9, que NO son mayores que 10.', '1/10': 'Has incluido 1, 4 y 9 (menores que 10). Solo sirven 16, 25, 36, 49, 64, 81 y 100 (7 casos).' } }
+        ]
+      },
+      {
+        id: 2,
+        tabLabel: '2. Grandes Números (20)',
+        shortTitle: 'Grandes Números',
+        pill: '✦ Módulo 2 · 20 Ejercicios',
+        title: 'Frecuencia Relativa y Ley de los Grandes Números',
+        subtitle: 'Estima probabilidades empíricas, halla frecuencias esperadas y detecta engaños en experiencias irregulares.',
+        exercises: [
+          { id: 'm2_1', type: 'prob', prompt: 'Se lanza una chapa 200 veces y cae boca arriba 74 veces. Calcula su frecuencia relativa (decimal):', math: 'f = 74  |  N = 200  →  f_r = ?', answers: ['0,37', '37/100'], displayAnswer: '0,37', explanation: 'Dividimos frecuencia absoluta entre total de repeticiones: f_r = 74 / 200 = 0,37.', trap: 'f_r = f / N (nunca N / f).' },
+          { id: 'm2_2', type: 'prob', prompt: 'Una portera para 18 penaltis de 60 lanzados. Calcula su frecuencia relativa de parada (decimal):', math: 'f = 18  |  N = 60  →  f_r = ?', answers: ['0,3', '3/10'], displayAnswer: '0,3', explanation: 'f_r = 18 / 60 = 3 / 10 = 0,3.', trap: '18 : 60 = 0,3 (30%).' },
+          { id: 'm2_3', type: 'prob', prompt: 'En un control pasan 250 coches y 45 son eléctricos. Calcula la frecuencia relativa de eléctrico (decimal):', math: 'f = 45  |  N = 250  →  f_r = ?', answers: ['0,18', '9/50'], displayAnswer: '0,18', explanation: 'f_r = 45 / 250 = 9 / 50 = 0,18.', trap: '45 : 250 = 0,18.' },
+          { id: 'm2_4', type: 'prob', requireIrred: true, prompt: 'Un suceso ocurrió f = 12 veces en N = 80 encuestas. Halla f_r en fracción irreducible:', math: 'f_r = 12 / 80', answers: ['3/20'], displayAnswer: '3/20', explanation: 'Simplificamos 12/80 dividiendo entre m.c.d.(12, 80) = 4 → 3/20.', trap: 'Expresa el resultado como fracción irreducible.' },
+          { id: 'm2_5', type: 'prob', prompt: 'Un dado de 4 caras desgastado se tira 400 veces y la cara 1 sale 88 veces. Probabilidad empírica asignada (decimal):', math: 'P[1] ≈ 88 / 400', answers: ['0,22', '11/50'], displayAnswer: '0,22', explanation: 'Por la Ley de los Grandes Números, P[1] ≈ 88 / 400 = 0,22.', trap: 'No es 0,25 porque el dado está desgastado (irregular): manda la frecuencia experimental.' , wrongHints: { '0,25': 'Como el dado está desgastado (experiencia irregular), no puedes usar 1/4 = 0,25 sino la frecuencia observada 88/400 = 0,22.' } },
+          { id: 'm2_6', type: 'prob', prompt: 'De 1200 carteles impresos, 36 salen con manchas. Estima la probabilidad de que uno al azar esté CORRECTO (decimal):', math: 'N = 1200  |  Defectuosos = 36', answers: ['0,97', '97/100'], displayAnswer: '0,97', explanation: 'P[mancha] = 36/1200 = 0,03. Como estar correcto es el contrario: P[correcto] = 1 − 0,03 = 0,97.', trap: 'Lee bien: piden correcto (1164/1200 = 0,97), no defectuoso (0,03).' , wrongHints: { '0,03': 'Has calculado la probabilidad de que esté MANCHADO (36/1200 = 0,03). Te piden CORRECTO: 1 − 0,03 = 0,97.' } },
+          { id: 'm2_7', type: 'prob', prompt: 'Una tenista mete 156 primeros saques de 240 intentos. Estima su probabilidad empírica de acierto (decimal):', math: '156 / 240 = ?', answers: ['0,65', '13/20'], displayAnswer: '0,65', explanation: '156 / 240 = 13 / 20 = 0,65 (un 65%).', trap: 'Simplifica entre 12: 156/240 = 13/20 = 0,65.' },
+          { id: 'm2_8', type: 'prob', requireIrred: true, prompt: 'En 300 días analizados nevó 84 días. Estima la probabilidad de que NO nieve (fracción irreducible):', math: 'P[No nieve] = ?', answers: ['18/25'], displayAnswer: '18/25', explanation: 'Días sin nieve = 300 − 84 = 216. P = 216/300. Simplificamos entre 12 → 18/25.', trap: 'Resta 300 − 84 = 216 antes de dividir y simplificar.', wrongHints: { '7/25': 'Has calculado la probabilidad de que SÍ nieve (84/300 = 7/25). Te piden NO nieve: 216/300 = 18/25.' } },
+          { id: 'm2_9', type: 'prob', prompt: 'Una goma de borrar se lanza 500 veces: cae de plano 335, de canto 115 y de pie el resto. Halla P[pie] (decimal):', math: '500 = 335 + 115 + f(pie)', answers: ['0,1', '1/10'], displayAnswer: '0,1', explanation: 'De pie = 500 − (335 + 115) = 50 veces. P[pie] ≈ 50/500 = 0,1.', trap: 'Suma 335 + 115 = 450 y resta a 500.' },
+          { id: 'm2_10', type: 'num', prompt: 'Un arquero acierta en la zona amarilla con prob. 0,42. Si tira 250 flechas, ¿cuántos aciertos amarillos espera?', math: 'f ≈ P · N = 0,42 · 250', answers: ['105'], displayAnswer: '105', explanation: 'Multiplicamos la probabilidad por el número de repeticiones: 0,42 · 250 = 105 aciertos.', trap: 'Si nos dan P y N, despejamos f = P · N.' },
+          { id: 'm2_11', type: 'num', prompt: 'En un almacén fallan 24 de cada 4000 bombillas LED. En un pedido de 1000 bombillas, ¿cuántas defectuosas caben esperar?', math: 'P[Def] = 24 / 4000  →  N = 1000', answers: ['6'], displayAnswer: '6', explanation: 'P[Def] = 24/4000 = 0,006. En 1000 unidades: 0,006 · 1000 = 6 bombillas defectuosas.', trap: 'También por proporción: 4000 ÷ 4 = 1000, así que 24 ÷ 4 = 6.' },
+          { id: 'm2_12', type: 'pct', prompt: 'De 800 visitantes de una web, 144 realizaron una compra. Halla la probabilidad empírica de compra en porcentaje:', math: '144 / 800 → %', formatHint: 'Escribe con % (ej. 18%)', answers: ['18%', '18'], displayAnswer: '18%', explanation: 'f_r = 144 / 800 = 0,18 → multiplicamos por 100 → 18%.', trap: 'Para pasar de decimal a porcentaje multiplica por 100.' },
+          { id: 'm2_13', type: 'text', prompt: 'Se saca una carta con reemplazo 250 veces y sale Oro 95 veces (teórica = 0,25). ¿La baraja parece normal o trucada?', math: 'f_r = 95 / 250 = 0,38  vs  P = 0,25', answers: ['trucada', 'mal barajada', 'no normal', 'irregular'], displayAnswer: 'Trucada', explanation: '0,38 se aleja muchísimo de la probabilidad teórica 0,25 tras 250 intentos: la baraja parece trucada o mal barajada.', trap: 'En muestras grandes, f_r debe acercarse a la probabilidad teórica (0,25).' },
+          { id: 'm2_14', type: 'num', prompt: 'Al lanzar una moneda equilibrada 2000 veces, ¿cuántas caras cabe esperar aproximadamente?', math: 'P[Cara] = 0,5  |  N = 2000', answers: ['1000'], displayAnswer: '1000', explanation: 'f ≈ 0,5 · 2000 = 1000 caras aproximadamente.', trap: 'En un experimento real no saldrán exactamente 1000 siempre, pero rondará ese valor.' },
+          { id: 'm2_15', type: 'prob', requireIrred: true, prompt: 'En 250 días laborables un tren llegó puntual 215 días. Halla la probabilidad empírica de RETRASO (fracción irreducible):', math: 'N = 250  |  Puntual = 215', answers: ['7/50'], displayAnswer: '7/50', explanation: 'Días con retraso = 250 − 215 = 35. P = 35/250. Simplificamos entre 5 → 7/50.', trap: 'No pongas 215/250 (puntualidad); calcula primero los 35 retrasos.' , wrongHints: { '43/50': 'Has calculado la probabilidad de llegar PUNTUAL (215/250). Piden RETRASO: 35/250 = 7/50.' } },
+          { id: 'm2_16', type: 'num', prompt: 'Nivel Pillo · En una urna hay exactamente 20 bolas (amarillas y moradas). Tras 500 extracciones con devolución sale morada 175 veces. ¿Cuántas bolas moradas estimas?', math: 'Total bolas = 20  |  f(morada) = 175 de 500', answers: ['7'], displayAnswer: '7', explanation: 'P[morada] ≈ 175/500 = 0,35. Estimamos: 0,35 · 20 = 7 bolas moradas.', trap: 'Multiplica la frecuencia relativa (0,35) por el total de bolas en la urna (20).' },
+          { id: 'm2_17', type: 'num', prompt: 'Nivel Pillo · En una fábrica se revisan 1600 piezas y f_r(Correcta) = 0,985. ¿Cuántas piezas salieron DEFECTUOSAS?', math: 'N = 1600  |  f_r(Correcta) = 0,985', answers: ['24'], displayAnswer: '24', explanation: 'P[defectuosa] = 1 − 0,985 = 0,015. Número de defectuosas = 0,015 · 1600 = 24.', trap: 'Resta primero a 1 para hallar la proporción de fallos (0,015).' , wrongHints: { '1576': '1576 son las piezas CORRECTAS. Te piden las DEFECTUOSAS: 1600 − 1576 = 24.' } },
+          { id: 'm2_18', type: 'num', prompt: 'Nivel Pillo · En 300 ensayos con 4 sucesos (A, B, C, D): f_r(A)=0,24, f_r(B)=0,36 y f_r(C)=0,15. Halla la frecuencia ABSOLUTA de D:', math: 'N = 300  |  f(D) = ?', answers: ['75'], displayAnswer: '75', explanation: 'La suma de frecuencias relativas vale 1: f_r(D) = 1 − (0,24 + 0,36 + 0,15) = 0,25. Frecuencia absoluta: 0,25 · 300 = 75.', trap: 'No te quedes en 0,25 (esa es la relativa); multiplica por N = 300.' , wrongHints: { '0,25': '0,25 es la frecuencia RELATIVA. El enunciado pide la frecuencia ABSOLUTA: 0,25 · 300 = 75.' } },
+          { id: 'm2_19', type: 'prob', prompt: 'Nivel Pillo · Dado lanzado 600 veces: 1→96, 2→101, 3→99, 4→100, 5→105, 6→99. Halla f_r(mayor que 4) en decimal:', math: 'N = 600  |  f(5) = 105, f(6) = 99', answers: ['0,34', '17/50'], displayAnswer: '0,34', explanation: '«Mayor que 4» incluye el 5 y el 6: f = 105 + 99 = 204. f_r = 204 / 600 = 0,34.', trap: 'No incluyas la cara 4 porque dice «mayor que 4» (estricto).' },
+          { id: 'm2_20', type: 'prob', prompt: 'Nivel Pillo · Tanda 1 (100 piezas, 12 fallos) y Tanda 2 (400 piezas, 28 fallos). Estima P[fallo] combinando AMBAS tandas (decimal):', math: 'N_total = 100 + 400 = 500', answers: ['0,08', '2/25'], displayAnswer: '0,08', explanation: 'Sumamos fallos y ensayos: (12 + 28) / (100 + 400) = 40 / 500 = 0,08.', trap: '¡Nunca hagas la media de las dos frecuencias (0,12 y 0,07) porque los tamaños son distintos!' , wrongHints: { '0,095': '¡Trampa mortal! No puedes promediar 0,12 y 0,07 porque una tanda tiene 100 piezas y otra 400. Suma totales: 40/500 = 0,08.' } }
+        ]
+      },
+      {
+        id: 3,
+        tabLabel: '3. Exp. Compuestas (20)',
+        shortTitle: 'Experiencias Compuestas',
+        pill: '✦ Módulo 3 · 20 Ejercicios',
+        title: 'Experiencias Compuestas y Tablas de Doble Entrada',
+        subtitle: 'Domina lanzamientos simultáneos de dados, monedas, ruletas, embudos y sucesos independientes.',
+        exercises: [
+          { id: 'm3_1', type: 'prob', requireIrred: true, prompt: 'Lanzamos dos dados normales (36 casos) y sumamos sus puntos. Halla P[suma = 9] (fracción irreducible):', math: 'Dado 1 + Dado 2 = 9', answers: ['1/9'], displayAnswer: '1/9', explanation: 'Parejas favorables: {(3,6), (4,5), (5,4), (6,3)} → 4 casos de 36. P = 4/36 = 1/9.', trap: '(3,6) y (6,3) son dos casos distintos en la tabla.' },
+          { id: 'm3_2', type: 'prob', requireIrred: true, prompt: 'Con dos dados normales, halla P[suma = 6] (fracción irreducible):', math: 'Dado 1 + Dado 2 = 6', answers: ['5/36'], displayAnswer: '5/36', explanation: 'Parejas: {(1,5), (2,4), (3,3), (4,2), (5,1)} → 5 casos de 36. P = 5/36.', trap: 'El doble (3,3) solo se cuenta una vez.' },
+          { id: 'm3_3', type: 'prob', requireIrred: true, prompt: 'Con dos dados normales, halla la probabilidad de que el PRODUCTO sea ≥ 25 (fracción irreducible):', math: 'Dado 1 · Dado 2 ≥ 25', answers: ['1/9'], displayAnswer: '1/9', explanation: 'Cumplen la condición: (5,5)=25, (5,6)=30, (6,5)=30 y (6,6)=36 (4 casos). P = 4/36 = 1/9.', trap: 'Incluye el 25 porque dice «≥ 25».' },
+          { id: 'm3_4', type: 'prob', requireIrred: true, prompt: 'Con dos dados normales, halla la probabilidad de que la DIFERENCIA entre el mayor y el menor sea 3:', math: '|Dado 1 − Dado 2| = 3', answers: ['1/6'], displayAnswer: '1/6', explanation: 'Casos: {(1,4), (4,1), (2,5), (5,2), (3,6), (6,3)} → 6 casos de 36. P = 6/36 = 1/6.', trap: 'Cuenta ambos órdenes de cada pareja.' },
+          { id: 'm3_5', type: 'prob', requireIrred: true, prompt: 'Con dos dados normales, halla la probabilidad de que la puntuación MÁXIMA sea exactamente 3:', math: 'max(Dado 1, Dado 2) = 3', answers: ['5/36'], displayAnswer: '5/36', explanation: 'Casos: {(1,3), (2,3), (3,3), (3,2), (3,1)} → 5 casos de 36. P = 5/36.', trap: 'Para que el máximo sea 3, al menos uno tiene que ser 3 y el otro ≤ 3.' },
+          { id: 'm3_6', type: 'prob', requireIrred: true, prompt: 'Lanzamos un dado normal y una moneda. Halla P[Cruz y número primo] (fracción irreducible):', math: 'Moneda (2) × Dado (6) = 12 casos', answers: ['1/4'], displayAnswer: '1/4', explanation: 'Primos en el dado: {2, 3, 5}. Favorables: {(X,2), (X,3), (X,5)} (3 casos de 12). P = 3/12 = 1/4.', trap: '¡El 1 NO es primo! Solo valen 2, 3 y 5.' , wrongHints: { '1/3': 'Has incluido el 1 como número primo, dando 4/12 = 1/3. Solo son primos 2, 3 y 5 → 3/12 = 1/4.' } },
+          { id: 'm3_7', type: 'prob', requireIrred: true, prompt: 'Lanzamos dos dados tetraédricos (1 al 4; 16 casos) y multiplicamos. Halla P[producto múltiplo de 4]:', math: 'D4 × D4 → 16 combinaciones', answers: ['1/2'], displayAnswer: '1/2', explanation: 'Favorables: (1,4), (2,2), (2,4), (3,4), (4,1), (4,2), (4,3), (4,4) → 8 casos de 16 = 1/2.', trap: '¡No olvides el caso (2,2), cuyo producto es 4 (múltiplo de 4)!' },
+          { id: 'm3_8', type: 'prob', requireIrred: true, prompt: 'Lanzamos dos dados tetraédricos (1 al 4) y sumamos. Halla P[suma < 4] (fracción irreducible):', math: 'D4 + D4 < 4', answers: ['3/16'], displayAnswer: '3/16', explanation: 'Sumas menores que 4 (es decir 2 o 3): {(1,1), (1,2), (2,1)} → 3 casos de 16.', trap: 'Suma 4 no entra porque dice estrictamente menor (< 4).' },
+          { id: 'm3_9', type: 'prob', requireIrred: true, prompt: 'Giramos dos ruletas de 4 colores iguales (R, V, A, Am). Halla P[dos colores iguales]:', math: '4 × 4 = 16 resultados', answers: ['1/4'], displayAnswer: '1/4', explanation: 'Iguales: {(R,R), (V,V), (A,A), (Am,Am)} → 4 de 16 = 1/4.', trap: '4 / 16 = 1/4.' },
+          { id: 'm3_10', type: 'prob', requireIrred: true, prompt: 'Lanzamos 3 monedas equilibradas. Halla P[exactamente 1 cara] (fracción irreducible):', math: '2³ = 8 resultados posibles', answers: ['3/8'], displayAnswer: '3/8', explanation: 'Caminos válidos: {(C,X,X), (X,C,X), (X,X,C)} → 3 ramas de 8 = 3/8.', trap: 'Hay 3 posiciones distintas en las que puede caer la única cara.' },
+          { id: 'm3_11', type: 'prob', requireIrred: true, prompt: 'Un embudo divide la bola en 3 ramas iguales (I, II, III). I→A; II se divide en 2 (B, C); III se divide en 4 (D, E, F, G). Halla P[B]:', math: 'Rama II (1/3) → Casilla B (1/2)', answers: ['1/6'], displayAnswer: '1/6', explanation: 'Multiplicamos las probabilidades del camino: (1/3) · (1/2) = 1/6.', trap: 'No todas las casillas finales son equiprobables: la casilla A tiene P = 1/3 mientras B tiene 1/6.' , wrongHints: { '1/7': '¡Error muy común! Las 7 casillas NO son equiprobables porque unas ramas se vuelven a dividir más veces. Multiplica: (1/3)·(1/2) = 1/6.' } },
+          { id: 'm3_12', type: 'prob', requireIrred: true, prompt: 'En el mismo embudo (I→A; II→B,C; III→D,E,F,G), halla P[F] (fracción irreducible):', math: 'Rama III (1/3) → Casilla F (1/4)', answers: ['1/12'], displayAnswer: '1/12', explanation: 'Multiplicamos las probabilidades del camino: (1/3) · (1/4) = 1/12.', trap: 'Suma todas las hojas para comprobar: 1/3 + 1/6 + 1/6 + 4·(1/12) = 1.' },
+          { id: 'm3_13', type: 'prob', prompt: 'Un jugador de balonmano mete penaltis con prob. 0,75. Si tira dos independientes, halla P[meter ambos] (decimal):', math: '0,75 · 0,75 = ?', answers: ['0,5625', '9/16'], displayAnswer: '0,5625 (o 9/16)', explanation: 'Sucesos independientes: P(Gol y Gol) = 0,75 · 0,75 = 0,5625 (= 9/16).', trap: 'En sucesos independientes multiplicamos, no sumamos.' },
+          { id: 'm3_14', type: 'prob', prompt: 'En el caso anterior (0,75 acierto, 2 tiros), halla P[meter exactamente uno] (decimal):', math: 'P(Gol, Fallo) + P(Fallo, Gol)', answers: ['0,375', '3/8'], displayAnswer: '0,375 (o 3/8)', explanation: 'P(Fallo) = 0,25. Dos caminos: (0,75·0,25) + (0,25·0,75) = 0,1875 + 0,1875 = 0,375.', trap: '¡No olvides multiplicar por 2 los caminos (GF y FG)!' , wrongHints: { '0,1875': 'Solo has contado un orden (Gol-Fallo). También sirve (Fallo-Gol), así que multiplica por 2 → 0,375.' } },
+          { id: 'm3_15', type: 'prob', requireIrred: true, prompt: 'Sacamos 1 carta de una baraja española (40) y tiramos 1 dado normal (6). Halla P[Copa y 6]:', math: '(10/40) · (1/6)', answers: ['1/24'], displayAnswer: '1/24', explanation: 'P[Copa] = 10/40 = 1/4 y P[6] = 1/6. Producto: (1/4)·(1/6) = 1/24.', trap: 'Simplifica 10/40 a 1/4 antes de multiplicar.' },
+          { id: 'm3_16', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Dos dados normales. Halla la probabilidad de que la puntuación MÍNIMA de ambos sea exactamente 4:', math: 'min(Dado 1, Dado 2) = 4', answers: ['5/36'], displayAnswer: '5/36', explanation: 'Casos donde el menor es 4: {(4,4), (4,5), (4,6), (5,4), (6,4)} → 5 casos de 36 = 5/36.', trap: 'El otro dado debe ser 4, 5 o 6 (no 1, 2 ni 3).' },
+          { id: 'm3_17', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Dos dados normales. Halla la probabilidad de que el PRODUCTO sea un cuadrado perfecto:', math: 'a · b ∈ {1, 4, 9, 16, 25, 36}', answers: ['2/9'], displayAnswer: '2/9', explanation: 'Casos: (1,1)=1; (1,4),(2,2),(4,1)=4; (3,3)=9; (4,4)=16; (5,5)=25; (6,6)=36 → 8 casos de 36 = 2/9.', trap: 'Además de los 6 dobles, ¡(1,4) y (4,1) también dan producto 4 = 2²!' , wrongHints: { '1/6': 'Solo has contado los 6 dobles. Te faltan (1,4) y (4,1), cuyo producto es 4 (cuadrado perfecto) → 8/36 = 2/9.' } },
+          { id: 'm3_18', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Lanzamos 4 monedas equilibradas. Halla P[al menos una cruz] (fracción irreducible):', math: '1 − P[4 caras]', answers: ['15/16'], displayAnswer: '15/16', explanation: 'El único caso contrario es sacar 4 caras: (1/2)⁴ = 1/16. Restamos a 1: 1 − 1/16 = 15/16.', trap: '¡Nunca sumes 15 caminos a mano! Usa el suceso contrario.' },
+          { id: 'm3_19', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Lanzamos un dado de 6 caras y un dado de 8 caras. Halla P[ambos números pares]:', math: 'D6 × D8 → 48 combinaciones', answers: ['1/4'], displayAnswer: '1/4', explanation: 'P[par en D6] = 3/6 = 1/2; P[par en D8] = 4/8 = 1/2. Producto: (1/2)·(1/2) = 1/4.', trap: 'Simplifica las fracciones antes de multiplicar.' },
+          { id: 'm3_20', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Dos dados normales y sumamos. Halla P[suma múltiplo de 3] (fracción irreducible):', math: 'Sumas válidas: 3, 6, 9, 12', answers: ['1/3'], displayAnswer: '1/3', explanation: 'Suma 3 (2), Suma 6 (5), Suma 9 (4), Suma 12 (1) → 2+5+4+1 = 12 casos de 36. P = 12/36 = 1/3.', trap: 'Cuenta con cuidado las diagonales de la tabla de sumas.' }
+        ]
+      },
+      {
+        id: 4,
+        tabLabel: '4. Diagrama de Árbol (20)',
+        shortTitle: 'Árbol, Total y Bayes',
+        pill: '✦ Módulo 4 · 20 Ejercicios',
+        title: 'Diagramas de Árbol, Probabilidad Total y Teorema de Bayes',
+        subtitle: 'Distingue con vs sin devolución, aplica la regla del producto/suma, trasvases entre urnas y Bayes.',
+        exercises: [
+          { id: 'm4_1', type: 'prob', requireIrred: true, prompt: 'Urna con 3 negras y 7 blancas. Extraemos 2 bolas CON devolución. Halla P[NN] (fracción irreducible):', math: 'Con devolución (N siempre = 10)', answers: ['9/100'], displayAnswer: '9/100', explanation: 'Al devolver la bola, ambas etapas tienen 3/10: P(NN) = (3/10) · (3/10) = 9/100.', trap: 'Con devolución el denominador NO cambia en la 2ª extracción.' },
+          { id: 'm4_2', type: 'prob', requireIrred: true, prompt: 'Misma urna (3 negras y 7 blancas), ahora SIN devolución. Halla P[NN] (fracción irreducible):', math: 'Sin devolución (2ª etapa: N = 9)', answers: ['1/15'], displayAnswer: '1/15', explanation: '1ª negra: 3/10; quedan 2 negras de 9 → P(NN) = (3/10)·(2/9) = 6/90 = 1/15.', trap: 'Sin devolución bajan tanto el numerador (3→2) como el denominador (10→9).' , wrongHints: { '9/100': 'Has resuelto como si hubiera devolución. Sin devolver, la 2ª etapa es 2/9 → 6/90 = 1/15.' } },
+          { id: 'm4_3', type: 'prob', requireIrred: true, prompt: 'Baraja francesa (52 cartas, 13 Picas). Sacamos 2 cartas SIN devolución. Halla P[ambas Picas]:', math: '(13/52) · (12/51)', answers: ['1/17'], displayAnswer: '1/17', explanation: '13/52 = 1/4, y 12/51 = 4/17. Producto: (1/4)·(4/17) = 1/17.', trap: 'Simplifica antes de multiplicar: 12 y 51 se dividen entre 3.' },
+          { id: 'm4_4', type: 'prob', requireIrred: true, prompt: 'Bolsa con 4 caramelos de menta y 6 de limón. Cogemos 2 SIN devolución. Halla P[uno de cada sabor]:', math: 'P(M, L) + P(L, M)', answers: ['8/15'], displayAnswer: '8/15', explanation: 'Dos caminos válidos: (4/10)·(6/9) + (6/10)·(4/9) = 24/90 + 24/90 = 48/90 = 8/15.', trap: 'Suma los dos órdenes posibles (ML y LM).' , wrongHints: { '4/15': 'Solo has calculado un orden (Menta y luego Limón). Suma también (Limón y Menta) → 8/15.' } },
+          { id: 'm4_5', type: 'prob', prompt: 'Giramos 2 veces una ruleta donde P[Oro]=0,3 y P[Plata]=0,7. Halla P[Oro al menos una vez] (decimal):', math: '1 − P[Plata, Plata]', answers: ['0,51', '51/100'], displayAnswer: '0,51', explanation: '1 − (0,7 · 0,7) = 1 − 0,49 = 0,51.', trap: 'No sumes 0,3 + 0,3 = 0,6 porque contarías dos veces (Oro, Oro).' , wrongHints: { '0,6': '¡Error clásico! Al sumar 0,3 + 0,3 cuentas (Oro, Oro) dos veces. Usa 1 − 0,7² = 0,51.' } },
+          { id: 'm4_6', type: 'prob', requireIrred: true, prompt: 'Caja con 6 bolis azules y 4 negros. Sacamos 2 SIN devolución. Halla P[mismo color] (fracción irreducible):', math: 'P(AA) + P(NN)', answers: ['7/15'], displayAnswer: '7/15', explanation: '(6/10)·(5/9) + (4/10)·(3/9) = 30/90 + 12/90 = 42/90 = 7/15.', trap: 'Suma el camino de dos azules y el camino de dos negros.' },
+          { id: 'm4_7', type: 'prob', prompt: 'Caja 1 (4R, 1A) y Caja 2 (1R, 4A). Elegimos caja al azar (1/2) y sacamos 1 bola. Halla P[Roja]:', math: 'P(C1)·P(R|C1) + P(C2)·P(R|C2)', answers: ['1/2', '0,5'], displayAnswer: '1/2 (= 0,5)', explanation: '(1/2)·(4/5) + (1/2)·(1/5) = 4/10 + 1/10 = 5/10 = 1/2.', trap: 'Multiplica por 1/2 cada caja antes de sumar.' },
+          { id: 'm4_8', type: 'prob', prompt: 'Caja X (3 choco, 7 fresa) y Caja Y (6 choco, 4 fresa). Si en un dado sale 1 o 2 vamos a X; si sale 3–6 vamos a Y. Halla P[Choco]:', math: 'P(X) = 1/3  |  P(Y) = 2/3', answers: ['1/2', '0,5'], displayAnswer: '1/2 (= 0,5)', explanation: '(1/3)·(3/10) + (2/3)·(6/10) = 3/30 + 12/30 = 15/30 = 1/2.', trap: '¡Las dos cajas NO son equiprobables! X tiene probabilidad 1/3 e Y tiene 2/3.' },
+          { id: 'm4_9', type: 'prob', prompt: 'Videojuego: ganas Nivel 1 con prob. 0,8. Si ganas, pasas Nivel 2 con 0,6; si pierdes, repesca con 0,3. Halla P[pasar Nivel 2] (decimal):', math: '0,8·0,6 + 0,2·0,3', answers: ['0,54', '27/50'], displayAnswer: '0,54', explanation: 'Camino ganando L1: 0,8·0,6 = 0,48. Camino repesca: 0,2·0,3 = 0,06. Total: 0,54.', trap: 'La rama contraria a ganar L1 vale 1 − 0,8 = 0,2.' },
+          { id: 'm4_10', type: 'prob', prompt: 'En una granja el 70% de gallinas son marrones (ponen el 80%) y el 30% blancas (ponen el 50%). Halla P[pone huevo] (decimal):', math: '0,70·0,80 + 0,30·0,50', answers: ['0,71', '71/100'], displayAnswer: '0,71', explanation: 'Marrones que ponen: 0,56. Blancas que ponen: 0,15. Suma: 0,56 + 0,15 = 0,71.', trap: 'Pasa porcentajes a decimales (70% = 0,70).' },
+          { id: 'm4_11', type: 'prob', prompt: 'Un arquero da en el centro con prob. 0,6. Tira 3 flechas independientes. Halla P[exactamente 1 acierto] (decimal):', math: '3 caminos: AFF, FAF, FFA', answers: ['0,288', '36/125'], displayAnswer: '0,288', explanation: 'Cada camino vale 0,6·0,4·0,4 = 0,096. Hay 3 caminos → 3 · 0,096 = 0,288.', trap: 'Multiplica por 3 los caminos posibles.' , wrongHints: { '0,096': 'Solo has calculado 1 orden (Acierto-Fallo-Fallo). Existen 3 caminos posibles → 3 · 0,096 = 0,288.' } },
+          { id: 'm4_12', type: 'prob', requireIrred: true, prompt: 'Bolsa con 3 rojas, 4 verdes y 3 azules (10). Sacamos 2 SIN devolución. Halla P[distinto color] (fracción irreducible):', math: '1 − [P(RR) + P(VV) + P(AA)]', answers: ['11/15'], displayAnswer: '11/15', explanation: 'Más rápido por el contrario: P(mismo) = (3·2 + 4·3 + 3·2)/(10·9) = 24/90 = 4/15. Luego P(distinto) = 1 − 4/15 = 11/15.', trap: 'Usar el suceso contrario ahorra calcular 6 caminos distintos.' },
+          { id: 'm4_13', type: 'prob', requireIrred: true, prompt: 'Caja con 7 pilas nuevas y 3 agotadas. Probamos 3 pilas SIN devolución. Halla P[las tres nuevas]:', math: '(7/10) · (6/9) · (5/8)', answers: ['7/24'], displayAnswer: '7/24', explanation: '7·6·5 = 210 y 10·9·8 = 720. Dividimos entre 30 → 7/24.', trap: 'Cada etapa baja en 1 numerador y denominador.' },
+          { id: 'm4_14', type: 'prob', requireIrred: true, prompt: 'Misma caja (7 nuevas, 3 agotadas). Probamos 2 pilas SIN devolución. Halla P[al menos una agotada]:', math: '1 − P[2 nuevas]', answers: ['8/15'], displayAnswer: '8/15', explanation: 'P(2 nuevas) = (7/10)·(6/9) = 42/90 = 7/15. Restamos a 1: 1 − 7/15 = 8/15.', trap: '1 − 7/15 = 8/15.' },
+          { id: 'm4_15', type: 'prob', prompt: 'Fábrica de ordenadores: Norte 60% (4% defect.) y Sur 40% (3% defect.). Halla P[defectuoso] (decimal):', math: '0,60·0,04 + 0,40·0,03', answers: ['0,036', '9/250'], displayAnswer: '0,036', explanation: 'Norte: 0,024. Sur: 0,012. Total defectuosos: 0,024 + 0,012 = 0,036 (3,6%).', trap: '¡Cuidado con los ceros! 4% = 0,04 (no 0,4).' },
+          { id: 'm4_16', type: 'prob', prompt: 'Nivel Pillo (Bayes) · Con el ejercicio anterior (Norte 0,024; Sur 0,012; total D = 0,036), si salió defectuoso, halla P[Norte | D]:', math: '0,024 / 0,036', answers: ['2/3'], displayAnswer: '2/3 (≈ 0,667)', explanation: 'Teorema de Bayes: dividimos el camino bueno (Norte y D = 0,024) entre el total de caminos D (0,036) → 24/36 = 2/3.', trap: '¡No respondas 0,024! Como SABEMOS que es defectuoso, divide entre P(D) = 0,036.' , wrongHints: { '0,024': '0,024 es P(Norte ∩ D). En Bayes tienes que dividirlo entre P(D) = 0,036 → 2/3.' } },
+          { id: 'm4_17', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo (Trasvase) · U1 (2R, 3N) y U2 (3R, 2N). Pasamos 1 bola de U1 a U2 y sacamos 1 de U2. Halla P[R_2]:', math: 'P(R_1)·P(R_2|R_1) + P(N_1)·P(R_2|N_1)', answers: ['17/30'], displayAnswer: '17/30', explanation: 'Si pasa R (2/5), U2 pasa a (4R, 2N) → 4/6. Si pasa N (3/5), U2 pasa a (3R, 3N) → 3/6. Total: (2/5)·(4/6) + (3/5)·(3/6) = 8/30 + 9/30 = 17/30.', trap: 'Tras el trasvase, la Urna 2 siempre tiene 6 bolas (denominador 6).' },
+          { id: 'm4_18', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo (Trasvase + Bayes) · En el problema anterior, sabiendo que la bola de U2 salió ROJA, halla P[R_1 | R_2]:', math: 'P(R_1 ∩ R_2) / P(R_2)', answers: ['8/17'], displayAnswer: '8/17', explanation: 'Camino R₁ y R₂ = 8/30. Total R₂ = 17/30. Dividimos: (8/30) : (17/30) = 8/17.', trap: 'Los denominadores 30 se cancelan directamente → 8/17.' },
+          { id: 'm4_19', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo (Bayes · Escáner) · 5% de paquetes tienen error. Un escáner detecta el 90% si hay error y da 10% falsos positivos si está bien. Si pita, halla P[error | +]:', math: 'P(E∩+) = 0,045  |  P(OK∩+) = 0,095', answers: ['9/28'], displayAnswer: '9/28', explanation: 'Total alarmas: 0,045 + 0,095 = 0,140. Bayes: 0,045 / 0,140 = 45/140 = 9/28 (≈ 32,1%).', trap: 'Aunque el escáner es muy fiable, el 95% de paquetes sanos produce muchos falsos positivos.' },
+          { id: 'm4_20', type: 'prob', prompt: 'Nivel Pillo (Bayes 3 ramas) · Marina va en bici (50%, tarde 10%), bus (30%, tarde 20%) o andando (20%, tarde 5%). Si hoy llegó tarde, halla P[bus | tarde]:', math: '0,060 / (0,050 + 0,060 + 0,010)', answers: ['1/2', '0,5'], displayAnswer: '1/2 (= 0,5)', explanation: 'Caminos tarde: bici 0,050, bus 0,060, andando 0,010 → total 0,120. Bayes: 0,060 / 0,120 = 1/2.', trap: 'Suma las 3 ramas que acaban en «tarde» para el denominador.' }
+        ]
+      },
+      {
+        id: 5,
+        tabLabel: '5. Tablas de Contingencia (20)',
+        shortTitle: 'Tablas de Contingencia',
+        pill: '✦ Módulo 5 · 20 Ejercicios',
+        title: 'Tablas de Contingencia y Probabilidad Condicionada',
+        subtitle: 'Completa casillas, construye tablas desde porcentajes o fracciones y distingue marginal, conjunta, unión y condicionada.',
+        exercises: [
+          { id: 'm5_1', type: 'prob', prompt: 'A partir de la tabla de preferencias de cine (N=120), calcula P[Acción]:', math: 'Marginal: Total Acción / N', extraHTML: TBL_A, answers: ['1/2', '0,5'], displayAnswer: '1/2 (= 0,5)', explanation: 'Total de Acción = 60 sobre 120 encuestados → 60/120 = 1/2.', trap: 'En una probabilidad marginal divides el total de la columna entre el Total General.' },
+          { id: 'm5_2', type: 'prob', requireIrred: true, prompt: 'Con la tabla de cine (N=120), calcula P[Joven Y Comedia] (fracción irreducible):', math: 'Conjunta: P(Joven ∩ Comedia)', extraHTML: TBL_A, answers: ['7/30'], displayAnswer: '7/30', explanation: 'Cruce de Jóvenes y Comedia = 28 sobre el Total General (120): 28/120 = 7/30.', trap: '«Y» significa intersección: divides entre 120.' },
+          { id: 'm5_3', type: 'prob', requireIrred: true, prompt: 'Con la tabla de cine (N=120), sabiendo que es ADULTO, calcula P[Comedia | Adulto]:', math: 'Condicionada: solo entre los 50 adultos', extraHTML: TBL_A, answers: ['16/25'], displayAnswer: '16/25 (= 0,64)', explanation: 'Adultos que eligen Comedia = 32. Denominador = Total Adultos (50) → 32/50 = 16/25.', trap: '«Sabiendo que es adulto» reduce el denominador a 50 (NO 120).' , wrongHints: { '4/15': 'Has dividido 32 entre 120 (P conjunta). Al saber que es adulto, divide entre 50 → 32/50 = 16/25.' } },
+          { id: 'm5_4', type: 'prob', requireIrred: true, prompt: 'Con la tabla de cine (N=120), calcula P[Joven O Comedia] (fracción irreducible):', math: 'Unión: P(Joven ∪ Comedia)', extraHTML: TBL_A, answers: ['17/20'], displayAnswer: '17/20 (= 0,85)', explanation: 'Sumamos las 3 casillas válidas (28 + 42 + 32 = 102) → 102/120 = 17/20 (o 1 − 18/120).', trap: '¡No sumes 70 + 60 = 130 sin restar el cruce 28!' , wrongHints: { '13/12': 'Una probabilidad jamás supera 1: has sumado 70 + 60 sin restar el cruce repetido (28).' } },
+          { id: 'm5_5', type: 'num', prompt: 'Completa la tabla del restaurante (N=80): ¿cuántos clientes de COMIDA pidieron postre?', math: 'Deduce las casillas vacías restando', extraHTML: TBL_B_INCOMPLETE, answers: ['30'], displayAnswer: '30', explanation: 'Total Cena = 80 − 50 = 30. Cena+Pide = 30 − 16 = 14. Comida+Pide = 44 − 14 = 30.', trap: 'Saca primero Total Cena (30) para poder hallar Cena+Pide (14).' },
+          { id: 'm5_6', type: 'prob', requireIrred: true, prompt: 'En la tabla del restaurante (N=80), calcula P[Cena Y Pide postre] (fracción irreducible):', math: 'P(Cena ∩ Pide postre)', extraHTML: TBL_B_INCOMPLETE, answers: ['7/40'], displayAnswer: '7/40', explanation: 'Cena y Pide postre = 14 (30 − 16). Dividimos entre el Total General (80): 14/80 = 7/40.', trap: '14 / 80 simplificado entre 2 es 7/40.' },
+          { id: 'm5_7', type: 'prob', requireIrred: true, prompt: 'En la tabla del restaurante (N=80), sabiendo que NO pidió postre, halla P[Cena | No pide]:', math: 'Denominador = Total No pide (36)', extraHTML: TBL_B_INCOMPLETE, answers: ['4/9'], displayAnswer: '4/9', explanation: 'Total No pide = 80 − 44 = 36. De ellos, en Cena son 16 → 16/36 = 4/9.', trap: 'Divide 16 solo entre los 36 que NO pidieron postre.' },
+          { id: 'm5_8', type: 'prob', requireIrred: true, prompt: 'En la tabla del restaurante (N=80), halla P[Comida O No pide postre] (fracción irreducible):', math: 'P(Comida ∪ No pide)', extraHTML: TBL_B_INCOMPLETE, answers: ['33/40'], displayAnswer: '33/40', explanation: 'Queda fuera únicamente (Cena y Pide = 14): (80 − 14)/80 = 66/80 = 33/40.', trap: 'Truco: resta al total la única casilla que no cumple ninguna condición (14).' },
+          { id: 'm5_9', type: 'num', prompt: 'Reconstruye la tabla de la biblioteca: ¿cuántos socios MAYORES toman prestada Novela?', math: 'Menores/Mayores × Novela/Cómic', extraHTML: TBL_C_TEXT, answers: ['70'], displayAnswer: '70', explanation: 'Menores = 200−110 = 90. Menores+Novela = 90−40 = 50. Mayores+Novela = 120−50 = 70.', trap: 'Dibuja la cuadrícula 2×2 en papel para no perderte.' },
+          { id: 'm5_10', type: 'prob', requireIrred: true, prompt: 'Biblioteca (N=200): calcula P[Menor Y Cómic] (fracción irreducible):', math: 'P(Menor ∩ Cómic)', extraHTML: TBL_C_TEXT, answers: ['1/5'], displayAnswer: '1/5 (= 0,2)', explanation: 'Menores que toman Cómic = 40 (dato directo). P = 40/200 = 1/5.', trap: '40/200 = 1/5.' },
+          { id: 'm5_11', type: 'prob', requireIrred: true, prompt: 'Biblioteca (N=200): sabiendo que toma NOVELA, halla P[Menor | Novela]:', math: 'Denominador = Total Novela (120)', extraHTML: TBL_C_TEXT, answers: ['5/12'], displayAnswer: '5/12', explanation: 'Menores que leen Novela = 50. Total Novela = 120 → 50/120 = 5/12.', trap: '«Sabiendo que toma novela» → denominador 120.' },
+          { id: 'm5_12', type: 'prob', requireIrred: true, prompt: 'Biblioteca (N=200): sabiendo que es MAYOR, halla P[Cómic | Mayor]:', math: 'Denominador = Total Mayores (110)', extraHTML: TBL_C_TEXT, answers: ['4/11'], displayAnswer: '4/11', explanation: 'Mayores que leen Cómic = 110 − 70 = 40. Total Mayores = 110 → 40/110 = 4/11.', trap: 'Divide 40 entre 110 (no entre 200).' },
+          { id: 'm5_13', type: 'num', prompt: 'Pruebas de software (N=400): ¿cuántas pruebas del Equipo Beta acabaron en FALLO?', math: 'Beta = 45% de 400 | Fallo = 20% de Beta', extraHTML: TBL_D_TEXT, answers: ['36'], displayAnswer: '36', explanation: 'Alfa = 55% de 400 = 220 → Beta = 180. Fallos en Beta = 20% de 180 = 36.', trap: 'El 20% se aplica sobre Beta (180), NO sobre 400.' },
+          { id: 'm5_14', type: 'prob', prompt: 'Software (N=400): calcula P[Fallo] (fracción irreducible o decimal exacto):', math: 'Alfa: 22 fallos | Beta: 36 fallos', extraHTML: TBL_D_TEXT, answers: ['29/200', '0,145'], displayAnswer: '29/200 (= 0,145)', explanation: 'Fallos Alfa = 10% de 220 = 22. Total fallos = 22 + 36 = 58. P = 58/400 = 29/200 = 0,145.', trap: 'Suma los fallos de ambos equipos: 22 + 36 = 58.' },
+          { id: 'm5_15', type: 'prob', requireIrred: true, prompt: 'Software (N=400): sabiendo que hubo un FALLO, halla P[Equipo Beta | Fallo]:', math: '36 / Total Fallos', extraHTML: TBL_D_TEXT, answers: ['18/29'], displayAnswer: '18/29', explanation: 'Fallos de Beta = 36. Total Fallos = 58 → 36/58 = 18/29.', trap: 'Sabiendo que es fallo, el nuevo universo es 58.' },
+          { id: 'm5_16', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Software (N=400): halla P[Equipo Alfa O Fallo] (fracción irreducible):', math: 'P(Alfa ∪ Fallo) = 1 − P(Beta ∩ Aprobado)', extraHTML: TBL_D_TEXT, answers: ['16/25'], displayAnswer: '16/25 (= 0,64)', explanation: 'Aprobadas de Beta = 180 − 36 = 144. Favorables = 400 − 144 = 256 → 256/400 = 16/25.', trap: 'Sumar 220 + 58 sin restar 22 contaría dos veces los fallos de Alfa.' },
+          { id: 'm5_17', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Robótica (N=300): halla P[Rover Y Junior] (fracción irreducible):', math: 'Drones = 2/5 de 300', extraHTML: TBL_E_TEXT, answers: ['1/5'], displayAnswer: '1/5 (= 0,2)', explanation: 'Drones = 120 (30 Senior, 90 Junior). Rovers = 180. Senior en Rovers = 150−30 = 120 → Junior en Rovers = 60. P = 60/300 = 1/5.', trap: '2/5 de 300 = 120 drones; 25% de 120 = 30 senior en drones.' },
+          { id: 'm5_18', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Robótica (N=300): sabiendo que es JUNIOR, halla P[Dron | Junior]:', math: 'Denominador = Total Junior (150)', extraHTML: TBL_E_TEXT, answers: ['3/5'], displayAnswer: '3/5 (= 0,6)', explanation: 'Junior en Drones = 90. Total Junior = 300 − 150 = 150 → 90/150 = 3/5.', trap: 'Divide 90 entre los 150 participantes Junior.' },
+          { id: 'm5_19', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Dado de 6 y dado de 4 (suma, 24 casos): sabiendo que la suma es 6, halla P[Dado 6 = 4 | suma = 6]:', math: 'Solo casillas que suman 6', extraHTML: TBL_D6_D4, answers: ['1/4'], displayAnswer: '1/4 (= 0,25)', explanation: 'Casillas con suma 6: {(5,1), (4,2), (3,3), (2,4)} → 4 casos. En 1 de ellos el dado de 6 marca 4 → 1/4.', trap: '¡Solo existen 4 casillas con suma 6 en la tabla 6×4!' },
+          { id: 'm5_20', type: 'prob', requireIrred: true, prompt: 'Nivel Pillo · Producto de dos dados cúbicos (6×6): sabiendo que el Dado 1 salió 6, halla P[Producto ≥ 18 | D1 = 6]:', math: 'Fila del 6: {6, 12, 18, 24, 30, 36}', answers: ['2/3'], displayAnswer: '2/3', explanation: 'En la fila del 6 hay 6 casos; son ≥ 18 cuatro de ellos (18, 24, 30, 36) → 4/6 = 2/3.', trap: 'El 18 SÍ entra porque pide ≥ 18.' }
+        ]
+      },
+      {
+        id: 6,
+        tabLabel: '6. Examen Final (20)',
+        shortTitle: 'Examen Final (Medio-Alto)',
+        pill: '★ Examen Final · Nivel Medio-Alto',
+        title: 'Examen Final de Probabilidad — Nivel Medio-Alto',
+        subtitle: 'Simulacro exigente que combina los 6 temas: Laplace, Grandes Números, Compuestas, Árboles, Trasvases, Bayes y Contingencia.',
+        isExam: true,
+        exercises: [
+          { id: 'm6_1', type: 'prob', requireIrred: true, prompt: 'Se elige un entero del 1 al 40 (ambos inclusive). Calcula la probabilidad de que sea múltiplo de 4 O múltiplo de 6:', math: 'P[múlt. 4 ∪ múlt. 6]', answers: ['13/40'], displayAnswer: '13/40', explanation: 'Múltiplos de 4: 10. Múltiplos de 6: 6. Comunes (múltiplos de 12: 12, 24, 36): 3. Favorables = 10 + 6 − 3 = 13 → 13/40.', trap: 'No sumes 10 + 6 = 16 sin restar 12, 24 y 36 (3 comunes).', wrongHints: { '16/40': 'Has contado 12, 24 y 36 dos veces. Resta 3 → 13/40.', '2/5': '16/40 = 2/5 cuenta dos veces 12, 24 y 36. La respuesta correcta es 13/40.' } },
+          { id: 'm6_2', type: 'num', prompt: 'Una urna contiene 18 bolas rojas y x bolas verdes. Si P[Verde] = 2/5, ¿cuántas bolas verdes hay?', math: 'x / (18 + x) = 2/5', answers: ['12'], displayAnswer: '12', explanation: 'Resolvemos multiplicando en cruz: 5x = 36 + 2x → 3x = 36 → x = 12 bolas verdes (12/30 = 2/5).', trap: 'En el denominador va el total de bolas (18 + x), no solo 18.', wrongHints: { '7,2': 'Has puesto x/18 = 2/5 en lugar de x/(18+x) = 2/5.' } },
+          { id: 'm6_3', type: 'prob', requireIrred: true, prompt: 'De una baraja española (40 cartas), halla la probabilidad de extraer COPAS o una FIGURA (Sota, Caballo o Rey):', math: 'P[Copas ∪ Figura]', answers: ['19/40'], displayAnswer: '19/40', explanation: '10 copas + 12 figuras − 3 figuras de copas = 19 cartas favorables → 19/40.', trap: 'Sota, Caballo y Rey de Copas están repetidas en ambos grupos.', wrongHints: { '11/20': 'Has sumado 10 + 12 = 22 sin restar las 3 figuras de copas → 19/40.', '22/40': 'Además de sin simplificar, contaste las 3 figuras de copas dos veces.' } },
+          { id: 'm6_4', type: 'prob', prompt: 'Se revisan 2 lotes de baterías: Lote 1 (200 uds., 14 defect.) y Lote 2 (800 uds., 36 defect.). Estima P[batería CORRECTA] (decimal):', math: 'N_total = 1000 baterías', answers: ['0,95', '19/20'], displayAnswer: '0,95', explanation: 'Total defectuosas = 14 + 36 = 50 de 1000 → P[D] = 0,05. Por tanto P[correcta] = 1 − 0,05 = 0,95.', trap: 'Usa el total ponderado (1000), no la media simple de los dos porcentajes.', wrongHints: { '0,05': '0,05 es la probabilidad de ser DEFECTUOSA. Te piden CORRECTA: 1 − 0,05 = 0,95.', '0,9425': 'Has promediado 0,07 y 0,045 en lugar de sumar 50 defectuosas entre 1000 totales.' } },
+          { id: 'm6_5', type: 'num', prompt: 'En una urna opaca hay 25 bolas (blancas y azules). Tras 400 extracciones con devolución sale blanca 256 veces. Estima cuántas AZULES hay:', math: 'Total bolas = 25 | f(blanca) = 256/400', answers: ['9'], displayAnswer: '9', explanation: 'f(azul) = 400 − 256 = 144 → f_r(azul) = 144/400 = 0,36. Estimación: 0,36 · 25 = 9 azules.', trap: 'Calcula primero las azules (144), no las blancas (16).', wrongHints: { '16': '16 es la estimación de bolas BLANCAS. Piden AZULES: 25 − 16 = 9.' } },
+          { id: 'm6_6', type: 'num', prompt: 'Un experimento con 3 sucesos (A, B, C) se repite 500 veces: f_r(A) = 0,32 y f(B) = 195. Halla la frecuencia ABSOLUTA de C:', math: 'N = 500 | f(C) = ?', answers: ['145'], displayAnswer: '145', explanation: 'f(A) = 0,32 · 500 = 160. Luego f(C) = 500 − (160 + 195) = 145.', trap: 'Convierte f_r(A) = 0,32 a absoluta (160) antes de restar.' },
+          { id: 'm6_7', type: 'prob', requireIrred: true, prompt: 'Lanzamos dos dados cúbicos normales. Sabiendo que salen NÚMEROS DISTINTOS (sin dobles), halla P[suma = 7 | D1 ≠ D2]:', math: 'Universo reducido: 30 casos', answers: ['1/5'], displayAnswer: '1/5 (= 0,2)', explanation: 'Quedan 36 − 6 = 30 casos sin dobles. Los 6 casos que suman 7 {(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)} tienen números distintos → 6/30 = 1/5.', trap: '¡El denominador NO es 36, es 30 porque descartamos los 6 dobles!' , wrongHints: { '1/6': 'Has dividido entre 36 sin descontar los 6 dobles. El denominador correcto es 30 → 6/30 = 1/5.' } },
+          { id: 'm6_8', type: 'prob', requireIrred: true, prompt: 'Lanzamos dos dados normales y multiplicamos. Halla la probabilidad de que el producto sea IMPAR Y MAYOR que 5:', math: 'a · b impar  y  a · b > 5', answers: ['1/9'], displayAnswer: '1/9', explanation: 'De los 9 pares impares, excluyendo (1,1)=1, (1,3)=3, (3,1)=3, (1,5)=5 y (5,1)=5, solo sirven (3,3)=9, (3,5)=15, (5,3)=15 y (5,5)=25 (4 casos). P = 4/36 = 1/9.', trap: 'El 5 NO es mayor que 5 (excluye (1,5) y (5,1)).' , wrongHints: { '1/6': 'Has incluido (1,5) y (5,1), cuyo producto es 5 (no mayor que 5). Solo hay 4 casos → 4/36 = 1/9.' } },
+          { id: 'm6_9', type: 'prob', requireIrred: true, prompt: 'Lanzamos una moneda y un dado de 8 caras (1 al 8). Halla P[(Cara y múlt. 3) O (Cruz y > 6)]:', math: 'Total casos = 2 · 8 = 16', answers: ['1/4'], displayAnswer: '1/4 (= 0,25)', explanation: 'Cara y {3, 6} = 2 casos. Cruz y {7, 8} = 2 casos. Total = 4 de 16 → 1/4.', trap: 'Ambos sucesos son incompatibles (Cara vs Cruz): se suman directamente.' },
+          { id: 'm6_10', type: 'prob', requireIrred: true, prompt: 'Lanzamos un dado normal 3 veces seguidas. Halla la probabilidad de obtener AL MENOS UN 6 (fracción irreducible):', math: '1 − (5/6)^3', answers: ['91/216'], displayAnswer: '91/216', explanation: 'Suceso contrario (ningún 6): (5/6)³ = 125/216. Restamos a 1: 1 − 125/216 = 91/216.', trap: '¡Nunca sumes 1/6 + 1/6 + 1/6 = 1/2! Usa 1 − P(ninguno).' , wrongHints: { '1/2': '¡Trampa clásica! No puedes sumar 1/6 tres veces porque no son incompatibles. Usa 1 − (5/6)³ = 91/216.' } },
+          { id: 'm6_11', type: 'prob', requireIrred: true, prompt: 'Urna con 5 verdes y 4 amarillas (9). Extraemos 3 bolas SIN devolución. Halla P[2 verdes y 1 amarilla] (cualquier orden):', math: '3 órdenes: VVA, VAV, AVV', answers: ['10/21'], displayAnswer: '10/21', explanation: 'Un camino: (5/9)·(4/8)·(4/7) = 80/504 = 10/63. Hay 3 caminos iguales (VVA, VAV, AVV) → 3 · 10/63 = 30/63 = 10/21.', trap: 'Multiplica por 3 los distintos órdenes en que puede salir la amarilla.' , wrongHints: { '10/63': 'Solo has calculado 1 orden (por ejemplo VVA). Como vale cualquier orden, multiplica por 3 → 10/21.' } },
+          { id: 'm6_12', type: 'prob', requireIrred: true, prompt: 'Cajón con 3 calcetines rojos, 4 negros y 3 blancos (10). Coges 2 a oscuras SIN devolución. Halla P[mismo color]:', math: 'P(RR) + P(NN) + P(BB)', answers: ['4/15'], displayAnswer: '4/15', explanation: '(3/10)·(2/9) + (4/10)·(3/9) + (3/10)·(2/9) = (6 + 12 + 6)/90 = 24/90 = 4/15.', trap: 'Al coger calcetines a oscuras nunca hay devolución.' },
+          { id: 'm6_13', type: 'prob', prompt: 'Un sistema tiene 3 sensores independientes (cada uno funciona con prob. 0,8). Halla P[funcionen exactamente 2] (decimal):', math: '3 caminos: SSF, SFS, FSS', answers: ['0,384', '48/125'], displayAnswer: '0,384', explanation: 'Cada camino vale 0,8 · 0,8 · 0,2 = 0,128. Por 3 órdenes posibles → 3 · 0,128 = 0,384.', trap: 'No olvides multiplicar por 3 caminos posibles.' , wrongHints: { '0,128': 'Solo has calculado un camino (SSF). Multiplica por 3 órdenes (SSF, SFS, FSS) → 0,384.' } },
+          { id: 'm6_14', type: 'prob', prompt: 'Fábrica de microchips: L1 (50%, 3% def.), L2 (30%, 4% def.) y L3 (20%, 5% def.). Halla P[chip defectuoso] (decimal):', math: '0,50·0,03 + 0,30·0,04 + 0,20·0,05', answers: ['0,037', '37/1000'], displayAnswer: '0,037', explanation: 'L1: 0,015; L2: 0,012; L3: 0,010. Total P[D] = 0,015 + 0,012 + 0,010 = 0,037.', trap: 'Vigila las comas decimales: 3% = 0,03.' },
+          { id: 'm6_15', type: 'prob', requireIrred: true, prompt: 'Teorema de Bayes · Con el ejercicio anterior (L1: 0,015; L2: 0,012; L3: 0,010), si un chip salió defectuoso, halla P[L2 | D]:', math: 'P(L2 ∩ D) / P(D)', answers: ['12/37'], displayAnswer: '12/37', explanation: 'Dividimos el camino favorable (0,012) entre la suma total de defectuosos (0,037) → 12/37.', trap: 'Multiplica arriba y abajo por 1000 para quitar decimales: 12/37.' , wrongHints: { '0,012': '0,012 es P(L2 ∩ D). Para la condicionada Bayes divide entre P(D) = 0,037 → 12/37.' } },
+          { id: 'm6_16', type: 'prob', requireIrred: true, prompt: 'Trasvase · Urna A (3R, 1B) y Urna B (2R, 3B). Pasamos 1 bola de A a B sin mirar y luego sacamos 1 de B. Halla P[B_2]:', math: 'A (3R, 1B) → B (2R, 3B)', answers: ['13/24'], displayAnswer: '13/24', explanation: 'Si pasa R (3/4), B queda (3R, 3B) → P(B₂)=3/6 → camino 9/24. Si pasa B (1/4), B queda (2R, 4B) → P(B₂)=4/6 → camino 4/24. Total: 9/24 + 4/24 = 13/24.', trap: 'Después del trasvase la Urna B tiene 6 bolas.' },
+          { id: 'm6_17', type: 'prob', requireIrred: true, prompt: 'Trasvase + Bayes · En el ejercicio anterior, sabiendo que la bola extraída de B fue BLANCA, halla P[R_1 | B_2]:', math: 'Camino R₁ y B₂ ÷ Total B₂', answers: ['9/13'], displayAnswer: '9/13', explanation: 'Camino (R₁ ∩ B₂) = 9/24. Total P(B₂) = 13/24. Bayes: (9/24) : (13/24) = 9/13.', trap: 'Si la bola extraída de B fue blanca, no olvides que aún pudo venir una roja desde A (9/13).' },
+          { id: 'm6_18', type: 'prob', requireIrred: true, prompt: 'Bayes Clínico · Un virus afecta al 4% de la población. Una PCR detecta al 95% de infectados y da 5% de falsos positivos en sanos. Si da +, halla P[infectado | +]:', math: 'P(I∩+) = 0,038  |  P(S∩+) = 0,048', answers: ['19/43'], displayAnswer: '19/43 (≈ 44,2%)', explanation: 'Infectado y +: 0,04·0,95 = 0,038. Sano y +: 0,96·0,05 = 0,048. Total + = 0,086. Bayes: 0,038 / 0,086 = 38/86 = 19/43.', trap: 'La proporción de sanos (0,96) multiplica al 5% de falsos positivos y supera en número a los verdaderos positivos.' },
+          { id: 'm6_19', type: 'prob', requireIrred: true, prompt: 'Contingencia · Con la tabla de transporte (N=300), calcula P[ESO O Bici] (fracción irreducible):', math: 'P(ESO ∪ Bici)', extraHTML: TBL_EXAM_TRANS, answers: ['19/25'], displayAnswer: '19/25 (= 0,76)', explanation: 'Sumamos (54 + 126 + 48) = 228 (o 300 − 72 = 228) → 228/300 = 19/25.', trap: '¡No sumes 180 + 102 sin restar el cruce 54!' , wrongHints: { '282/300': 'Has sumado 180 + 102 sin restar el cruce 54. El resultado correcto es 228/300 = 19/25.', '47/50': 'Has sumado 180 + 102 sin restar el cruce repetido (54).' } },
+          { id: 'm6_20', type: 'prob', requireIrred: true, prompt: 'Jaque Mate · Con la misma tabla de transporte (N=300), sabiendo que va en BUS, halla P[Bachillerato | Bus]:', math: 'Denominador = Total Bus (198)', extraHTML: TBL_EXAM_TRANS, answers: ['4/11'], displayAnswer: '4/11 (≈ 0,364)', explanation: 'Bach. que van en Bus = 72. Total que van en Bus = 198 → 72/198. Simplificamos entre m.c.d.(72, 198) = 18 → 4/11.', trap: 'Al saber que va en bus, divides entre 198 (NO entre 300 ni entre 120).' , wrongHints: { '6/25': 'Has dividido 72 entre 300 (P conjunta). Debes dividir entre Total Bus (198) → 72/198 = 4/11.', '3/5': 'Has dividido 72 entre 120 (total Bachillerato) en vez de 198 (total Bus) → 4/11.' } }
+        ]
+      }
+    ];
+
+    const TOTAL_EXERCISES = MODULES.reduce((acc, m) => acc + m.exercises.length, 0); // 120
+
+    /* -------------------------------------------------------------------------
+       7. ESTADO DE LA PLATAFORMA Y PERSISTENCIA
+       ------------------------------------------------------------------------- */
+    const STORAGE_KEY = 'wca_probabilidad_v1';
+
+    let state = {
+      activeTab: 0,
+      studentName: '',
+      retryFailedOnly: false,
+      showAllSolutions: false,
+      focusedInputId: null,
+      answers: {}, // { [exId]: { value, html, graded, isCorrect, diagnostic } }
+      moduleGraded: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.studentName = parsed.studentName || '';
+          state.answers = parsed.answers || {};
+          state.moduleGraded = parsed.moduleGraded || {};
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+      if (state.studentName) {
+        const h = document.getElementById('header-student-input');
+        const m = document.getElementById('modal-student-name');
+        if (h) h.value = state.studentName;
+        if (m) m.value = state.studentName;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: state.studentName,
+          answers: state.answers,
+          moduleGraded: state.moduleGraded
+        }));
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
+    }
+
+    /* -------------------------------------------------------------------------
+       8. MARCADOR GLOBAL, 7 PESTAÑAS Y CUADRÍCULA DE ACCESO DIRECTO
+       ------------------------------------------------------------------------- */
+    function getModuleHits(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      if (!mod) return 0;
+      return mod.exercises.filter(ex => state.answers[ex.id]?.isCorrect).length;
+    }
+
+    function updateGlobalHeader() {
+      let totalHits = 0;
+      MODULES.forEach(m => { totalHits += getModuleHits(m.id); });
+
+      const pct = Math.round((totalHits / TOTAL_EXERCISES) * 100);
+      document.getElementById('global-score-fraction').textContent = `${totalHits} / ${TOTAL_EXERCISES}`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+      document.getElementById('global-percent-text').textContent = `${pct}%`;
+
+      renderNavTabs();
+      renderTheoryModulesGrid();
+    }
+
+    function renderNavTabs() {
+      const nav = document.getElementById('nav-tabs');
+      const isTheoryActive = state.activeTab === 0;
+
+      const theoryTabHTML = `
+        <button onclick="switchTab(0)"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shrink-0 ${
+                  isTheoryActive
+                    ? 'bg-white text-academy-navy font-bold shadow-sm'
+                    : 'bg-academy-navyCard hover:bg-academy-navyBorder text-slate-200 font-medium border border-academy-navyBorder'
+                }">
+          <span>📖</span>
+          <span>Guía de Teoría</span>
+        </button>
+      `;
+
+      const moduleTabsHTML = MODULES.map(m => {
+        const active = state.activeTab === m.id;
+        const hits = getModuleHits(m.id);
+        const examBorder = m.isExam && !active ? 'border-academy-gold/70' : 'border-academy-navyBorder';
+
+        return `
+          <button onclick="switchTab(${m.id})"
+                  class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2.5 shrink-0 ${
+                    active
+                      ? 'bg-white text-academy-navy font-bold shadow-sm'
+                      : `bg-academy-navyCard hover:bg-academy-navyBorder text-slate-200 font-medium border ${examBorder}`
+                  }">
+            <span>${m.isExam ? '★ ' : ''}${m.tabLabel}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              active
+                ? (hits === 20 ? 'bg-emerald-100 text-emerald-800' : 'bg-academy-navy/10 text-academy-navy')
+                : (hits === 20 ? 'bg-emerald-500/25 text-emerald-200' : 'bg-white/10 text-academy-goldBright')
+            }">
+              ${hits}/20
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      nav.innerHTML = theoryTabHTML + moduleTabsHTML;
+    }
+
+    function renderTheoryModulesGrid() {
+      const grid = document.getElementById('theory-modules-grid');
+      if (!grid) return;
+
+      grid.innerHTML = MODULES.map(m => {
+        const hits = getModuleHits(m.id);
+        const isComplete = hits === 20;
+        const borderCls = m.isExam
+          ? 'border-2 border-academy-gold bg-academy-goldBg/40 hover:bg-white'
+          : (isComplete ? 'border-emerald-400 bg-academy-cardWarm hover:bg-white' : 'border-academy-borderWarm hover:border-academy-gold bg-academy-cardWarm hover:bg-white');
+
+        return `
+          <button onclick="switchTab(${m.id})"
+                  class="text-left border ${borderCls} rounded-2xl p-5 transition shadow-[0_2px_8px_rgba(15,39,68,0.03)] flex flex-col justify-between gap-3 group">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider ${m.isExam ? 'text-rose-800' : 'text-academy-goldText'}">${m.pill}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-white border border-academy-borderWarm text-academy-navy'}">
+                  ${hits}/20
+                </span>
+              </div>
+              <h4 class="font-serif text-base sm:text-lg font-bold text-academy-navy group-hover:text-academy-forest transition">
+                ${m.title}
+              </h4>
+              <p class="text-xs text-slate-600 line-clamp-2">${m.subtitle}</p>
+            </div>
+            <div class="text-xs font-bold text-academy-navy flex items-center justify-between pt-2 border-t border-academy-borderWarm">
+              <span>${hits > 0 ? 'Continuar práctica' : (m.isExam ? 'Realizar Examen Final' : 'Iniciar módulo')}</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabIdx) {
+      state.activeTab = tabIdx;
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+
+      if (tabIdx === 0) {
+        document.getElementById('view-module').classList.add('hidden');
+        document.getElementById('view-theory').classList.remove('hidden');
+      } else {
+        document.getElementById('view-theory').classList.add('hidden');
+        document.getElementById('view-module').classList.remove('hidden');
+        renderModuleView();
+      }
+
+      renderNavTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------------------
+       9. ETIQUETA DE DIFICULTAD Y RENDERIZADO DE EJERCICIOS
+       ------------------------------------------------------------------------- */
+    function getDifficultyBadge(num, isExam) {
+      if (isExam) {
+        if (num <= 10) return { label: 'Examen · Nivel Medio-Alto', cls: 'bg-amber-50 text-amber-900 border-amber-300' };
+        return { label: 'Examen · Nivel Alto / Crack', cls: 'bg-rose-50 text-rose-800 border-rose-300' };
+      }
+      if (num <= 5) return { label: 'Nivel 1 · Calentamiento', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
+      if (num <= 10) return { label: 'Nivel 2 · Intermedio', cls: 'bg-sky-50 text-sky-800 border-sky-200' };
+      if (num <= 15) return { label: 'Nivel 3 · Avanzado', cls: 'bg-amber-50 text-amber-900 border-amber-200' };
+      return { label: 'Nivel 4 · Profesor que va a pillar', cls: 'bg-rose-50 text-rose-800 border-rose-200' };
+    }
+
+    function renderModuleView() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      if (!mod) return;
+
+      const headerCard = document.getElementById('mod-header-card');
+      headerCard.className = mod.isExam
+        ? 'bg-white rounded-2xl border border-academy-goldBorder border-t-[4px] border-t-academy-gold shadow-[0_2px_14px_rgba(15,39,68,0.06)] p-6 sm:p-8 relative overflow-hidden'
+        : 'bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 relative overflow-hidden';
+
+      document.getElementById('mod-pill').textContent = mod.pill;
+      document.getElementById('mod-title').textContent = mod.title;
+      document.getElementById('mod-subtitle').textContent = mod.subtitle;
+      document.getElementById('lbl-grade-btn').textContent = mod.isExam ? 'Corregir Examen Final' : 'Corregir Módulo';
+
+      const retryBadge = document.getElementById('mod-retry-badge');
+      if (state.retryFailedOnly) retryBadge.classList.remove('hidden');
+      else retryBadge.classList.add('hidden');
+
+      let visibleExercises = mod.exercises;
+      if (state.retryFailedOnly) {
+        visibleExercises = mod.exercises.filter(ex => !state.answers[ex.id]?.isCorrect);
+        if (visibleExercises.length === 0) {
+          state.retryFailedOnly = false;
+          visibleExercises = mod.exercises;
+          retryBadge.classList.add('hidden');
+        }
+      }
+
+      let hits = 0;
+      let misses = 0;
+      mod.exercises.forEach(ex => {
+        const rec = state.answers[ex.id];
+        if (rec?.graded) {
+          if (rec.isCorrect) hits++;
+          else misses++;
+        }
+      });
+
+      document.getElementById('mod-score-display').textContent = `${hits} / 20`;
+      document.getElementById('mod-misses-display').textContent = `${misses} ${misses === 1 ? 'fallo' : 'fallos'}`;
+
+      const retryBtn = document.getElementById('btn-retry-failed');
+      if (misses > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('lbl-retry-failed').textContent = `↻ Repetir Solo Fallos (${misses})`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      document.getElementById('lbl-toggle-solutions').textContent = state.showAllSolutions ? 'Ocultar Respuestas' : 'Mostrar Respuestas';
+      document.getElementById('lbl-next-tab').textContent = mod.id === MODULES.length ? 'Ver Boletín Final 🎓' : 'Siguiente Módulo ➔';
+
+      const container = document.getElementById('exercises-container');
+      container.innerHTML = visibleExercises.map(ex => {
+        const num = mod.exercises.findIndex(item => item.id === ex.id) + 1;
+        const diff = getDifficultyBadge(num, mod.isExam);
+        const rec = state.answers[ex.id] || { value: '', html: '', graded: false, isCorrect: false, diagnostic: '' };
+        const isWrong = rec.graded && !rec.isCorrect;
+        const showExplanation = isWrong || state.showAllSolutions;
+        const initialEditorHTML = rec.html ? rec.html : stringToEditorHTML(rec.value || '');
+
+        let cardBorder = 'border-academy-borderWarm';
+        let numStyle = 'bg-academy-cardWarm border border-academy-borderWarm text-academy-navy';
+        if (rec.graded) {
+          if (rec.isCorrect) {
+            cardBorder = 'border-emerald-400';
+            numStyle = 'bg-academy-forest text-white';
+          } else {
+            cardBorder = 'border-rose-300';
+            numStyle = 'bg-rose-700 text-white';
+          }
+        }
+
+        const helperLine = ex.formatHint
+          ? `<span class="text-academy-goldText font-semibold">${ex.formatHint}</span>`
+          : (ex.requireIrred
+              ? `<span>Expresa como <strong class="text-academy-goldText">fracción irreducible</strong> usando <code class="font-mono">/</code> o <strong class="text-academy-goldText">a/b</strong></span>`
+              : `<span>Usa <strong class="text-academy-goldText">a/b Fracción</strong> o escribe el decimal con coma/punto</span>`);
+
+        return `
+          <div class="bg-white rounded-2xl border ${cardBorder} shadow-[0_2px_10px_rgba(15,39,68,0.03)] p-5 sm:p-6 space-y-4 transition">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5 flex-1">
+                <span class="w-8 h-8 rounded-xl ${numStyle} font-serif font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                  ${num}
+                </span>
+                <div class="space-y-2 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold tracking-wide uppercase ${diff.cls}">
+                      ${diff.label}
+                    </span>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700">${ex.prompt}</p>
+                  </div>
+                  <div class="inline-block bg-academy-cardWarm border border-academy-borderWarm px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold text-academy-navy">
+                    ${renderMathHTML(ex.math)}
+                  </div>
+                  ${ex.extraHTML || ''}
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:w-[390px] shrink-0">
+                <div class="flex-1 space-y-1">
+                  <div id="editor-${ex.id}"
+                       contenteditable="true"
+                       role="textbox"
+                       aria-label="Respuesta ejercicio ${num}"
+                       data-placeholder="Escribe tu resultado..."
+                       onfocus="state.focusedInputId='editor-${ex.id}'"
+                       oninput="onVisualEditorInput('${ex.id}')"
+                       onkeydown="handleVisualEditorKeydown(event, '${ex.id}')"
+                       class="math-editor w-full px-3.5 py-2 rounded-xl border ${
+                         rec.graded
+                           ? (rec.isCorrect ? 'border-emerald-500 bg-emerald-50/30' : 'border-rose-400 bg-rose-50/30')
+                           : 'border-academy-borderWarm bg-academy-cardWarm focus:bg-white focus:border-academy-navy'
+                       } font-mono text-base sm:text-lg font-semibold text-academy-navy focus:outline-none transition">${initialEditorHTML}</div>
+                  <div class="flex items-center justify-between px-1.5 text-[10px] text-slate-400">
+                    ${helperLine}
+                  </div>
+                </div>
+
+                <button type="button" onclick="gradeSingle('${ex.id}')"
+                        class="px-4 py-3 rounded-xl ${
+                          rec.graded && rec.isCorrect
+                            ? 'bg-academy-forest hover:bg-academy-forestSoft text-white'
+                            : 'bg-academy-navy hover:bg-academy-navyCard text-white'
+                        } font-semibold text-xs sm:text-sm shadow-sm transition self-start whitespace-nowrap">
+                  ${rec.graded && rec.isCorrect ? '✓ Correcto' : 'Comprobar'}
+                </button>
+              </div>
+            </div>
+
+            ${showExplanation ? `
+              <div class="rounded-xl ${isWrong ? 'bg-rose-50/75 border border-rose-200' : 'bg-academy-cardWarm border border-academy-borderWarm'} p-4 space-y-2.5 text-xs sm:text-sm animate-fade-up">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold ${isWrong ? 'text-rose-800' : 'text-academy-navy'}">
+                    ${isWrong ? '✗ Incorrecto — Respuesta correcta:' : '💡 Respuesta oficial:'}
+                  </span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-base">
+                    ${renderMathHTML(ex.displayAnswer)}
+                  </span>
+                </div>
+                ${isWrong && rec.diagnostic ? `
+                  <div class="bg-white border border-rose-300 text-rose-900 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium">
+                    <strong>🔎 ¿Por qué está mal tu respuesta?:</strong> ${rec.diagnostic}
+                  </div>
+                ` : ''}
+                <p class="text-slate-700 leading-relaxed">
+                  <strong class="text-slate-900">Desarrollo paso a paso:</strong> ${renderMathHTML(ex.explanation)}
+                </p>
+                <div class="bg-academy-goldBg/85 border border-academy-goldBorder text-academy-goldText px-3 py-1.5 rounded-lg text-xs font-medium">
+                  <strong>💡 Clave de Examen / Trampa:</strong> ${renderMathHTML(ex.trap)}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* -------------------------------------------------------------------------
+       10. EDITOR VISUAL DE FRACCIONES VERTICALES Y LLAVES { }
+       ------------------------------------------------------------------------- */
+    function stringToEditorHTML(raw) {
+      if (!raw) return '';
+      let s = String(raw).trim();
+      if (!s) return '';
+      const makeFrac = (n, d) =>
+        `<span class="ed-frac" contenteditable="false"><span class="ed-frac-num" contenteditable="true">${n}</span><span class="ed-frac-den" contenteditable="true">${d}</span></span>`;
+      s = s.replace(/([+-]?[a-zA-Z0-9]+)\/([+-]?[a-zA-Z0-9]+)/g, (_, n, d) => makeFrac(n, d));
+      return s;
+    }
+
+    function serializeEditorToMath(editorEl) {
+      if (!editorEl) return '';
+      function walk(node) {
+        if (node.nodeType === Node.TEXT_NODE) return node.textContent.replace(/\u200B/g, '');
+        if (node.nodeType !== Node.ELEMENT_NODE) return '';
+        if (node.classList.contains('ed-frac')) {
+          const n = node.querySelector('.ed-frac-num')?.textContent.replace(/\u200B/g, '').trim() || '';
+          const d = node.querySelector('.ed-frac-den')?.textContent.replace(/\u200B/g, '').trim() || '';
+          if (!n && !d) return '';
+          return `${n}/${d}`;
+        }
+        return Array.from(node.childNodes).map(walk).join('');
+      }
+      return Array.from(editorEl.childNodes).map(walk).join('').trim();
+    }
+
+    function setCaretEnd(el) {
+      el.focus();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      range.collapse(false);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function setCaretAfter(node) {
+      const parent = node.parentNode;
+      if (!parent) return;
+      const spacer = document.createTextNode('\u200B');
+      if (node.nextSibling) parent.insertBefore(spacer, node.nextSibling);
+      else parent.appendChild(spacer);
+      const range = document.createRange();
+      range.setStart(spacer, 1);
+      range.collapse(true);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function getActiveEditor() {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        let node = sel.anchorNode;
+        while (node && node !== document.body) {
+          if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('math-editor')) return node;
+          node = node.parentNode;
+        }
+      }
+      if (state.focusedInputId) {
+        const el = document.getElementById(state.focusedInputId);
+        if (el) return el;
+      }
+      const editors = Array.from(document.querySelectorAll('#exercises-container .math-editor'));
+      return editors.find(e => !serializeEditorToMath(e)) || editors[0] || null;
+    }
+
+    function exitNestedMathNode(editor) {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return false;
+      let node = sel.anchorNode;
+      while (node && node !== editor) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.classList.contains('ed-frac-num')) {
+            const den = node.closest('.ed-frac')?.querySelector('.ed-frac-den');
+            if (den) { setCaretEnd(den); return true; }
+          }
+          if (node.classList.contains('ed-frac-den')) {
+            const frac = node.closest('.ed-frac');
+            if (frac) { setCaretAfter(frac); return true; }
+          }
+        }
+        node = node.parentNode;
+      }
+      return false;
+    }
+
+    function insertVisualFraction(editor) {
+      editor.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !editor.contains(sel.anchorNode)) setCaretEnd(editor);
+
+      let check = sel.anchorNode;
+      while (check && check !== editor) {
+        if (check.nodeType === Node.ELEMENT_NODE && check.classList.contains('ed-frac-num')) {
+          const den = check.closest('.ed-frac')?.querySelector('.ed-frac-den');
+          if (den) { setCaretEnd(den); return; }
+        }
+        check = check.parentNode;
+      }
+
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+
+      let capturedNum = '';
+      if (range.startContainer.nodeType === Node.TEXT_NODE) {
+        const txtNode = range.startContainer;
+        const offset = range.startOffset;
+        const before = txtNode.textContent.slice(0, offset);
+        const match = before.match(/([+-]?[0-9]+)$/);
+        if (match) {
+          capturedNum = match[1];
+          txtNode.textContent = before.slice(0, offset - capturedNum.length) + txtNode.textContent.slice(offset);
+          range.setStart(txtNode, offset - capturedNum.length);
+          range.collapse(true);
+        }
+      }
+
+      const frac = document.createElement('span');
+      frac.className = 'ed-frac';
+      frac.setAttribute('contenteditable', 'false');
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'ed-frac-num';
+      numSpan.setAttribute('contenteditable', 'true');
+      if (capturedNum) numSpan.textContent = capturedNum;
+
+      const denSpan = document.createElement('span');
+      denSpan.className = 'ed-frac-den';
+      denSpan.setAttribute('contenteditable', 'true');
+
+      frac.appendChild(numSpan);
+      frac.appendChild(denSpan);
+      range.insertNode(frac);
+
+      if (capturedNum) setCaretEnd(denSpan);
+      else setCaretEnd(numSpan);
+    }
+
+    function insertTextAtCaret(editor, text) {
+      editor.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !editor.contains(sel.anchorNode)) setCaretEnd(editor);
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+      const t = document.createTextNode(text);
+      range.insertNode(t);
+      range.setStartAfter(t);
+      range.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function execMathAction(action) {
+      const editor = getActiveEditor();
+      if (!editor) return;
+      state.focusedInputId = editor.id;
+
+      if (action === 'frac') insertVisualFraction(editor);
+      else if (action === 'braces') {
+        insertTextAtCaret(editor, '{}');
+        const sel = window.getSelection();
+        if (sel.rangeCount && sel.anchorNode.nodeType === Node.TEXT_NODE && sel.anchorOffset >= 1) {
+          const r = document.createRange();
+          r.setStart(sel.anchorNode, sel.anchorOffset - 1);
+          r.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(r);
+        }
+      }
+      else if (action === 'minus') insertTextAtCaret(editor, '-');
+      else if (action === 'comma') insertTextAtCaret(editor, ',');
+      else if (action === 'pct') insertTextAtCaret(editor, '%');
+      else if (action === 'exit') { if (!exitNestedMathNode(editor)) setCaretEnd(editor); }
+      else if (action === 'backspace') { editor.focus(); document.execCommand('delete', false, null); }
+
+      onVisualEditorInput(editor.id.replace('editor-', ''));
+    }
+
+    function handleVisualEditorKeydown(event, exId) {
+      const editor = document.getElementById(`editor-${exId}`);
+      if (!editor) return;
+
+      if (event.key === '/') {
+        event.preventDefault();
+        insertVisualFraction(editor);
+        onVisualEditorInput(exId);
+        return;
+      }
+
+      if (event.key === 'ArrowRight') {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount) {
+          const node = sel.anchorNode;
+          const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+          const den = el?.closest('.ed-frac-den');
+          if (den && sel.anchorOffset >= (node.textContent || '').length) {
+            const frac = den.closest('.ed-frac');
+            if (frac) { event.preventDefault(); setCaretAfter(frac); return; }
+          }
+        }
+      }
+
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        if (exitNestedMathNode(editor)) onVisualEditorInput(exId);
+        else gradeSingle(exId);
+      }
+    }
+
+    function onVisualEditorInput(exId) {
+      const editor = document.getElementById(`editor-${exId}`);
+      if (!editor) return;
+      const val = serializeEditorToMath(editor);
+      const html = editor.innerHTML;
+      if (!state.answers[exId]) state.answers[exId] = { value: val, html, graded: false, isCorrect: false, diagnostic: '' };
+      else {
+        state.answers[exId].value = val;
+        state.answers[exId].html = html;
+        if (!state.answers[exId].isCorrect) {
+          state.answers[exId].graded = false;
+          state.answers[exId].diagnostic = '';
+        }
+      }
+      saveState();
+    }
+
+    /* -------------------------------------------------------------------------
+       11. CORRECCIÓN Y DIAGNÓSTICO INTELIGENTE DEL MOTIVO DE CADA ERROR
+       ------------------------------------------------------------------------- */
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b !== 0) { const t = b; b = a % b; a = t; }
+      return a || 1;
+    }
+
+    function normBasic(raw) {
+      return String(raw || '')
+        .trim()
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/\u200B/g, '')
+        .replace(/\s+/g, '')
+        .replace(/[−–—]/g, '-')
+        .replace(/^\+/, '')
+        .replace(/,/g, '.');
+    }
+
+    function parseNumOrFrac(s) {
+      const fm = s.match(/^(-?\d+)\/(\d+)$/);
+      if (fm) {
+        const num = parseInt(fm[1], 10);
+        const den = parseInt(fm[2], 10);
+        if (den === 0) return { type: 'div0' };
+        return { type: 'frac', num, den, val: num / den, isReduced: gcd(num, den) === 1 };
+      }
+      const pm = s.match(/^(-?\d+(?:\.\d+)?)%$/);
+      if (pm) return { type: 'pct', val: parseFloat(pm[1]) / 100 };
+      const dm = s.match(/^(-?\d+(?:\.\d+)?)$/);
+      if (dm) return { type: 'dec', val: parseFloat(dm[1]) };
+      return null;
+    }
+
+    function normalizeSetElements(raw) {
+      return String(raw || '')
+        .replace(/[{}\[\]()]/g, '')
+        .split(/[,;]+/)
+        .map(x => normBasic(x))
+        .filter(Boolean)
+        .sort();
+    }
+
+    function evaluateExercise(ex, userRaw) {
+      const u = normBasic(userRaw);
+      if (!u) return { ok: false, diagnostic: 'No has escrito ninguna respuesta.' };
+
+      // 1. Comprobar pistas específicas de errores frecuentes (si existen)
+      if (ex.wrongHints) {
+        for (const [wrongKey, msg] of Object.entries(ex.wrongHints)) {
+          if (u === normBasic(wrongKey)) {
+            return { ok: false, diagnostic: msg };
+          }
+        }
+      }
+
+      // 2. Ejercicios de tipo CONJUNTO (sucesos entre llaves)
+      if (ex.type === 'set') {
+        const uArr = normalizeSetElements(userRaw);
+        const aArr = normalizeSetElements(ex.answers[0]);
+        const missing = aArr.filter(x => !uArr.includes(x));
+        const extra = uArr.filter(x => !aArr.includes(x));
+        if (missing.length === 0 && extra.length === 0) return { ok: true, diagnostic: '' };
+        let parts = [];
+        if (missing.length) parts.push(`te faltan elementos (${missing.join(', ')})`);
+        if (extra.length) parts.push(`sobran elementos que no cumplen la condición (${extra.join(', ')})`);
+        return { ok: false, diagnostic: `En tu suceso ${parts.join(' y ')}.` };
+      }
+
+      // 3. Ejercicios de TEXTO
+      if (ex.type === 'text') {
+        const ok = ex.answers.some(a => u === normBasic(a));
+        if (ok) return { ok: true, diagnostic: '' };
+        return { ok: false, diagnostic: `Has respondido «${userRaw}», pero el concepto correcto es «${ex.displayAnswer}». Repasa la diferencia en la Guía de Teoría.` };
+      }
+
+      // 4. Ejercicios de PORCENTAJE
+      if (ex.type === 'pct') {
+        const ok = ex.answers.some(a => u === normBasic(a));
+        if (ok) return { ok: true, diagnostic: '' };
+        const parsedU = parseNumOrFrac(u);
+        if (parsedU && Math.abs(parsedU.val - 0.18) < 0.001) {
+          return { ok: false, diagnostic: 'Has escrito el valor en decimal (0,18), pero este ejercicio lo pide en porcentaje: multiplica por 100 → 18%.' };
+        }
+        return { ok: false, diagnostic: `El resultado «${userRaw}» no coincide. Recuerda: % = (f / N) · 100.` };
+      }
+
+      // 5. Ejercicios NUMÉRICOS (conteos, frecuencias absolutas, incógnita x)
+      if (ex.type === 'num') {
+        const ok = ex.answers.some(a => u === normBasic(a));
+        if (ok) return { ok: true, diagnostic: '' };
+        const pU = parseNumOrFrac(u);
+        const pA = parseNumOrFrac(normBasic(ex.answers[0]));
+        if (pU && pA && Math.abs(pU.val - pA.val) < 0.0001) return { ok: true, diagnostic: '' };
+        if (pU && pU.val < 0) return { ok: false, diagnostic: 'Has obtenido un número negativo, pero un conteo o cantidad de objetos siempre es positivo.' };
+        return { ok: false, diagnostic: `Tu valor (${userRaw}) no coincide con el correcto (${ex.displayAnswer}). Revisa el despeje o las operaciones intermedias abajo.` };
+      }
+
+      // 6. Ejercicios de PROBABILIDAD (diagnóstico pedagógico completo)
+      const pU = parseNumOrFrac(u);
+      const acceptedParsed = ex.answers.map(a => ({ raw: a, norm: normBasic(a), p: parseNumOrFrac(normBasic(a)) }));
+
+      // Coincidencia exacta
+      if (acceptedParsed.some(item => item.norm === u)) return { ok: true, diagnostic: '' };
+
+      if (pU?.type === 'div0') {
+        return { ok: false, diagnostic: 'No se puede dividir entre 0. Revisa el denominador (número total de casos).' };
+      }
+
+      if (pU) {
+        if (pU.val < 0) {
+          return { ok: false, diagnostic: '¡Error de concepto! Una probabilidad jamás puede ser negativa; siempre está entre 0 y 1.' };
+        }
+        if (pU.type !== 'pct' && pU.val > 1) {
+          // ¿Fracción invertida?
+          const ref = acceptedParsed.find(i => i.p && i.p.val > 0);
+          if (ref && Math.abs((1 / pU.val) - ref.p.val) < 0.005) {
+            return { ok: false, diagnostic: '¡Fracción invertida! Has puesto los casos posibles arriba y los favorables abajo. Una probabilidad nunca puede ser mayor que 1.' };
+          }
+          return { ok: false, diagnostic: '¡Ojo! Una probabilidad jamás puede ser mayor que 1 (si querías poner un porcentaje, añade el símbolo %).' };
+        }
+
+        const primary = acceptedParsed[0]?.p;
+        if (primary) {
+          // Equivalente numérica exacta
+          if (Math.abs(pU.val - primary.val) < 0.0005) {
+            if (pU.type === 'frac' && !pU.isReduced && ex.requireIrred) {
+              const g = gcd(pU.num, pU.den);
+              return { ok: false, diagnostic: `¡Muy bien planteado! Tu fracción ${pU.num}/${pU.den} equivale al valor correcto, pero NO es irreducible. Divide numerador y denominador entre ${g} → ${pU.num / g}/${pU.den / g}.` };
+            }
+            if (ex.requireIrred && pU.type !== 'frac') {
+              return { ok: false, diagnostic: `Tu valor (${userRaw}) es numéricamente equivalente, pero el ejercicio pide expresarlo en fracción irreducible (${ex.displayAnswer}).` };
+            }
+            return { ok: true, diagnostic: '' };
+          }
+
+          // ¿Calculó el suceso contrario (1 - P)?
+          if (Math.abs(pU.val - (1 - primary.val)) < 0.005 && primary.val !== 0.5) {
+            return { ok: false, diagnostic: 'Has calculado el suceso CONTRARIO (1 − P). Relee la pregunta con atención y resta tu resultado a 1.' };
+          }
+
+          // ¿Invirtió la fracción?
+          if (primary.val > 0 && Math.abs(pU.val - (1 / primary.val)) < 0.01) {
+            return { ok: false, diagnostic: 'Has invertido numerador y denominador. Recuerda: P = favorables / posibles.' };
+          }
+
+          // ¿Error de coma decimal (factor 10 o 100)?
+          if (Math.abs(pU.val * 10 - primary.val) < 0.001 || Math.abs(pU.val / 10 - primary.val) < 0.001 || Math.abs(pU.val / 100 - primary.val) < 0.0005) {
+            return { ok: false, diagnostic: `Revisa la posición de la coma decimal o si olvidaste pasar el porcentaje a tanto por uno (ej. 5% = 0,05).` };
+          }
+        }
+      }
+
+      return { ok: false, diagnostic: `Tu respuesta (${userRaw}) no coincide con el resultado esperado (${ex.displayAnswer}). Revisa si elegiste bien el denominador y los caminos favorables abajo.` };
+    }
+
+    function gradeSingle(exId) {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      const ex = mod.exercises.find(e => e.id === exId);
+      const editorEl = document.getElementById(`editor-${exId}`);
+      const val = editorEl ? serializeEditorToMath(editorEl) : (state.answers[exId]?.value || '').trim();
+      const html = editorEl ? editorEl.innerHTML : (state.answers[exId]?.html || '');
+
+      if (!val) {
+        showToast('Escribe tu resultado antes de comprobar.');
+        if (editorEl) editorEl.focus();
+        return;
+      }
+
+      const res = evaluateExercise(ex, val);
+      state.answers[exId] = { value: val, html, graded: true, isCorrect: res.ok, diagnostic: res.diagnostic };
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+    }
+
+    function gradeEntireModule() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      mod.exercises.forEach(ex => {
+        const editorEl = document.getElementById(`editor-${ex.id}`);
+        const val = editorEl ? serializeEditorToMath(editorEl) : (state.answers[ex.id]?.value || '').trim();
+        const html = editorEl ? editorEl.innerHTML : (state.answers[ex.id]?.html || '');
+        const res = evaluateExercise(ex, val);
+        state.answers[ex.id] = { value: val, html, graded: true, isCorrect: res.ok, diagnostic: res.diagnostic };
+      });
+
+      state.moduleGraded[mod.id] = true;
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+
+      const hits = getModuleHits(mod.id);
+      const label = mod.isExam ? 'Examen Final corregido' : 'Módulo corregido';
+      showToast(`${label}: ${hits} / 20 aciertos (${((hits / 20) * 10).toFixed(1)} sobre 10).`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleModuleSolutions() {
+      state.showAllSolutions = !state.showAllSolutions;
+      renderModuleView();
+    }
+
+    function retryFailedExercises() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      mod.exercises.forEach(ex => {
+        if (!state.answers[ex.id]?.isCorrect) {
+          state.answers[ex.id] = { value: '', html: '', graded: false, isCorrect: false, diagnostic: '' };
+        }
+      });
+      state.retryFailedOnly = true;
+      state.showAllSolutions = false;
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+      showToast('Mostrando únicamente los ejercicios incorrectos para volver a intentarlos.');
+    }
+
+    function resetCurrentModule() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      if (!mod) return;
+      mod.exercises.forEach(ex => { delete state.answers[ex.id]; });
+      delete state.moduleGraded[mod.id];
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+      showToast(`Módulo ${mod.id} reiniciado.`);
+    }
+
+    function goToNextTab() {
+      if (state.activeTab < MODULES.length) switchTab(state.activeTab + 1);
+      else openReportModal();
+    }
+
+    /* -------------------------------------------------------------------------
+       12. BOLETÍN DE RESULTADOS IMPRIMIBLE
+       ------------------------------------------------------------------------- */
+    function openReportModal() {
+      const modal = document.getElementById('report-modal');
+      modal.classList.remove('hidden');
+
+      const today = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('report-date-text').textContent = today;
+
+      let totalHits = 0;
+      const rows = MODULES.map(m => {
+        const hits = getModuleHits(m.id);
+        totalHits += hits;
+        const grade = ((hits / 20) * 10).toFixed(1);
+        return `
+          <tr class="border-b border-academy-borderWarm ${m.isExam ? 'bg-academy-goldBg/40' : ''}">
+            <td class="p-3 font-medium text-slate-800">${m.isExam ? '★ ' : ''}${m.tabLabel}</td>
+            <td class="p-3 text-center font-semibold ${hits >= 14 ? 'text-academy-forest' : 'text-slate-600'}">${hits} / 20</td>
+            <td class="p-3 text-center font-bold text-academy-navy">${grade} / 10</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('report-table-container').innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-academy-cardWarm text-academy-navy border-b border-academy-borderWarm">
+              <th class="p-3 font-semibold">Módulo</th>
+              <th class="p-3 font-semibold text-center">Aciertos</th>
+              <th class="p-3 font-semibold text-center">Nota</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr class="bg-academy-goldBg font-bold text-academy-navy">
+              <td class="p-3">CALIFICACIÓN GLOBAL</td>
+              <td class="p-3 text-center">${totalHits} / ${TOTAL_EXERCISES}</td>
+              <td class="p-3 text-center">${((totalHits / TOTAL_EXERCISES) * 10).toFixed(2)} / 10</td>
+            </tr>
+          </tfoot>
+        </table>
+      `;
+    }
+
+    function closeReportModal() {
+      document.getElementById('report-modal').classList.add('hidden');
+    }
+
+    function updateStudentName(val) {
+      state.studentName = val.trim();
+      const h = document.getElementById('header-student-input');
+      const m = document.getElementById('modal-student-name');
+      if (h && h.value !== val) h.value = val;
+      if (m && m.value !== val) m.value = val;
+      saveState();
+    }
+
+    function copyReportClipboard() {
+      const name = state.studentName || 'Alumno/a';
+      let lines = [`WISDOM CORNER ACADEMY — Probabilidad y Estadística (${name})`];
+      let total = 0;
+      MODULES.forEach(m => {
+        const h = getModuleHits(m.id);
+        total += h;
+        lines.push(`• ${m.tabLabel}: ${h}/20 (${((h / 20) * 10).toFixed(1)}/10)`);
+      });
+      lines.push(`TOTAL GLOBAL: ${total}/${TOTAL_EXERCISES} — Nota: ${((total / TOTAL_EXERCISES) * 10).toFixed(2)}/10`);
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('📋 Resumen copiado al portapapeles.');
+    }
+
+    function resetAllData() {
+      state.answers = {};
+      state.moduleGraded = {};
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+      saveState();
+      updateGlobalHeader();
+      if (state.activeTab > 0) renderModuleView();
+      openReportModal();
+      showToast('Progreso reiniciado.');
+    }
+
+    /* -------------------------------------------------------------------------
+       13. INICIALIZACIÓN
+       ------------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateStaticMath();
+      renderSimDieBars();
+      selectTreeDemo(0);
+      highlightCTable('marginal');
+      loadState();
+      updateGlobalHeader();
+    });
+  </script>
+</body>
+</html>
