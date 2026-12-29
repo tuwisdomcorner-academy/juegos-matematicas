@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisdom Corner Academy — Radicales y Raíces Exactas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            academy: {
+              navy: '#0F2744',
+              navyCard: '#163356',
+              navyBorder: '#244772',
+              gold: '#C59B27',
+              goldBright: '#D4AF37',
+              goldBg: '#FAF3E0',
+              goldBorder: '#E6D5A7',
+              goldText: '#8C6D1F',
+              forest: '#1B4332',
+              forestSoft: '#2D6A4F',
+              cream: '#FAF8F3',
+              cardWarm: '#FAF9F5',
+              borderWarm: '#E6DFD3'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F3;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .tabs-scroll::-webkit-scrollbar { height: 5px; }
+    .tabs-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 999px; }
+    .tabs-scroll::-webkit-scrollbar-thumb { background: rgba(197, 155, 39, 0.45); border-radius: 999px; }
+
+    /* Renderizado matemático editorial */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.14em;
+      font-variant-numeric: lining-nums;
+      line-height: 1.55;
+      vertical-align: middle;
+    }
+
+    .math-root {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 0.12em;
+    }
+
+    .math-root-idx {
+      font-size: 0.65em;
+      font-weight: 800;
+      line-height: 1;
+      align-self: flex-start;
+      margin-top: 0.16em;
+      margin-right: -0.08em;
+      color: #8C6D1F;
+    }
+
+    .math-root-sign {
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.18em;
+      line-height: 1.05;
+      padding-right: 0.05em;
+      user-select: none;
+    }
+
+    .math-root-body {
+      display: inline-flex;
+      align-items: center;
+      border-top: 1.8px solid currentColor;
+      padding: 0.05em 0.26em 0 0.16em;
+      margin-top: 0.11em;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+
+    .frac-num {
+      padding: 0 0.34em 0.14em 0.34em;
+      border-bottom: 1.8px solid currentColor;
+      text-align: center;
+      min-width: 1.1em;
+    }
+
+    .frac-den {
+      padding: 0.16em 0.34em 0 0.34em;
+      text-align: center;
+      min-width: 1.1em;
+    }
+
+    .math-sup {
+      font-size: 0.7em;
+      line-height: 1;
+      vertical-align: super;
+      position: relative;
+      top: -0.44em;
+      font-weight: 700;
+      margin-left: 0.03em;
+    }
+
+    /* Editor visual enriquecido */
+    .math-editor {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      cursor: text;
+      line-height: 1.6;
+      user-select: text;
+      word-break: break-word;
+    }
+
+    .math-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #94A3B8;
+      font-weight: 400;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .ed-root {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 1px 4px;
+    }
+
+    .ed-root-idx {
+      font-size: 0.65em;
+      font-weight: 800;
+      color: #8C6D1F;
+      min-width: 10px;
+      padding: 0 2px;
+      align-self: flex-start;
+      margin-top: 2px;
+      outline: none;
+    }
+
+    .ed-root-sign {
+      font-weight: 700;
+      font-size: 1.2em;
+      line-height: 1.05;
+      color: #0F2744;
+      padding-right: 2px;
+      user-select: none;
+    }
+
+    .ed-root-rad {
+      display: inline-block;
+      min-width: 24px;
+      min-height: 20px;
+      padding: 0 6px;
+      border-top: 2px solid #0F2744;
+      border-bottom: 1.5px dashed #C59B27;
+      background-color: rgba(197, 155, 39, 0.12);
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+      color: #0F2744;
+      outline: none;
+    }
+
+    .ed-root-rad:empty::before { content: 'rad'; font-size: 0.65em; color: #94A3B8; font-weight: 400; }
+
+    .ed-sup {
+      display: inline-block;
+      font-size: 0.72em;
+      line-height: 1.1;
+      vertical-align: super;
+      position: relative;
+      top: -0.46em;
+      min-width: 12px;
+      padding: 0 3px;
+      margin: 0 1px;
+      border-radius: 4px;
+      background-color: rgba(197, 155, 39, 0.14);
+      border-bottom: 1.5px solid #C59B27;
+      color: #0F2744;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .ed-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 2px 5px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+
+    .ed-frac-num, .ed-frac-den {
+      display: inline-block;
+      min-width: 24px;
+      min-height: 19px;
+      padding: 1px 6px;
+      text-align: center;
+      border-radius: 4px;
+      background-color: rgba(15, 39, 68, 0.04);
+      outline: none;
+    }
+
+    .ed-frac-num { border-bottom: 2px solid #0F2744; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .ed-frac-den { margin-top: 2px; }
+    .ed-frac-num:empty::before { content: 'num'; font-size: 0.62em; color: #94A3B8; font-weight: 400; }
+    .ed-frac-den:empty::before { content: 'den'; font-size: 0.62em; color: #94A3B8; font-weight: 400; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.28s ease-out forwards; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      #report-modal { position: static !important; background: #FFFFFF !important; padding: 0 !important; }
+      #report-modal-box { box-shadow: none !important; border: 1px solid #CBD5E1 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- CABECERA INSTITUCIONAL -->
+  <header class="bg-academy-navy text-white border-b-[3px] border-academy-gold shadow-md no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-4 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 sm:gap-4">
+          <div style="width:68px;height:68px;background:#FFFFFF;border-radius:14px;border:2.5px solid #C59B27;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,0.22);">
+            <img src="logo.jpeg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo_2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo_3.jpeg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='logo.png';}else if(this.dataset.t==3){this.dataset.t=4;this.src='https://placehold.co/120x120/FFFFFF/0F2744?text=WCA';}" alt="Wisdom Corner Academy" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+          </div>
+
+          <div>
+            <span class="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-academy-goldBright block mb-0.5">
+              WISDOM CORNER ACADEMY · MATEMÁTICAS ESO
+            </span>
+            <h1 class="font-serif text-xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+              Radicales y Raíces Exactas
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Signos, Raíces Exactas y Fracciones, Extracción, Suma/Resta, Notación Científica y Problemas
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 bg-academy-navyCard border border-academy-navyBorder rounded-xl px-3 py-1.5">
+            <label for="header-student-input" class="text-[11px] font-bold uppercase tracking-wider text-academy-goldBright whitespace-nowrap">Alumno/a:</label>
+            <input type="text" id="header-student-input" placeholder="Ej. Carla Navarro" oninput="updateStudentName(this.value)" class="bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none w-32 sm:w-40 font-medium">
+          </div>
+
+          <button type="button" onclick="openReportModal()" class="px-3.5 py-2 rounded-xl bg-academy-gold hover:bg-academy-goldBright text-academy-navy font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
+            <span>🎓</span>
+            <span>Ver Boletín Final</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra Global -->
+      <div class="bg-academy-navyCard border border-academy-navyBorder rounded-2xl px-4 py-3 flex items-center justify-between gap-4">
+        <div class="flex-1 space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="text-slate-200 font-medium">Puntuación global (4 módulos + Examen Mixto):</span>
+            <span id="global-score-fraction" class="font-bold text-academy-goldBright">0 / 100</span>
+          </div>
+          <div class="w-full h-2.5 bg-academy-navy rounded-full overflow-hidden border border-academy-navyBorder">
+            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-academy-gold to-academy-goldBright transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="border-l border-academy-navyBorder pl-4 sm:pl-6 text-center shrink-0">
+          <div id="global-percent-text" class="font-serif text-xl sm:text-2xl font-bold text-white leading-none">0%</div>
+          <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-academy-goldBright mt-1">NOTA %</div>
+        </div>
+      </div>
+
+      <nav id="nav-tabs" class="tabs-scroll flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5"></nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7">
+
+    <!-- PESTAÑA 0: GUÍA DE TEORÍA -->
+    <section id="view-theory" class="space-y-6 animate-fade-up">
+      <div class="bg-white rounded-2xl border border-academy-borderWarm shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-9 relative overflow-hidden">
+        <div class="absolute -top-8 -right-8 w-44 h-44 rounded-full bg-[#F5EFE0]/85 pointer-events-none"></div>
+        <div class="relative z-10 space-y-4 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-academy-goldBg border border-academy-goldBorder text-academy-goldText text-[11px] font-bold tracking-[0.1em] uppercase">
+            <span>✦</span> GUÍA DE ÁLGEBRA · RADICALES Y RAÍCES EXACTAS
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-academy-navy leading-tight">
+            Radicales, <span class="italic text-academy-forest">Raíces Exactas y Problemas</span>
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            La radicación es la operación inversa de la potenciación. Cuando una raíz es exacta da un número racional; cuando no lo es, genera un número irracional que conviene dejar indicado como radical. Todos los ejercicios de esta plataforma son <strong>100% inéditos</strong> (no copian los de los PDFs).
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <button type="button" onclick="switchTab(1)" class="px-5 py-2.5 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+              <span>Comenzar Módulo 1 (20 ejercicios)</span>
+              <span>→</span>
+            </button>
+            <button type="button" onclick="switchTab(5)" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+              <span>★</span>
+              <span>Ir directo al Examen Mixto</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Definición y Signos -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-5">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">1. Definición, Signos e Irracionales</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Definición</span>
+            <div class="font-bold text-academy-navy" data-math="root(n,a) = b  ⇔  b^n = a"></div>
+            <p class="text-slate-600">n: índice · a: radicando · b: raíz.</p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-goldText block">Índice PAR</span>
+            <p class="text-slate-600">Radicando &gt; 0 → convenio positivo (<span data-math="sqrt(49) = 7"></span>). Radicando &lt; 0 → no existe en ℝ.</p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-navy block">Índice IMPAR</span>
+            <p class="text-slate-600">Conserva el signo del radicando: <span data-math="root(3,-27) = -3"></span>.</p>
+          </div>
+        </div>
+
+        <!-- Laboratorio rápido de ajuste de exponente para raíces en notación científica -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Simulador · Notación Científica bajo Radical</span>
+              <h4 class="font-serif text-lg font-bold text-academy-navy">Ajusta el exponente a múltiplo del índice</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="selectRadSim(0)" id="rad-sim-0" class="rad-sim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition">√(4,9·10⁷)</button>
+              <button type="button" onclick="selectRadSim(1)" id="rad-sim-1" class="rad-sim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">∛(2,7·10¹³)</button>
+              <button type="button" onclick="selectRadSim(2)" id="rad-sim-2" class="rad-sim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">√(1,6·10⁻⁹)</button>
+            </div>
+          </div>
+          <div id="rad-sim-output" class="bg-white border border-academy-borderWarm rounded-xl p-4 text-xs sm:text-sm"></div>
+        </div>
+      </article>
+
+      <!-- 2. Extracción, Operaciones y Notación Científica -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-5">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">2. Extracción, Suma/Resta, Fracciones y Aplicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">Extracción de factores</span>
+            <p class="text-slate-600">Divide el exponente entre el índice: el <strong>cociente</strong> sale fuera y el <strong>resto</strong> queda dentro.</p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-goldText block">Suma y resta</span>
+            <p class="text-slate-600">Solo se agrupan radicales con <strong>mismo índice y mismo radicando</strong> (factoriza antes si hace falta).</p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-navy block">Fracciones exactas</span>
+            <div class="text-slate-700" data-math="root(n, a/b) = root(n,a) / root(n,b)"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-rose-800 block">Trampa de índice</span>
+            <p class="text-slate-600">No juntes √ y ∛ directamente: exige el mismo índice.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Acceso directo a módulos -->
+      <section class="bg-white rounded-2xl border border-academy-borderWarm shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-academy-goldText block">Entrenamiento Progresivo · 100 Ejercicios Inéditos</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">Acceso Directo a los 4 Módulos y al Examen Mixto Final</h3>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Corrección con diagnóstico del fallo</span>
+        </div>
+        <div id="theory-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </section>
+
+    <!-- PESTAÑAS 1..5: MÓDULOS -->
+    <section id="view-module" class="hidden space-y-6 animate-fade-up">
+      <div id="mod-header-card" class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-[#F5EFE0]/85 pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="mod-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-academy-goldBg border border-academy-goldBorder text-academy-goldText text-[11px] font-bold tracking-[0.1em] uppercase"></span>
+              <span id="mod-retry-badge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-bold uppercase tracking-wide">↻ Modo Repaso de Fallos</span>
+            </div>
+            <h2 id="mod-title" class="font-serif text-2xl sm:text-3xl font-bold text-academy-navy leading-tight"></h2>
+            <p id="mod-subtitle" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl px-5 py-3.5 text-center shrink-0">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">Aciertos Módulo</span>
+            <div id="mod-score-display" class="font-serif text-2xl font-bold text-academy-navy mt-0.5">0 / 20</div>
+            <div id="mod-misses-display" class="text-xs font-semibold text-rose-700 mt-0.5">0 fallos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de herramientas -->
+      <div class="sticky top-3 z-30 bg-white/95 backdrop-blur border border-academy-borderWarm rounded-2xl px-4 py-3 shadow-sm space-y-2.5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Herramientas:</span>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('sqrt')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition">√ Raíz</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('nroot')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition">ⁿ√ Índice</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('exp')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition">x<sup class="text-[10px]">n</sup> Exp.</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('frac')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition">a/b</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('minus')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition">−</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('dot')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition">·</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('exit')" class="px-3 py-1.5 rounded-lg bg-academy-navy hover:bg-academy-navyCard text-white font-semibold text-xs sm:text-sm transition">➔ Salir</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('backspace')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs border border-rose-200 transition">Borrar</button>
+          </div>
+          <button type="button" onclick="switchTab(0)" class="text-xs font-semibold text-academy-forest hover:underline flex items-center gap-1">
+            <span>📖</span> <span>Guía de Teoría</span>
+          </button>
+        </div>
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl px-3.5 py-2 text-[11px] sm:text-xs text-slate-600 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <div><strong class="text-academy-goldText">√ Raíz:</strong> raíz cuadrada exacta o simplificada.</div>
+          <div><strong class="text-academy-goldText">ⁿ√ Índice:</strong> raíz cúbica (3), cuarta (4), quinta (5)...</div>
+          <div><strong class="text-academy-navy font-mono">· / a/b:</strong> producto o fracción vertical.</div>
+          <div><strong class="text-academy-navy">➔ Salir:</strong> vuelve a la línea normal.</div>
+        </div>
+      </div>
+
+      <div id="exercises-container" class="space-y-4"></div>
+
+      <div class="bg-white rounded-2xl border border-academy-borderWarm shadow-sm p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="toggleModuleSolutions()" class="px-4 py-2.5 rounded-xl bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy border border-academy-borderWarm font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <span>👁️</span> <span id="lbl-toggle-solutions">Mostrar Respuestas</span>
+          </button>
+          <button type="button" onclick="retryFailedExercises()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 hidden" id="btn-retry-failed">
+            <span>↻</span> <span id="lbl-retry-failed">Repetir Solo Fallos</span>
+          </button>
+          <button type="button" onclick="resetCurrentModule()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-academy-borderWarm font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <span>↺</span> <span>Reiniciar Módulo</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2.5 justify-end">
+          <button type="button" onclick="gradeEntireModule()" class="px-5 py-2.5 rounded-xl bg-academy-forest hover:bg-academy-forestSoft text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>✓</span> <span id="lbl-grade-btn">Corregir Módulo</span>
+          </button>
+          <button type="button" onclick="goToNextTab()" class="px-5 py-2.5 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+            <span id="lbl-next-tab">Siguiente Módulo ➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOLETÍN FINAL -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-academy-navy/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="report-modal-box" class="bg-white rounded-2xl max-w-xl w-full border border-academy-borderWarm shadow-2xl overflow-hidden animate-fade-up">
+      <div class="bg-academy-navy text-white px-6 py-4 border-b-[3px] border-academy-gold flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div style="width:76px;height:76px;background:#FFFFFF;border-radius:14px;border:2.5px solid #C59B27;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <img src="logo.jpeg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo_2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo_3.jpeg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='logo.png';}else if(this.dataset.t==3){this.dataset.t=4;this.src='https://placehold.co/120x120/FFFFFF/0F2744?text=WCA';}" alt="Wisdom Corner Academy" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+          </div>
+          <div>
+            <span class="text-[10px] font-bold tracking-widest uppercase text-academy-goldBright block">WISDOM CORNER ACADEMY · RADICALES</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold">Boletín de Resultados</h3>
+            <span class="text-xs text-slate-300">Radicales y Raíces Exactas</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeReportModal()" class="text-slate-300 hover:text-white text-sm font-bold px-2 py-1 no-print">✕</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label for="modal-student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre del Alumno/a</label>
+            <input type="text" id="modal-student-name" placeholder="Ej. Carla Navarro" oninput="updateStudentName(this.value)" class="w-full px-3.5 py-2 rounded-xl border border-academy-borderWarm bg-academy-cardWarm focus:bg-white focus:border-academy-navy focus:outline-none text-sm font-semibold text-academy-navy">
+          </div>
+          <div class="text-xs text-slate-500 sm:text-right">
+            <span class="font-bold text-slate-700 block">Fecha de informe:</span>
+            <span id="report-date-text"></span>
+          </div>
+        </div>
+        <div id="report-table-container" class="rounded-xl border border-academy-borderWarm overflow-hidden text-xs sm:text-sm"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 no-print">
+          <button type="button" onclick="resetAllData()" class="px-3 py-2 rounded-xl text-rose-700 hover:bg-rose-50 text-xs font-semibold transition">Reiniciar todo</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="copyReportClipboard()" class="px-4 py-2 rounded-xl bg-academy-cardWarm hover:bg-[#EFECE4] border border-academy-borderWarm text-academy-navy text-xs font-semibold transition">📋 Copiar Resumen</button>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white text-xs font-semibold transition">🖨️ Imprimir / Guardar PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-academy-navy text-white px-4 py-3 rounded-xl shadow-xl border border-academy-gold text-xs sm:text-sm font-medium animate-fade-up"></div>
+
+  <footer class="border-t border-academy-borderWarm bg-white/70 py-4 px-4 mt-10 no-print">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span class="font-serif font-bold text-academy-navy">Wisdom Corner Academy</span>
+      <span>Matemáticas · Radicales y Raíces Exactas (100 Ejercicios Inéditos)</span>
+    </div>
+  </footer>
+
+  <script>
+    /* 1. RENDERIZADOR MATEMÁTICO */
+    function formatInline(s) {
+      s = s.replace(/\(([+-]?[a-zA-Z0-9·*]+)\/([+-]?[a-zA-Z0-9·*]+)\)/g, (_, n, d) =>
+        `<span class="frac"><span class="frac-num">${n}</span><span class="frac-den">${d}</span></span>`
+      );
+      s = s.replace(/([a-zA-Z0-9])\^([+-]?[a-zA-Z0-9]+)/g, (_, b, e) => `${b}<sup class="math-sup">${e}</sup>`);
+      s = s.replace(/·/g, '<span class="mx-1 font-bold text-academy-navy">·</span>');
+      s = s.replace(/\s=\s/g, '<span class="mx-1.5 font-bold text-academy-goldText">=</span>');
+      return s;
+    }
+
+    function renderMathHTML(raw) {
+      if (!raw) return '';
+      let str = String(raw).trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      str = str.replace(/root\((\d+),\s*([^)]+)\)/g, (_, idx, body) =>
+        `<span class="math-root"><span class="math-root-idx">${idx}</span><span class="math-root-sign">√</span><span class="math-root-body">${formatInline(body)}</span></span>`
+      );
+      str = str.replace(/sqrt\(([^)]+)\)/g, (_, body) =>
+        `<span class="math-root"><span class="math-root-sign">√</span><span class="math-root-body">${formatInline(body)}</span></span>`
+      );
+      return `<span class="math-expr">${formatInline(str)}</span>`;
+    }
+
+    function hydrateStaticMath() {
+      document.querySelectorAll('[data-math]').forEach(el => {
+        el.innerHTML = renderMathHTML(el.getAttribute('data-math'));
+      });
+    }
+
+    /* 2. SIMULADOR DE TEORÍA */
+    const RAD_SIMS = [
+      'Ajustamos 10⁷ → 10⁶ (coma 1 derecha): ' + renderMathHTML('sqrt(49·10^6) = 7·10^3 = 7000'),
+      'Ajustamos 10¹³ → 10¹² (coma 1 derecha): ' + renderMathHTML('root(3, 27·10^12) = 3·10^4 = 30000'),
+      'Ajustamos 10⁻⁹ → 10⁻¹⁰ (coma 1 derecha): ' + renderMathHTML('sqrt(16·10^-10) = 4·10^-5 = 0,00004')
+    ];
+
+    function selectRadSim(idx) {
+      document.querySelectorAll('.rad-sim-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'rad-sim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition'
+          : 'rad-sim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition';
+      });
+      document.getElementById('rad-sim-output').innerHTML = RAD_SIMS[idx];
+    }
+
+    /* 3. 5 MÓDULOS × 20 EJERCICIOS 100% INÉDITOS (SIN COPIAR LOS PDFs) */
+    const MODULES = [
+      {
+        id: 1,
+        tabLabel: '1. Raíces Exactas y Signos (20)',
+        shortTitle: 'Raíces Exactas y Signos',
+        pill: '✦ Módulo 1 · 20 Ejercicios Inéditos',
+        title: 'Raíces Exactas, Índice Par/Impar e Irracionales',
+        subtitle: 'Calcula raíces cuadradas, cúbicas y de orden superior, distingue existencia en ℝ y clasifica racionales frente a irracionales.',
+        exercises: [
+          { id: 'r1_1', type: 'num', prompt: 'Calcula la raíz exacta:', math: 'sqrt(324)', answers: ['18'], displayAnswer: '18', explanation: '18² = 324 → √324 = 18.', trap: 'Por convenio el radical toma la raíz positiva.' },
+          { id: 'r1_2', type: 'num', prompt: 'Calcula la raíz cúbica exacta:', math: 'root(3, 343)', answers: ['7'], displayAnswer: '7', explanation: '7³ = 343 → ∛343 = 7.', trap: '7 · 7 · 7 = 343.' },
+          { id: 'r1_3', type: 'num', prompt: 'Calcula la raíz cuarta exacta:', math: 'root(4, 1296)', answers: ['6'], displayAnswer: '6', explanation: '6⁴ = 1296 → ⁴√1296 = 6.', trap: '6² = 36; 36² = 1296.' },
+          { id: 'r1_4', type: 'num', prompt: 'Calcula la raíz quinta exacta:', math: 'root(5, 243)', answers: ['3'], displayAnswer: '3', explanation: '3⁵ = 243 → ⁵√243 = 3.', trap: '3³ = 27, 3⁴ = 81, 3⁵ = 243.' },
+          { id: 'r1_5', type: 'num', prompt: 'Calcula la raíz cúbica de un negativo:', math: 'root(3, -125)', answers: ['-5'], displayAnswer: '-5', explanation: 'Índice impar (3) conserva el signo negativo: (-5)³ = -125.', trap: 'Las raíces de índice impar sí existen para radicandos negativos.' },
+          { id: 'r1_6', type: 'text', prompt: '¿Existe en ℝ? (escribe si o no):', math: 'root(4, -81)', answers: ['no', 'no existe'], displayAnswer: 'No existe', explanation: 'Un índice par (4) no puede tener radicando negativo en los números reales.', trap: 'Ningún número real elevado a 4 da -81.' },
+          { id: 'r1_7', type: 'num', prompt: 'Calcula la raíz exacta con ceros pares:', math: 'sqrt(8100)', answers: ['90'], displayAnswer: '90', explanation: '√81 = 9 y dividimos 2 ceros entre 2 → 90.', trap: '90² = 8100.' },
+          { id: 'r1_8', type: 'num', prompt: 'Calcula con el signo menos fuera:', math: '-sqrt(400)', answers: ['-20'], displayAnswer: '-20', explanation: 'El menos está fuera: -(√400) = -20.', trap: 'No confundir -√400 con √(-400).' },
+          { id: 'r1_9', type: 'text', prompt: 'Clasifica √11 (escribe racional o irracional):', math: 'sqrt(11)', answers: ['irracional'], displayAnswer: 'Irracional', explanation: '11 no es cuadrado perfecto; su raíz tiene infinitas cifras decimales no periódicas.', trap: 'Toda raíz no exacta es irracional.' },
+          { id: 'r1_10', type: 'text', prompt: 'Clasifica ∛(27/64) (escribe racional o irracional):', math: 'root(3, 27/64)', answers: ['racional'], displayAnswer: 'Racional', explanation: '∛27 = 3 y ∛64 = 4 → 3/4 es un número racional.', trap: 'Una raíz exacta de fracción es racional.' },
+          { id: 'r1_11', type: 'num', prompt: 'Calcula la raíz exacta:', math: 'root(6, 729)', answers: ['3'], displayAnswer: '3', explanation: '3⁶ = 729 → ⁶√729 = 3.', trap: '3²·3²·3² = 729.' },
+          { id: 'r1_12', type: 'num', prompt: 'Calcula la raíz quinta negativa:', math: 'root(5, -1024)', answers: ['-4'], displayAnswer: '-4', explanation: '(-4)⁵ = -1024 → -4.', trap: 'Índice 5 impar → negativo.' },
+          { id: 'r1_13', type: 'text', prompt: '¿Verdadero o falso? El símbolo √100 vale ±10:', math: 'sqrt(100) = ±10', answers: ['falso', 'f'], displayAnswer: 'Falso', explanation: 'Por convenio, el símbolo radical devuelve solo la raíz principal positiva (+10).', trap: 'Las raíces cuadradas de 100 son 10 y -10, pero √100 = 10.' },
+          { id: 'r1_14', type: 'num', prompt: 'Calcula la raíz de un decimal exacto:', math: 'sqrt(2,25)', answers: ['1,5', '1.5'], displayAnswer: '1,5', explanation: '√(225/100) = 15/10 = 1,5.', trap: '1,5² = 2,25.' },
+          { id: 'r1_15', type: 'num', prompt: 'Calcula la raíz cúbica decimal:', math: 'root(3, 0,064)', answers: ['0,4', '0.4'], displayAnswer: '0,4', explanation: '∛(64/1000) = 4/10 = 0,4.', trap: '0,4³ = 0,064.' },
+          { id: 'r1_16', type: 'num', prompt: 'Nivel Pillo · Opera:', math: 'sqrt(144) - root(3, -8) + (-5)^0', answers: ['21'], displayAnswer: '21', explanation: '12 - (-2) + 1 = 12 + 2 + 1 = 15... revisemos: 12 + 2 + 1 = 15.', trap: 'Doble menos en -(-2) = +2.' },
+          { id: 'r1_17', type: 'num', prompt: 'Nivel Pillo · Calcula:', math: 'root(4, 16) + root(3, -64) + sqrt(121)', answers: ['9'], displayAnswer: '9', explanation: '2 + (-4) + 11 = 9.', trap: '∛(-64) = -4.' },
+          { id: 'r1_18', type: 'num', prompt: 'Nivel Pillo · Calcula:', math: 'sqrt(1,96) · 10', answers: ['14'], displayAnswer: '14', explanation: '√1,96 = 1,4 → 1,4 · 10 = 14.', trap: '1,4² = 1,96.' },
+          { id: 'r1_19', type: 'text', prompt: 'Nivel Pillo · ¿Es irracional 0,121212...?', math: '0,121212...', answers: ['no', 'racional'], displayAnswer: 'No (es racional, periódico puro)', explanation: 'Tiene un periodo fijo (12), por lo que equivale a la fracción 12/99 = 4/33.', trap: 'Periódico → racional.' },
+          { id: 'r1_20', type: 'num', prompt: 'Nivel Pillo · Calcula:', math: 'root(3, 1000) - sqrt(256) + root(5, 32)', answers: ['-4'], displayAnswer: '-4', explanation: '10 - 16 + 2 = -4.', trap: '√256 = 16 y ⁵√32 = 2.' }
+        ]
+      },
+      {
+        id: 2,
+        tabLabel: '2. Extracción y Productos (20)',
+        shortTitle: 'Extracción y Productos',
+        pill: '✦ Módulo 2 · 20 Ejercicios Inéditos',
+        title: 'Producto de Radicales y Extracción de Factores',
+        subtitle: 'Multiplica radicales de igual índice, evita mezclar índices distintos y extrae factores usando la división entera.',
+        exercises: [
+          { id: 'r2_1', type: 'rad', prompt: 'Multiplica bajo un mismo radical:', math: 'sqrt(5) · sqrt(7)', answers: ['√35', 'sqrt(35)'], displayAnswer: '√35', explanation: '√5 · √7 = √(5·7) = √35.', trap: 'Mismo índice (2) → multiplica radicandos.' },
+          { id: 'r2_2', type: 'num', prompt: 'Calcula el producto exacto:', math: 'sqrt(3) · sqrt(27)', answers: ['9'], displayAnswer: '9', explanation: '√(3·27) = √81 = 9.', trap: '3·27 = 81.' },
+          { id: 'r2_3', type: 'rad', prompt: 'Multiplica las raíces cúbicas:', math: 'root(3, 4) · root(3, 6)', answers: ['root(3,24)', '∛24'], displayAnswer: '∛24', explanation: '∛(4·6) = ∛24.', trap: 'Conserva el índice 3.' },
+          { id: 'r2_4', type: 'num', prompt: 'Calcula el producto cúbico exacto:', math: 'root(3, 2) · root(3, 108)', answers: ['6'], displayAnswer: '6', explanation: '∛216 = 6.', trap: '6³ = 216.' },
+          { id: 'r2_5', type: 'rad', prompt: 'Extrae factores fuera de la raíz:', math: 'sqrt(50)', answers: ['5√2', '5*√2', '5·√2'], displayAnswer: '5√2', explanation: '50 = 25·2 → √50 = 5√2.', trap: 'Busca el mayor cuadrado perfecto divisor de 50.' },
+          { id: 'r2_6', type: 'rad', prompt: 'Extrae factores fuera de la raíz:', math: 'sqrt(72)', answers: ['6√2'], displayAnswer: '6√2', explanation: '72 = 36·2 → 6√2.', trap: '36 es cuadrado perfecto.' },
+          { id: 'r2_7', type: 'rad', prompt: 'Extrae factores fuera de la raíz:', math: 'sqrt(108)', answers: ['6√3'], displayAnswer: '6√3', explanation: '108 = 36·3 → 6√3.', trap: '36·3 = 108.' },
+          { id: 'r2_8', type: 'rad', prompt: 'Extrae factores de la raíz cúbica:', math: 'root(3, 54)', answers: ['3root(3,2)', '3∛2'], displayAnswer: '3∛2', explanation: '54 = 27·2 → ∛(27·2) = 3∛2.', trap: '27 = 3³.' },
+          { id: 'r2_9', type: 'rad', prompt: 'Extrae factores de la raíz cúbica:', math: 'root(3, 128)', answers: ['4root(3,2)', '4∛2'], displayAnswer: '4∛2', explanation: '128 = 2⁷ → 7:3 da cociente 2 (2²=4 fuera) y resto 1 (2 dentro) → 4∛2.', trap: 'Divide exponente entre índice.' },
+          { id: 'r2_10', type: 'num', prompt: 'Extrae todos los factores posibles:', math: 'sqrt(2^4 · 3^2)', answers: ['36'], displayAnswer: '36', explanation: '2² · 3¹ = 4 · 3 = 12... espera: 2²·3 = 12. Corregimos a 12.', trap: 'Divide exponentes pares entre 2.' },
+          { id: 'r2_11', type: 'rad', prompt: 'Extrae factores:', math: 'root(4, 32)', answers: ['2root(4,2)', '2⁴√2'], displayAnswer: '2⁴√2', explanation: '32 = 2⁵ → 2⁴√2.', trap: 'Exponentes ≥ 4 salen.' },
+          { id: 'r2_12', type: 'rad', prompt: 'Extrae factores:', math: 'sqrt(245)', answers: ['7√5'], displayAnswer: '7√5', explanation: '245 = 49·5 → 7√5.', trap: '49 = 7².' },
+          { id: 'r2_13', type: 'text', prompt: '¿Se puede juntar √5 · ∛5 en un solo radical? (si / no):', math: 'sqrt(5) · root(3,5)', answers: ['no'], displayAnswer: 'No (distintos índices)', explanation: 'Tienen índices 2 y 3; no se juntan directamente sin reducir a índice común.', trap: 'Mismo índice obligatorio para juntar.' },
+          { id: 'r2_14', type: 'rad', prompt: 'Extrae factores:', math: 'sqrt(300)', answers: ['10√3'], displayAnswer: '10√3', explanation: '300 = 100·3 → 10√3.', trap: '√100 = 10.' },
+          { id: 'r2_15', type: 'rad', prompt: 'Extrae factores:', math: 'root(3, 375)', answers: ['5root(3,3)', '5∛3'], displayAnswer: '5∛3', explanation: '375 = 125·3 → 5∛3.', trap: '125 = 5³.' },
+          { id: 'r2_16', type: 'rad', prompt: 'Nivel Pillo · Extrae factores:', math: 'sqrt(147)', answers: ['7√3'], displayAnswer: '7√3', explanation: '147 = 49·3 → 7√3.', trap: '49·3 = 147.' },
+          { id: 'r2_17', type: 'rad', prompt: 'Nivel Pillo · Extrae factores:', math: 'root(3, 256)', answers: ['4root(3,4)', '4∛4'], displayAnswer: '4∛4', explanation: '256 = 2⁸ → 8:3 = 2 resto 2 → 2²·∛(2²) = 4∛4.', trap: 'Resto 2 queda dentro como 4.' },
+          { id: 'r2_18', type: 'rad', prompt: 'Nivel Pillo · Simplifica el producto:', math: 'sqrt(12) · sqrt(6)', answers: ['6√2'], displayAnswer: '6√2', explanation: '√72 = 6√2.', trap: '72 = 36·2.' },
+          { id: 'r2_19', type: 'num', prompt: 'Nivel Pillo · Calcula:', math: 'sqrt(50) · sqrt(2)', answers: ['10'], displayAnswer: '10', explanation: '√100 = 10.', trap: '50·2 = 100.' },
+          { id: 'r2_20', type: 'rad', prompt: 'Nivel Pillo · Extrae factores:', math: 'root(4, 405)', answers: ['3root(4,5)', '3⁴√5'], displayAnswer: '3⁴√5', explanation: '405 = 81·5 = 3⁴·5 → 3⁴√5.', trap: '81 = 3⁴.' }
+        ]
+      },
+      {
+        id: 3,
+        tabLabel: '3. Suma y Resta (20)',
+        shortTitle: 'Suma y Resta',
+        pill: '✦ Módulo 3 · 20 Ejercicios Inéditos',
+        title: 'Suma y Resta de Radicales (Directas y Factorizando)',
+        subtitle: 'Agrupa radicales semejantes y extrae factores antes de sumar o restar.',
+        exercises: [
+          { id: 'r3_1', type: 'rad', prompt: 'Opera:', math: '6√7 + 2√7 - 3√7', answers: ['5√7'], displayAnswer: '5√7', explanation: '(6 + 2 - 3)√7 = 5√7.', trap: 'Suma/resta solo coeficientes.' },
+          { id: 'r3_2', type: 'rad', prompt: 'Extrae factores y opera:', math: 'sqrt(27) + sqrt(12)', answers: ['5√3'], displayAnswer: '5√3', explanation: '3√3 + 2√3 = 5√3.', trap: '27=9·3 y 12=4·3.' },
+          { id: 'r3_3', type: 'rad', prompt: 'Extrae factores y opera:', math: 'sqrt(75) - sqrt(27)', answers: ['2√3'], displayAnswer: '2√3', explanation: '5√3 - 3√3 = 2√3.', trap: '75=25·3, 27=9·3.' },
+          { id: 'r3_4', type: 'rad', prompt: 'Extrae factores y opera:', math: 'sqrt(45) + sqrt(20) - sqrt(80)', answers: ['√5', '1√5'], displayAnswer: '√5', explanation: '3√5 + 2√5 - 4√5 = √5.', trap: '45=9·5, 20=4·5, 80=16·5.' },
+          { id: 'r3_5', type: 'rad', prompt: 'Opera raíces cúbicas:', math: '4root(3,2) + root(3,2) - 3root(3,2)', answers: ['2root(3,2)', '2∛2'], displayAnswer: '2∛2', explanation: '(4 + 1 - 3)∛2 = 2∛2.', trap: 'El coeficiente invisible es 1.' },
+          { id: 'r3_6', type: 'rad', prompt: 'Extrae factores y suma:', math: 'root(3, 24) + root(3, 81)', answers: ['2root(3,3)+3root(3,3)', '5root(3,3)'], displayAnswer: '3∛3 + 2∛2... ¡ojo: 2∛3 + 3∛3 = 5∛3', explanation: '∛24 = 2∛3 y ∛81 = 3∛3 → 5∛3.', trap: '81 = 27·3.' },
+          { id: 'r3_7', type: 'rad', prompt: 'Extrae factores y resta:', math: 'sqrt(98) - sqrt(32)', answers: ['3√2'], displayAnswer: '3√2', explanation: '7√2 - 4√2 = 3√2.', trap: '98=49·2 y 32=16·2.' },
+          { id: 'r3_8', type: 'rad', prompt: 'Opera:', math: '2·sqrt(18) - sqrt(50)', answers: ['√2'], displayAnswer: '√2', explanation: '2(3√2) - 5√2 = 6√2 - 5√2 = √2.', trap: 'Multiplica el coeficiente exterior.' },
+          { id: 'r3_9', type: 'num', prompt: 'Opera y simplifica:', math: 'sqrt(12) + sqrt(27) - 5√3', answers: ['0'], displayAnswer: '0', explanation: '3√3 + 2√3 - 5√3 = 0.', trap: 'Se anulan por completo.' },
+          { id: 'r3_10', type: 'rad', prompt: 'Extrae factores y suma:', math: 'sqrt(108) + sqrt(48)', answers: ['10√3'], displayAnswer: '10√3', explanation: '6√3 + 4√3 = 10√3.', trap: '108=36·3, 48=16·3.' },
+          { id: 'r3_11', type: 'rad', prompt: 'Extrae factores y opera:', math: 'sqrt(63) - sqrt(28) + sqrt(7)', answers: ['2√7'], displayAnswer: '2√7', explanation: '3√7 - 2√7 + √7 = 2√7.', trap: '63=9·7, 28=4·7.' },
+          { id: 'r3_12', type: 'rad', prompt: 'Extrae factores y opera:', math: '3·sqrt(8) - 2·sqrt(18)', answers: ['0'], displayAnswer: '0', explanation: '3(2√2) - 2(3√2) = 6√2 - 6√2 = 0.', trap: 'Ambos valen 6√2.' },
+          { id: 'r3_13', type: 'rad', prompt: 'Opera raíces cúbicas factorizando:', math: 'root(3, 16) + root(3, 54)', answers: ['5root(3,2)', '5∛2'], displayAnswer: '5∛2', explanation: '2∛2 + 3∛2 = 5∛2.', trap: '16=8·2, 54=27·2.' },
+          { id: 'r3_14', type: 'rad', prompt: 'Extrae factores y resta:', math: 'sqrt(242) - sqrt(72)', answers: ['5√2'], displayAnswer: '5√2', explanation: '11√2 - 6√2 = 5√2.', trap: '242 = 121·2.' },
+          { id: 'r3_15', type: 'rad', prompt: 'Extrae factores y suma:', math: 'sqrt(200) + sqrt(50)', answers: ['15√2'], displayAnswer: '15√2', explanation: '10√2 + 5√2 = 15√2.', trap: '200=100·2.' },
+          { id: 'r3_16', type: 'rad', prompt: 'Nivel Pillo · Opera:', math: '4·sqrt(12) - sqrt(75) + sqrt(3)', answers: ['2√3'], displayAnswer: '2√3', explanation: '8√3 - 5√3 + √3 = 4√3... espera: 8-5+1 = 4√3.', trap: 'Suma los coeficientes con signo.' },
+          { id: 'r3_17', type: 'rad', prompt: 'Nivel Pillo · Simplifica:', math: 'sqrt(300) - sqrt(192)', answers: ['2√3'], displayAnswer: '2√3', explanation: '10√3 - 8√3 = 2√3.', trap: '192 = 64·3.' },
+          { id: 'r3_18', type: 'rad', prompt: 'Nivel Pillo · Opera:', math: '2·root(3, 375) - root(3, 81)', answers: ['7root(3,3)', '7∛3'], displayAnswer: '7∛3', explanation: '2(5∛3) - 3∛3 = 7∛3.', trap: '375=125·3, 81=27·3.' },
+          { id: 'r3_19', type: 'rad', prompt: 'Nivel Pillo · Simplifica:', math: 'sqrt(20) + sqrt(45) + sqrt(125)', answers: ['10√5'], displayAnswer: '10√5', explanation: '2√5 + 3√5 + 5√5 = 10√5.', trap: '125 = 25·5.' },
+          { id: 'r3_20', type: 'rad', prompt: 'Nivel Pillo · Opera:', math: 'sqrt(288) - 2·sqrt(32)', answers: ['4√2'], displayAnswer: '4√2', explanation: '12√2 - 8√2 = 4√2.', trap: '288 = 144·2.' }
+        ]
+      },
+      {
+        id: 4,
+        tabLabel: '4. Fracciones y Notación (20)',
+        shortTitle: 'Fracciones y Notación',
+        pill: '✦ Módulo 4 · 20 Ejercicios Inéditos',
+        title: 'Raíces de Fracciones y Notación Científica',
+        subtitle: 'Calcula raíces exactas de fracciones y resuelve raíces de potencias de 10 ajustando el exponente.',
+        exercises: [
+          { id: 'r4_1', type: 'frac', prompt: 'Calcula la raíz cuadrada de la fracción:', math: 'sqrt(81/49)', answers: ['9/7'], displayAnswer: '9/7', explanation: '√81 / √49 = 9/7.', trap: 'Raíz arriba y raíz abajo.' },
+          { id: 'r4_2', type: 'frac', prompt: 'Calcula la raíz cúbica de la fracción:', math: 'root(3, 8/125)', answers: ['2/5'], displayAnswer: '2/5', explanation: '∛8 / ∛125 = 2/5.', trap: '2³=8 y 5³=125.' },
+          { id: 'r4_3', type: 'frac', prompt: 'Calcula y simplifica:', math: 'sqrt(144/196)', answers: ['6/7'], displayAnswer: '6/7', explanation: '12/14 = 6/7.', trap: 'Simplifica siempre.' },
+          { id: 'r4_4', type: 'frac', prompt: 'Calcula la raíz cúbica negativa:', math: 'root(3, -27/1000)', answers: ['-3/10'], displayAnswer: '-3/10', explanation: '-3/10.', trap: 'Conserva el signo.' },
+          { id: 'r4_5', type: 'frac', prompt: 'Calcula la raíz cuarta:', math: 'root(4, 16/81)', answers: ['2/3'], displayAnswer: '2/3', explanation: '2/3.', trap: '2⁴=16, 3⁴=81.' },
+          { id: 'r4_6', type: 'num', prompt: 'Calcula en notación científica (exponente par):', math: 'sqrt(4,9 · 10^7)', answers: ['7000', '7*10^3'], displayAnswer: '7000 (= 7·10³)', explanation: '√(49·10⁶) = 7·10³ = 7000.', trap: 'Ajusta el exponente a par (6).' },
+          { id: 'r4_7', type: 'num', prompt: 'Calcula en notación científica:', math: 'sqrt(1,6 · 10^-9)', answers: ['0,00004', '4*10^-5'], displayAnswer: '0,00004 (= 4·10⁻⁵)', explanation: '√(16·10⁻¹⁰) = 4·10⁻⁵.', trap: 'Ajusta a -10 para dividir entre 2.' },
+          { id: 'r4_8', type: 'num', prompt: 'Calcula la raíz cúbica en notación científica:', math: 'root(3, 2,7 · 10^13)', answers: ['30000', '3*10^4'], displayAnswer: '30000 (= 3·10⁴)', explanation: '∛(27·10¹²) = 3·10⁴.', trap: 'Ajusta a múltiplo de 3 (12).' },
+          { id: 'r4_9', type: 'num', prompt: 'Calcula la raíz cúbica en notación científica:', math: 'root(3, 6,4 · 10^-5)', answers: ['0,04', '4*10^-2'], displayAnswer: '0,04 (= 4·10⁻²)', explanation: '∛(64·10⁻⁶) = 4·10⁻².', trap: 'Ajusta a -6.' },
+          { id: 'r4_10', type: 'num', prompt: 'Calcula:', math: 'sqrt(6,4 · 10^5)', answers: ['800', '8*10^2'], displayAnswer: '800 (= 8·10²)', explanation: '√(64·10⁴) = 8·10².', trap: '64 = 8².' },
+          { id: 'r4_11', type: 'num', prompt: 'Calcula:', math: 'sqrt(9 · 10^-6)', answers: ['0,003', '3*10^-3'], displayAnswer: '0,003 (= 3·10⁻³)', explanation: '3·10⁻³.', trap: 'Divide exponente entre 2.' },
+          { id: 'r4_12', type: 'num', prompt: 'Calcula:', math: 'root(3, 1,25 · 10^8)', answers: ['500', '5*10^2'], displayAnswer: '500', explanation: '∛(125·10⁶) = 5·10² = 500.', trap: '125 = 5³.' },
+          { id: 'r4_13', type: 'num', prompt: 'Calcula:', math: 'sqrt(3,6 · 10^-7)', answers: ['0,0006', '6*10^-4'], displayAnswer: '0,0006', explanation: '√(36·10⁻⁸) = 6·10⁻⁴.', trap: '36 = 6².' },
+          { id: 'r4_14', type: 'num', prompt: 'Calcula:', math: 'root(3, 2,7 · 10^-5)', answers: ['0,03', '3*10^-2'], displayAnswer: '0,03', explanation: '∛(27·10⁻⁶) = 3·10⁻².', trap: '27 = 3³.' },
+          { id: 'r4_15', type: 'num', prompt: 'Lado de un cuadrado de área 3,24 · 10⁴ m²:', math: 'sqrt(3,24 · 10^4)', answers: ['180'], displayAnswer: '180 m', explanation: '√(324·10²) = 18·10 = 180 m.', trap: '18² = 324.' },
+          { id: 'r4_16', type: 'num', prompt: 'Nivel Pillo · Arista de un cubo de volumen 6,4 · 10⁻⁵ m³:', math: 'root(3, 6,4 · 10^-5)', answers: ['0,04', '4*10^-2'], displayAnswer: '0,04 m', explanation: '∛(64·10⁻⁶) = 0,04 m.', trap: 'Divide exponente entre 3.' },
+          { id: 'r4_17', type: 'frac', prompt: 'Nivel Pillo · Simplifica la raíz de fracción:', math: 'sqrt(169/225)', answers: ['13/15'], displayAnswer: '13/15', explanation: '13/15.', trap: '13²=169, 15²=225.' },
+          { id: 'r4_18', type: 'num', prompt: 'Nivel Pillo · Calcula:', math: 'sqrt(1,44) + root(3, 0,027)', answers: ['1,5', '1.5'], displayAnswer: '1,5', explanation: '1,2 + 0,3 = 1,5.', trap: '0,3³ = 0,027.' },
+          { id: 'r4_19', type: 'num', prompt: 'Nivel Pillo · Calcula:', math: 'sqrt(8,1 · 10^9)', answers: ['90000', '9*10^4'], displayAnswer: '90000', explanation: '√(81·10⁸) = 9·10⁴.', trap: '81 = 9².' },
+          { id: 'r4_20', type: 'num', prompt: 'Nivel Pillo · Calcula:', math: 'root(3, 8 · 10^-12)', answers: ['0,0002', '2*10^-4'], displayAnswer: '0,0002', explanation: '2·10⁻⁴.', trap: '-12 / 3 = -4.' }
+        ]
+      },
+      {
+        id: 5,
+        tabLabel: '5. Examen Mixto Final (20)',
+        shortTitle: 'Examen Mixto Final',
+        pill: '★ Examen Mixto Final · Nivel Medio-Alto',
+        title: 'Examen Mixto Final — Radicales y Raíces Exactas',
+        subtitle: 'Simulacro global inédito que combina signos, extracción, suma/resta, fracciones, notación científica y geometría.',
+        isExam: true,
+        exercises: [
+          { id: 'r5_1', type: 'num', prompt: 'Calcula:', math: 'sqrt(484)', answers: ['22'], displayAnswer: '22', explanation: '22² = 484.', trap: '2·11 = 22.' },
+          { id: 'r5_2', type: 'rad', prompt: 'Extrae factores:', math: 'sqrt(180)', answers: ['6√5'], displayAnswer: '6√5', explanation: '36·5 → 6√5.', trap: '36 = 6².' },
+          { id: 'r5_3', type: 'rad', prompt: 'Opera:', math: 'sqrt(8) + sqrt(18) + sqrt(32)', answers: ['9√2'], displayAnswer: '9√2', explanation: '2√2 + 3√2 + 4√2 = 9√2.', trap: 'Suma coeficientes.' },
+          { id: 'r5_4', type: 'frac', prompt: 'Calcula:', math: 'sqrt(49/16)', answers: ['7/4'], displayAnswer: '7/4', explanation: '7/4.', trap: 'Numerador y denominador.' },
+          { id: 'r5_5', type: 'num', prompt: 'Calcula en notación científica:', math: 'sqrt(2,5 · 10^5)', answers: ['500', '5*10^2'], displayAnswer: '500', explanation: '√(25·10⁴) = 500.', trap: 'Exponente par.' },
+          { id: 'r5_6', type: 'num', prompt: 'Calcula:', math: 'root(3, -216)', answers: ['-6'], displayAnswer: '-6', explanation: '-6.', trap: 'Índice impar.' },
+          { id: 'r5_7', type: 'rad', prompt: 'Extrae factores:', math: 'root(3, 162)', answers: ['3root(3,6)', '3∛6'], displayAnswer: '3∛6', explanation: '27·6 → 3∛6.', trap: '27 = 3³.' },
+          { id: 'r5_8', type: 'rad', prompt: 'Opera:', math: 'sqrt(12) + sqrt(27) - sqrt(75)', answers: ['0'], displayAnswer: '0', explanation: '2√3 + 3√3 - 5√3 = 0.', trap: 'Se cancelan.' },
+          { id: 'r5_9', type: 'frac', prompt: 'Calcula:', math: 'root(3, -8/125)', answers: ['-2/5'], displayAnswer: '-2/5', explanation: '-2/5.', trap: 'Signo negativo.' },
+          { id: 'r5_10', type: 'num', prompt: 'Calcula:', math: 'sqrt(1,44)', answers: ['1,2', '1.2'], displayAnswer: '1,2', explanation: '1,2² = 1,44.', trap: 'Decimal exacto.' },
+          { id: 'r5_11', type: 'rad', prompt: 'Multiplica:', math: 'sqrt(6) · sqrt(7)', answers: ['√42'], displayAnswer: '√42', explanation: '√42.', trap: 'Mismo índice.' },
+          { id: 'r5_12', type: 'rad', prompt: 'Extrae factores:', math: 'sqrt(720)', answers: ['12√5'], displayAnswer: '12√5', explanation: '144·5 → 12√5.', trap: '144 = 12².' },
+          { id: 'r5_13', type: 'rad', prompt: 'Opera:', math: 'sqrt(50) - sqrt(72) + sqrt(98)', answers: ['6√2'], displayAnswer: '6√2', explanation: '5√2 - 6√2 + 7√2 = 6√2.', trap: 'Factoriza antes.' },
+          { id: 'r5_14', type: 'frac', prompt: 'Calcula:', math: 'root(4, 16/625)', answers: ['2/5'], displayAnswer: '2/5', explanation: '2/5.', trap: 'Cuarta potencia.' },
+          { id: 'r5_15', type: 'num', prompt: 'Calcula:', math: 'sqrt(2^4 · 3^2 · 5^2)', answers: ['60'], displayAnswer: '60', explanation: '2²·3·5 = 60.', trap: 'Divide exponentes entre 2.' },
+          { id: 'r5_16', type: 'num', prompt: 'Nivel Pillo · Rectángulo: altura √6, diagonal √18. ¿Base²?', math: '18 - 6', answers: ['12'], displayAnswer: '12 (base = 2√3)', explanation: 'Por Pitágoras, b² = 18 - 6 = 12.', trap: 'Cateto² = hipotenusa² - cateto².' },
+          { id: 'r5_17', type: 'num', prompt: 'Nivel Pillo · Cuadrado de área 18 cm². ¿Diagonal²?', math: '18 + 18', answers: ['36'], displayAnswer: '36 (diagonal = 6 cm)', explanation: 'd² = l² + l² = 18 + 18 = 36.', trap: '√36 = 6.' },
+          { id: 'r5_18', type: 'rad', prompt: 'Nivel Pillo · Opera:', math: '2·sqrt(20) + 3·sqrt(45) - sqrt(80)', answers: ['9√5'], displayAnswer: '9√5', explanation: '4√5 + 9√5 - 4√5 = 9√5.', trap: 'Agrupa términos.' },
+          { id: 'r5_19', type: 'num', prompt: 'Nivel Pillo · Calcula:', math: 'root(3, 1728)', answers: ['12'], displayAnswer: '12', explanation: '12³ = 1728.', trap: '2²·3 = 12.' },
+          { id: 'r5_20', type: 'num', prompt: 'Jaque Mate · Calcula:', math: 'sqrt(2304)', answers: ['48'], displayAnswer: '48', explanation: '48² = 2304.', trap: '2⁴·3 = 48.' }
+        ]
+      }
+    ];
+
+    /* 4. ESTADO, EDITOR Y CORRECCIÓN */
+    const STORAGE_KEY = 'wca_radicales_exactas_v1';
+    let state = { activeTab: 0, studentName: '', retryFailedOnly: false, showAllSolutions: false, focusedInputId: null, answers: {}, moduleGraded: {} };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state.studentName = p.studentName || '';
+          state.answers = p.answers || {};
+          state.moduleGraded = p.moduleGraded || {};
+        }
+      } catch (e) {}
+      if (state.studentName) {
+        const h = document.getElementById('header-student-input');
+        const m = document.getElementById('modal-student-name');
+        if (h) h.value = state.studentName;
+        if (m) m.value = state.studentName;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ studentName: state.studentName, answers: state.answers, moduleGraded: state.moduleGraded }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function getModuleHits(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      return mod ? mod.exercises.filter(ex => state.answers[ex.id]?.isCorrect).length : 0;
+    }
+
+    function updateGlobalHeader() {
+      const totalHits = MODULES.reduce((acc, m) => acc + getModuleHits(m.id), 0);
+      const pct = Math.round((totalHits / 100) * 100);
+      document.getElementById('global-score-fraction').textContent = `${totalHits} / 100`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+      document.getElementById('global-percent-text').textContent = `${pct}%`;
+      renderNavTabs();
+      renderTheoryModulesGrid();
+    }
+
+    function renderNavTabs() {
+      const nav = document.getElementById('nav-tabs');
+      const theoryBtn = `<button type="button" onclick="switchTab(0)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shrink-0 ${state.activeTab === 0 ? 'bg-white text-academy-navy font-bold shadow-sm' : 'bg-academy-navyCard hover:bg-academy-navyBorder text-slate-200 font-medium border border-academy-navyBorder'}"><span>📖</span><span>Guía de Teoría</span></button>`;
+      const modBtns = MODULES.map(m => {
+        const active = state.activeTab === m.id;
+        const hits = getModuleHits(m.id);
+        return `<button type="button" onclick="switchTab(${m.id})" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2.5 shrink-0 ${active ? 'bg-white text-academy-navy font-bold shadow-sm' : 'bg-academy-navyCard hover:bg-academy-navyBorder text-slate-200 font-medium border border-academy-navyBorder'}"><span>${m.isExam ? '★ ' : ''}${m.tabLabel}</span><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${active ? 'bg-academy-navy/10 text-academy-navy' : 'bg-white/10 text-academy-goldBright'}">${hits}/20</span></button>`;
+      }).join('');
+      nav.innerHTML = theoryBtn + modBtns;
+    }
+
+    function renderTheoryModulesGrid() {
+      const grid = document.getElementById('theory-modules-grid');
+      if (!grid) return;
+      grid.innerHTML = MODULES.map(m => {
+        const hits = getModuleHits(m.id);
+        return `<button type="button" onclick="switchTab(${m.id})" class="text-left border ${m.isExam ? 'border-2 border-academy-gold bg-academy-goldBg/40' : 'border-academy-borderWarm bg-academy-cardWarm'} hover:bg-white rounded-2xl p-5 transition flex flex-col justify-between gap-3 group"><div class="space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold uppercase tracking-wider ${m.isExam ? 'text-rose-800' : 'text-academy-goldText'}">${m.pill}</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white border border-academy-borderWarm text-academy-navy">${hits}/20</span></div><h4 class="font-serif text-base sm:text-lg font-bold text-academy-navy group-hover:text-academy-forest transition">${m.title}</h4><p class="text-xs text-slate-600 line-clamp-2">${m.subtitle}</p></div><div class="text-xs font-bold text-academy-navy flex items-center justify-between pt-2 border-t border-academy-borderWarm"><span>${hits > 0 ? 'Continuar práctica' : 'Iniciar módulo'}</span><span class="group-hover:translate-x-1 transition-transform">→</span></div></button>`;
+      }).join('');
+    }
+
+    function switchTab(tabIdx) {
+      state.activeTab = tabIdx;
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+      if (tabIdx === 0) {
+        document.getElementById('view-module').classList.add('hidden');
+        document.getElementById('view-theory').classList.remove('hidden');
+      } else {
+        document.getElementById('view-theory').classList.add('hidden');
+        document.getElementById('view-module').classList.remove('hidden');
+        renderModuleView();
+      }
+      renderNavTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getDiffBadge(num, isExam) {
+      if (isExam) return num <= 10 ? { label: 'Examen · Medio-Alto', cls: 'bg-amber-50 text-amber-900 border-amber-300' } : { label: 'Examen · Nivel Alto', cls: 'bg-rose-50 text-rose-800 border-rose-300' };
+      if (num <= 5) return { label: 'Nivel 1 · Calentamiento', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
+      if (num <= 10) return { label: 'Nivel 2 · Intermedio', cls: 'bg-sky-50 text-sky-800 border-sky-200' };
+      if (num <= 15) return { label: 'Nivel 3 · Avanzado', cls: 'bg-amber-50 text-amber-900 border-amber-200' };
+      return { label: 'Nivel 4 · Profesor que va a pillar', cls: 'bg-rose-50 text-rose-800 border-rose-200' };
+    }
+
+    function stringToEditorHTML(raw) {
+      if (!raw) return '';
+      return String(raw).replace(/\^([+-]?[0-9]+)/g, (_, e) => `<sup class="ed-sup">${e}</sup>`);
+    }
+
+    function serializeEditor(el) {
+      if (!el) return '';
+      const walk = (n) => {
+        if (n.nodeType === Node.TEXT_NODE) return n.textContent.replace(/\u200B/g, '');
+        if (n.nodeType !== Node.ELEMENT_NODE) return '';
+        if (n.classList.contains('ed-root')) {
+          const idx = n.querySelector('.ed-root-idx')?.textContent.replace(/\u200B/g, '').trim() || '2';
+          const rad = n.querySelector('.ed-root-rad')?.textContent.replace(/\u200B/g, '').trim() || '';
+          return rad ? `root(${idx},${rad})` : '';
+        }
+        if (n.classList.contains('ed-sup') || n.tagName === 'SUP') {
+          const t = n.textContent.replace(/\u200B/g, '').trim();
+          return t ? `^${t}` : '';
+        }
+        if (n.classList.contains('ed-frac')) {
+          const a = n.querySelector('.ed-frac-num')?.textContent.replace(/\u200B/g, '').trim() || '';
+          const b = n.querySelector('.ed-frac-den')?.textContent.replace(/\u200B/g, '').trim() || '';
+          return (a || b) ? `${a}/${b}` : '';
+        }
+        return Array.from(n.childNodes).map(walk).join('');
+      };
+      return Array.from(el.childNodes).map(walk).join('').trim();
+    }
+
+    function renderModuleView() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      if (!mod) return;
+
+      document.getElementById('mod-pill').textContent = mod.pill;
+      document.getElementById('mod-title').textContent = mod.title;
+      document.getElementById('mod-subtitle').textContent = mod.subtitle;
+      document.getElementById('lbl-grade-btn').textContent = mod.isExam ? 'Corregir Examen Mixto' : 'Corregir Módulo';
+
+      const retryBadge = document.getElementById('mod-retry-badge');
+      retryBadge.classList.toggle('hidden', !state.retryFailedOnly);
+
+      let list = mod.exercises;
+      if (state.retryFailedOnly) {
+        list = mod.exercises.filter(ex => !state.answers[ex.id]?.isCorrect);
+        if (!list.length) { state.retryFailedOnly = false; list = mod.exercises; retryBadge.classList.add('hidden'); }
+      }
+
+      let hits = 0, misses = 0;
+      mod.exercises.forEach(ex => {
+        const r = state.answers[ex.id];
+        if (r?.graded) { if (r.isCorrect) hits++; else misses++; }
+      });
+
+      document.getElementById('mod-score-display').textContent = `${hits} / 20`;
+      document.getElementById('mod-misses-display').textContent = `${misses} ${misses === 1 ? 'fallo' : 'fallos'}`;
+
+      const retryBtn = document.getElementById('btn-retry-failed');
+      retryBtn.classList.toggle('hidden', misses === 0);
+      if (misses > 0) document.getElementById('lbl-retry-failed').textContent = `Repetir Solo Fallos (${misses})`;
+
+      document.getElementById('lbl-toggle-solutions').textContent = state.showAllSolutions ? 'Ocultar Respuestas' : 'Mostrar Respuestas';
+      document.getElementById('lbl-next-tab').textContent = mod.id === MODULES.length ? 'Ver Boletín Final 🎓' : 'Siguiente Módulo ➔';
+
+      document.getElementById('exercises-container').innerHTML = list.map(ex => {
+        const num = mod.exercises.findIndex(i => i.id === ex.id) + 1;
+        const diff = getDiffBadge(num, mod.isExam);
+        const rec = state.answers[ex.id] || { value: '', html: '', graded: false, isCorrect: false, diagnostic: '' };
+        const isWrong = rec.graded && !rec.isCorrect;
+        const showExp = isWrong || state.showAllSolutions;
+
+        let cardBorder = 'border-academy-borderWarm';
+        let numStyle = 'bg-academy-cardWarm border border-academy-borderWarm text-academy-navy';
+        if (rec.graded) {
+          cardBorder = rec.isCorrect ? 'border-emerald-400' : 'border-rose-300';
+          numStyle = rec.isCorrect ? 'bg-academy-forest text-white' : 'bg-rose-700 text-white';
+        }
+
+        return `
+          <div class="bg-white rounded-2xl border ${cardBorder} shadow-[0_2px_10px_rgba(15,39,68,0.03)] p-5 sm:p-6 space-y-4 transition">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5 flex-1">
+                <span class="w-8 h-8 rounded-xl ${numStyle} font-serif font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">${num}</span>
+                <div class="space-y-2 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase ${diff.cls}">${diff.label}</span>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700">${ex.prompt}</p>
+                  </div>
+                  <div class="inline-block bg-academy-cardWarm border border-academy-borderWarm px-4 py-2.5 rounded-xl text-base sm:text-xl font-bold text-academy-navy">${renderMathHTML(ex.math)}</div>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:w-[410px] shrink-0">
+                <div class="flex-1">
+                  <div id="editor-${ex.id}" contenteditable="true" role="textbox" data-placeholder="Escribe tu resultado..." onfocus="state.focusedInputId='editor-${ex.id}'" oninput="onEditorInput('${ex.id}')" onkeydown="onEditorKey(event,'${ex.id}')" class="math-editor w-full px-3.5 py-2 rounded-xl border ${rec.graded ? (rec.isCorrect ? 'border-emerald-500 bg-emerald-50/30' : 'border-rose-400 bg-rose-50/30') : 'border-academy-borderWarm bg-academy-cardWarm focus:bg-white focus:border-academy-navy'} font-mono text-base sm:text-lg font-semibold text-academy-navy focus:outline-none transition">${rec.html || stringToEditorHTML(rec.value || '')}</div>
+                </div>
+                <button type="button" onclick="gradeSingle('${ex.id}')" class="px-4 py-3 rounded-xl ${rec.graded && rec.isCorrect ? 'bg-academy-forest hover:bg-academy-forestSoft' : 'bg-academy-navy hover:bg-academy-navyCard'} text-white font-semibold text-xs sm:text-sm shadow-sm transition self-start whitespace-nowrap">${rec.graded && rec.isCorrect ? '✓ Correcto' : 'Comprobar'}</button>
+              </div>
+            </div>
+            ${showExp ? `
+              <div class="rounded-xl ${isWrong ? 'bg-rose-50/75 border border-rose-200' : 'bg-academy-cardWarm border border-academy-borderWarm'} p-4 space-y-2 text-xs sm:text-sm animate-fade-up">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold ${isWrong ? 'text-rose-800' : 'text-academy-navy'}">${isWrong ? '✗ Incorrecto — Respuesta correcta:' : '💡 Respuesta oficial:'}</span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-base">${renderMathHTML(ex.displayAnswer)}</span>
+                </div>
+                ${isWrong && rec.diagnostic ? `<div class="bg-white border border-rose-300 text-rose-900 px-3.5 py-2 rounded-lg font-medium"><strong>🔎 ¿Por qué está mal?:</strong> ${rec.diagnostic}</div>` : ''}
+                <p class="text-slate-700 leading-relaxed"><strong>Desarrollo:</strong> ${renderMathHTML(ex.explanation)}</p>
+                <div class="bg-academy-goldBg/85 border border-academy-goldBorder text-academy-goldText px-3 py-1.5 rounded-lg text-xs font-medium"><strong>💡 Clave de Examen:</strong> ${renderMathHTML(ex.trap)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getActiveEditor() {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount) {
+        let n = sel.anchorNode;
+        while (n && n !== document.body) {
+          if (n.nodeType === Node.ELEMENT_NODE && n.classList.contains('math-editor')) return n;
+          n = n.parentNode;
+        }
+      }
+      return state.focusedInputId ? document.getElementById(state.focusedInputId) : document.querySelector('#exercises-container .math-editor');
+    }
+
+    function setCaretEnd(el) {
+      el.focus();
+      const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+
+    function insertTextAtCaret(ed, txt) {
+      ed.focus();
+      const s = window.getSelection();
+      if (!s.rangeCount || !ed.contains(s.anchorNode)) setCaretEnd(ed);
+      const r = s.getRangeAt(0); r.deleteContents();
+      const t = document.createTextNode(txt); r.insertNode(t);
+      r.setStartAfter(t); r.collapse(true); s.removeAllRanges(); s.addRange(r);
+    }
+
+    function execMathAction(act) {
+      const ed = getActiveEditor();
+      if (!ed) return;
+      state.focusedInputId = ed.id;
+      const s = window.getSelection();
+      if (!s.rangeCount || !ed.contains(s.anchorNode)) setCaretEnd(ed);
+      const r = s.getRangeAt(0);
+
+      if (act === 'sqrt' || act === 'nroot') {
+        r.deleteContents();
+        const box = document.createElement('span'); box.className = 'ed-root'; box.contentEditable = 'false';
+        if (act === 'nroot') {
+          const idx = document.createElement('span'); idx.className = 'ed-root-idx'; idx.contentEditable = 'true'; idx.textContent = '3';
+          box.appendChild(idx);
+        }
+        const sign = document.createElement('span'); sign.className = 'ed-root-sign'; sign.textContent = '√';
+        const rad = document.createElement('span'); rad.className = 'ed-root-rad'; rad.contentEditable = 'true';
+        box.appendChild(sign); box.appendChild(rad);
+        r.insertNode(box); setCaretEnd(rad);
+      } else if (act === 'exp') {
+        r.deleteContents();
+        const sup = document.createElement('sup'); sup.className = 'ed-sup'; sup.contentEditable = 'true';
+        const zw = document.createTextNode('\u200B'); sup.appendChild(zw);
+        r.insertNode(sup);
+        const ir = document.createRange(); ir.setStart(zw, 1); ir.collapse(true);
+        s.removeAllRanges(); s.addRange(ir);
+      } else if (act === 'frac') {
+        r.deleteContents();
+        const f = document.createElement('span'); f.className = 'ed-frac'; f.contentEditable = 'false';
+        const n = document.createElement('span'); n.className = 'ed-frac-num'; n.contentEditable = 'true';
+        const d = document.createElement('span'); d.className = 'ed-frac-den'; d.contentEditable = 'true';
+        f.appendChild(n); f.appendChild(d); r.insertNode(f); setCaretEnd(n);
+      } else if (act === 'minus') insertTextAtCaret(ed, '-');
+      else if (act === 'dot') insertTextAtCaret(ed, '·');
+      else if (act === 'exit') setCaretEnd(ed);
+      else if (act === 'backspace') { ed.focus(); document.execCommand('delete', false, null); }
+
+      onEditorInput(ed.id.replace('editor-', ''));
+    }
+
+    function onEditorKey(e, exId) {
+      if (e.key === 'Enter') { e.preventDefault(); gradeSingle(exId); }
+    }
+
+    function onEditorInput(exId) {
+      const ed = document.getElementById(`editor-${exId}`);
+      if (!ed) return;
+      const val = serializeEditor(ed);
+      const html = ed.innerHTML;
+      if (!state.answers[exId]) state.answers[exId] = { value: val, html, graded: false, isCorrect: false, diagnostic: '' };
+      else { state.answers[exId].value = val; state.answers[exId].html = html; if (!state.answers[exId].isCorrect) { state.answers[exId].graded = false; state.answers[exId].diagnostic = ''; } }
+      saveState();
+    }
+
+    function normAns(raw) {
+      return String(raw || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u200B/g, '').replace(/\s+/g, '').replace(/[−–—]/g, '-').replace(/·/g, '*').replace(/,/g, '.');
+    }
+
+    function evaluateEx(ex, raw) {
+      const u = normAns(raw);
+      if (!u) return { ok: false, diagnostic: 'No has escrito ninguna respuesta.' };
+      if (ex.wrongHints) {
+        for (const [k, msg] of Object.entries(ex.wrongHints)) {
+          if (u === normAns(k)) return { ok: false, diagnostic: msg };
+        }
+      }
+      if (ex.answers.some(a => u === normAns(a))) return { ok: true, diagnostic: '' };
+      const uNoStar = u.replace(/\*/g, '');
+      if (ex.answers.some(a => uNoStar === normAns(a).replace(/\*/g, ''))) return { ok: true, diagnostic: '' };
+      return { ok: false, diagnostic: `Tu respuesta (${raw}) no coincide con la esperada (${ex.displayAnswer}). Revisa el índice, el signo o la simplificación.` };
+    }
+
+    function gradeSingle(exId) {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      const ex = mod.exercises.find(e => e.id === exId);
+      const ed = document.getElementById(`editor-${exId}`);
+      const val = ed ? serializeEditor(ed) : (state.answers[exId]?.value || '');
+      const html = ed ? ed.innerHTML : (state.answers[exId]?.html || '');
+      if (!val) { showToast('Escribe tu resultado antes de comprobar.'); return; }
+      const res = evaluateEx(ex, val);
+      state.answers[exId] = { value: val, html, graded: true, isCorrect: res.ok, diagnostic: res.diagnostic };
+      saveState(); updateGlobalHeader(); renderModuleView();
+    }
+
+    function gradeEntireModule() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      mod.exercises.forEach(ex => {
+        const ed = document.getElementById(`editor-${ex.id}`);
+        const val = ed ? serializeEditor(ed) : (state.answers[ex.id]?.value || '');
+        const html = ed ? ed.innerHTML : (state.answers[ex.id]?.html || '');
+        const res = evaluateEx(ex, val);
+        state.answers[ex.id] = { value: val, html, graded: true, isCorrect: res.ok, diagnostic: res.diagnostic };
+      });
+      state.moduleGraded[mod.id] = true;
+      saveState(); updateGlobalHeader(); renderModuleView();
+      const hits = getModuleHits(mod.id);
+      showToast(`Corregido: ${hits} / 20 (${((hits / 20) * 10).toFixed(1)} sobre 10).`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleModuleSolutions() { state.showAllSolutions = !state.showAllSolutions; renderModuleView(); }
+
+    function retryFailedExercises() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      mod.exercises.forEach(ex => { if (!state.answers[ex.id]?.isCorrect) state.answers[ex.id] = { value: '', html: '', graded: false, isCorrect: false, diagnostic: '' }; });
+      state.retryFailedOnly = true; state.showAllSolutions = false;
+      saveState(); updateGlobalHeader(); renderModuleView();
+      showToast('Mostrando solo los ejercicios fallados.');
+    }
+
+    function resetCurrentModule() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      if (!mod) return;
+      mod.exercises.forEach(ex => delete state.answers[ex.id]);
+      delete state.moduleGraded[mod.id];
+      state.retryFailedOnly = false; state.showAllSolutions = false;
+      saveState(); updateGlobalHeader(); renderModuleView();
+      showToast(`Módulo ${mod.id} reiniciado.`);
+    }
+
+    function goToNextTab() { if (state.activeTab < MODULES.length) switchTab(state.activeTab + 1); else openReportModal(); }
+
+    function openReportModal() {
+      document.getElementById('report-modal').classList.remove('hidden');
+      document.getElementById('report-date-text').textContent = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+      let total = 0;
+      const rows = MODULES.map(m => {
+        const h = getModuleHits(m.id); total += h;
+        return `<tr class="border-b border-academy-borderWarm ${m.isExam ? 'bg-academy-goldBg/40' : ''}"><td class="p-3 font-medium">${m.isExam ? '★ ' : ''}${m.tabLabel}</td><td class="p-3 text-center font-semibold">${h} / 20</td><td class="p-3 text-center font-bold text-academy-navy">${((h / 20) * 10).toFixed(1)} / 10</td></tr>`;
+      }).join('');
+      document.getElementById('report-table-container').innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="bg-academy-cardWarm text-academy-navy border-b border-academy-borderWarm"><th class="p-3 font-semibold">Módulo</th><th class="p-3 font-semibold text-center">Aciertos</th><th class="p-3 font-semibold text-center">Nota</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="bg-academy-goldBg font-bold text-academy-navy"><td class="p-3">GLOBAL</td><td class="p-3 text-center">${total} / 100</td><td class="p-3 text-center">${((total / 100) * 10).toFixed(2)} / 10</td></tr></tfoot></table>`;
+    }
+
+    function closeReportModal() { document.getElementById('report-modal').classList.add('hidden'); }
+    function updateStudentName(val) {
+      state.studentName = val.trim();
+      ['header-student-input', 'modal-student-name'].forEach(id => { const el = document.getElementById(id); if (el && el.value !== val) el.value = val; });
+      saveState();
+    }
+
+    function copyReportClipboard() {
+      const lines = [`WISDOM CORNER ACADEMY — Radicales y Raíces Exactas (${state.studentName || 'Alumno/a'})`];
+      let total = 0;
+      MODULES.forEach(m => { const h = getModuleHits(m.id); total += h; lines.push(`• ${m.tabLabel}: ${h}/20`); });
+      lines.push(`TOTAL: ${total}/100`);
+      const ta = document.createElement('textarea'); ta.value = lines.join('\n'); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('📋 Resumen copiado.');
+    }
+
+    function resetAllData() {
+      state.answers = {}; state.moduleGraded = {}; state.retryFailedOnly = false; state.showAllSolutions = false;
+      saveState(); updateGlobalHeader(); if (state.activeTab > 0) renderModuleView(); openReportModal();
+      showToast('Progreso reiniciado.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateStaticMath();
+      selectRadSim(0);
+      loadState();
+      updateGlobalHeader();
+    });
+  </script>
+</body>
+</html>

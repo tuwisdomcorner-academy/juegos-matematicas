@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisdom Corner Academy — Potenciación: Exponente Positivo, Cero y Negativo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías editoriales de Wisdom Corner Academy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            academy: {
+              navy: '#0F2744',
+              navyCard: '#163356',
+              navyBorder: '#244772',
+              gold: '#C59B27',
+              goldBright: '#D4AF37',
+              goldBg: '#FAF3E0',
+              goldBorder: '#E6D5A7',
+              goldText: '#8C6D1F',
+              forest: '#1B4332',
+              forestSoft: '#2D6A4F',
+              cream: '#FAF8F3',
+              cardWarm: '#FAF9F5',
+              borderWarm: '#E6DFD3'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Configuración base editorial */
+    body {
+      background-color: #FAF8F3;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar elegante en las pestañas */
+    .tabs-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .tabs-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+    }
+    .tabs-scroll::-webkit-scrollbar-thumb {
+      background: rgba(197, 155, 39, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Renderizado Matemático Editorial: Fracciones Verticales y Superíndices Reales */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.14em;
+      font-variant-numeric: lining-nums;
+      line-height: 1.55;
+      vertical-align: middle;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+
+    .frac-num {
+      padding: 0 0.34em 0.14em 0.34em;
+      border-bottom: 1.8px solid currentColor;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.1em;
+    }
+
+    .frac-den {
+      padding: 0.16em 0.34em 0 0.34em;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.1em;
+    }
+
+    .math-sup {
+      font-size: 0.7em;
+      line-height: 1;
+      vertical-align: super;
+      position: relative;
+      top: -0.44em;
+      font-weight: 700;
+      margin-left: 0.04em;
+    }
+
+    .math-paren-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .math-paren {
+      font-size: 1.38em;
+      font-weight: 400;
+      line-height: 1;
+      transform: scaleY(1.18);
+      display: inline-block;
+      margin: 0 0.04em;
+    }
+
+    .math-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.4em;
+      height: 1.4em;
+      padding: 0 0.28em;
+      border: 1.8px dashed #8C6D1F;
+      background-color: #FAF3E0;
+      color: #8C6D1F;
+      border-radius: 0.35rem;
+      font-weight: 700;
+      margin: 0 0.1em;
+    }
+
+    /* Editor Matemático Visual Enriquecido (Fracciones Verticales + Superíndices Reales sin ^) */
+    .math-editor {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      cursor: text;
+      line-height: 1.6;
+      user-select: text;
+      word-break: break-word;
+    }
+
+    .math-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #94A3B8;
+      font-weight: 400;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .ed-sup {
+      display: inline-block;
+      font-size: 0.72em;
+      line-height: 1.1;
+      vertical-align: super;
+      position: relative;
+      top: -0.46em;
+      min-width: 14px;
+      padding: 0 4px;
+      margin: 0 1px;
+      border-radius: 4px;
+      background-color: rgba(197, 155, 39, 0.16);
+      border-bottom: 1.5px solid #C59B27;
+      color: #0F2744;
+      font-weight: 700;
+    }
+
+    .ed-sup:focus,
+    .ed-sup:focus-within {
+      background-color: rgba(197, 155, 39, 0.28);
+      outline: none;
+    }
+
+    .ed-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 2px 5px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+
+    .ed-frac-num,
+    .ed-frac-den {
+      display: inline-block;
+      min-width: 24px;
+      min-height: 19px;
+      padding: 1px 6px;
+      text-align: center;
+      border-radius: 4px;
+      background-color: rgba(15, 39, 68, 0.04);
+      outline: none;
+    }
+
+    .ed-frac-num {
+      border-bottom: 2px solid #0F2744;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .ed-frac-den {
+      margin-top: 2px;
+    }
+
+    .ed-frac-num:empty::before {
+      content: 'num';
+      font-size: 0.62em;
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .ed-frac-den:empty::before {
+      content: 'den';
+      font-size: 0.62em;
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .ed-frac-num:focus,
+    .ed-frac-den:focus {
+      background-color: rgba(197, 155, 39, 0.2);
+    }
+
+    /* Animaciones suaves */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    /* Estilos de impresión para el Boletín de Resultados */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      #report-modal { position: static !important; background: #FFFFFF !important; padding: 0 !important; }
+      #report-modal-box { box-shadow: none !important; border: 1px solid #CBD5E1 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================================================================= -->
+  <!-- CABECERA INSTITUCIONAL (AZUL MARINO #0F2744 + DORADO #C59B27)           -->
+  <!-- ======================================================================= -->
+  <header class="bg-academy-navy text-white border-b-[3px] border-academy-gold shadow-md no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-4 space-y-4">
+
+      <!-- Fila Superior: Logo Literal <img> + Título Playfair Display + Alumno + Boletín -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 sm:gap-4">
+          <div style="width:68px;height:68px;background:#FFFFFF;border-radius:14px;border:2.5px solid #C59B27;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,0.22);">
+            <img src="logo.jpeg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo_2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo_3.jpeg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='logo.png';}else if(this.dataset.t==3){this.dataset.t=4;this.src='https://placehold.co/120x120/FFFFFF/0F2744?text=WCA';}" alt="Wisdom Corner Academy" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-0.5">
+              <span class="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-academy-goldBright">
+                WISDOM CORNER ACADEMY · MATEMÁTICAS ESO
+              </span>
+            </div>
+            <h1 class="font-serif text-xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+              Potenciación: Exponente Positivo, Cero y Negativo
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Signos, las 5 Propiedades Fundamentales, Base 10, Letras y Factorización en Primos
+            </p>
+          </div>
+        </div>
+
+        <!-- Campo Rápido Alumno/a + Botón Boletín Final -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 bg-academy-navyCard border border-academy-navyBorder rounded-xl px-3 py-1.5">
+            <label for="header-student-input" class="text-[11px] font-bold uppercase tracking-wider text-academy-goldBright whitespace-nowrap">
+              Alumno/a:
+            </label>
+            <input type="text" id="header-student-input" placeholder="Ej. Carla Navarro" oninput="updateStudentName(this.value)" class="bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none w-32 sm:w-40 font-medium">
+          </div>
+
+          <button type="button" onclick="openReportModal()" class="px-3.5 py-2 rounded-xl bg-academy-gold hover:bg-academy-goldBright text-academy-navy font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
+            <span>🎓</span>
+            <span>Ver Boletín Final</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra Integrada de Puntuación Global y Porcentaje de Nota -->
+      <div class="bg-academy-navyCard border border-academy-navyBorder rounded-2xl px-4 py-3 flex items-center justify-between gap-4">
+        <div class="flex-1 space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="text-slate-200 font-medium">Puntuación global (4 módulos + Examen Mixto):</span>
+            <span id="global-score-fraction" class="font-bold text-academy-goldBright">0 / 100</span>
+          </div>
+          <div class="w-full h-2.5 bg-academy-navy rounded-full overflow-hidden border border-academy-navyBorder">
+            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-academy-gold to-academy-goldBright transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="border-l border-academy-navyBorder pl-4 sm:pl-6 text-center shrink-0">
+          <div id="global-percent-text" class="font-serif text-xl sm:text-2xl font-bold text-white leading-none">0%</div>
+          <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-academy-goldBright mt-1">NOTA %</div>
+        </div>
+      </div>
+
+      <!-- Fila de 6 Pestañas Siempre Visibles y Funcionales -->
+      <nav id="nav-tabs" class="tabs-scroll flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5">
+        <!-- Renderizado dinámicamente -->
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENIDO PRINCIPAL                                                     -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7">
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 0: GUÍA DE TEORÍA COMPLETA E INTERACTIVA                      -->
+    <!-- ===================================================================== -->
+    <section id="view-theory" class="space-y-6 animate-fade-up">
+
+      <!-- Tarjeta Introductoria Editorial -->
+      <div class="bg-white rounded-2xl border border-academy-borderWarm shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-9 relative overflow-hidden">
+        <div class="absolute -top-8 -right-8 w-44 h-44 rounded-full bg-[#F5EFE0]/85 pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-4 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-academy-goldBg border border-academy-goldBorder text-academy-goldText text-[11px] font-bold tracking-[0.1em] uppercase">
+            <span>✦</span> GUÍA DE ÁLGEBRA · POTENCIACIÓN COMPLETA
+          </span>
+
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-academy-navy leading-tight">
+            Potencias de <span class="italic text-academy-forest">Exponente Positivo, Cero y Negativo</span>
+          </h2>
+
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Una <strong class="text-slate-800">potencia</strong> es una forma abreviada de escribir un producto de factores iguales: el número que se repite se llama <strong class="text-slate-800">base (a)</strong> y el número de veces que se multiplica se llama <strong class="text-slate-800">exponente (n)</strong>. Repasa las cuatro secciones clave del cuaderno y los 16 ejemplos resueltos antes de iniciar los 5 bloques de entrenamiento.
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <button type="button" onclick="switchTab(1)" class="px-5 py-2.5 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+              <span>Comenzar Módulo 1 (20 ejercicios)</span>
+              <span>→</span>
+            </button>
+            <button type="button" onclick="switchTab(5)" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+              <span>★</span>
+              <span>Ir directo al Examen Mixto</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 1: POTENCIAS DE EXPONENTE ENTERO POSITIVO Y SIGNOS -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            1. Potencias de Exponente Entero Positivo y Signos
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            El exponente solo afecta a lo que tiene justo debajo: vigila siempre si el signo menos está dentro o fuera del paréntesis.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block mb-1">Definición</span>
+            <div class="text-base sm:text-lg font-bold text-academy-navy" data-math="a^n = a · a · ... · a"></div>
+            <span class="text-[11px] text-slate-500">(n veces)</span>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block mb-1">Exponente Uno</span>
+            <div class="text-base sm:text-lg font-bold text-academy-navy" data-math="a^1 = a"></div>
+            <span class="text-[11px] text-slate-500">Si no hay exponente, vale 1</span>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 text-center">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block mb-1">Potencia de Fracción</span>
+            <div class="text-base sm:text-lg font-bold text-academy-navy" data-math="(a/b)^n = a^n / b^n"></div>
+            <span class="text-[11px] text-slate-500">Eleva numerador y denominador</span>
+          </div>
+        </div>
+
+        <!-- Tabla de los 4 Casos de Signo -->
+        <div class="overflow-x-auto rounded-xl border border-academy-borderWarm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-academy-navy text-white">
+                <th class="p-3.5 font-semibold">Caso de la Base</th>
+                <th class="p-3.5 font-semibold">Signo del Resultado</th>
+                <th class="p-3.5 font-semibold">Ejemplo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-academy-borderWarm">
+              <tr class="bg-white">
+                <td class="p-3.5 font-semibold text-academy-navy">Base positiva (+)</td>
+                <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">Siempre positivo (+)</span></td>
+                <td class="p-3.5 font-medium text-slate-700" data-math="3^4 = 3 · 3 · 3 · 3 = 81"></td>
+              </tr>
+              <tr class="bg-academy-cardWarm">
+                <td class="p-3.5 font-semibold text-academy-navy">Base negativa con paréntesis, exponente par</td>
+                <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">Siempre positivo (+)</span></td>
+                <td class="p-3.5 font-medium text-slate-700" data-math="(-6)^4 = (-6)·(-6)·(-6)·(-6) = +1296"></td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3.5 font-semibold text-academy-navy">Base negativa con paréntesis, exponente impar</td>
+                <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 font-bold text-xs">Siempre negativo (−)</span></td>
+                <td class="p-3.5 font-medium text-slate-700" data-math="(-2)^3 = (-2)·(-2)·(-2) = -8"></td>
+              </tr>
+              <tr class="bg-academy-cardWarm">
+                <td class="p-3.5 font-semibold text-rose-800">Signo fuera del paréntesis (−a<sup class="text-[10px]">n</sup>)</td>
+                <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 font-bold text-xs">Siempre negativo (−)</span></td>
+                <td class="p-3.5 font-medium text-slate-700" data-math="-2^4 = -(2 · 2 · 2 · 2) = -16"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Trampa Clásica de Examen -->
+        <div class="bg-rose-50/75 border-2 border-academy-goldBorder rounded-2xl p-5 space-y-2">
+          <div class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide flex items-center gap-2">
+            <span>⚠️</span>
+            <span>¡TRAMPA CLÁSICA DE EXAMEN: <span data-math="(-a)^n"></span> NO ES LO MISMO QUE <span data-math="-a^n"></span>!</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            • <strong class="text-emerald-800" data-math="(-5)^2 = (-5) · (-5) = +25"></strong> (el signo menos está dentro del paréntesis y sí se eleva).<br>
+            • <strong class="text-rose-800" data-math="-5^2 = -(5 · 5) = -25"></strong> (el signo menos queda fuera de la potencia).
+          </p>
+        </div>
+
+        <!-- Comparador Interactivo de Paréntesis -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Comparador Interactivo de Paréntesis</span>
+              <h4 class="font-serif text-lg font-bold text-academy-navy">Pulsa cada caso para ver por qué cambian el signo y el resultado</h4>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="selectSimCase(0)" id="sim-case-0" class="sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition">(-5)² vs -5²</button>
+              <button type="button" onclick="selectSimCase(1)" id="sim-case-1" class="sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">(-1)² vs -1²</button>
+              <button type="button" onclick="selectSimCase(2)" id="sim-case-2" class="sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">(-3)⁻² vs -3⁻²</button>
+              <button type="button" onclick="selectSimCase(3)" id="sim-case-3" class="sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition">5·2⁰ vs (5·2)⁰</button>
+            </div>
+          </div>
+          <div id="sim-output" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </article>
+
+      <!-- BLOQUE 2: LAS 5 PROPIEDADES FUNDAMENTALES -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            2. Las 5 Propiedades Fundamentales de las Potencias
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Estas cinco propiedades se cumplen para cualquier exponente entero (positivos, cero o negativos). Son la herramienta clave para simplificar sin calcular números gigantes.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-academy-borderWarm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-academy-navy text-white">
+                <th class="p-3.5 font-semibold text-center w-14">N.º</th>
+                <th class="p-3.5 font-semibold">Propiedad</th>
+                <th class="p-3.5 font-semibold">Regla Verbal</th>
+                <th class="p-3.5 font-semibold">Ejemplo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-academy-borderWarm">
+              <tr class="bg-white">
+                <td class="p-3.5 font-bold text-academy-goldText text-center">①</td>
+                <td class="p-3.5 font-bold text-academy-navy" data-math="a^m · a^n = a^(m+n)"></td>
+                <td class="p-3.5 text-slate-700">Producto de igual base: se <strong>suman</strong> los exponentes.</td>
+                <td class="p-3.5 text-slate-700" data-math="a^3 · a^4 = a^(3+4) = a^7"></td>
+              </tr>
+              <tr class="bg-academy-cardWarm">
+                <td class="p-3.5 font-bold text-academy-goldText text-center">②</td>
+                <td class="p-3.5 font-bold text-academy-navy" data-math="(a · b)^n = a^n · b^n"></td>
+                <td class="p-3.5 text-slate-700">Potencia de un producto: producto de las potencias.</td>
+                <td class="p-3.5 text-slate-700" data-math="(2 · 5)^2 = 2^2 · 5^2 = 10^2 = 100"></td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3.5 font-bold text-academy-goldText text-center">③</td>
+                <td class="p-3.5 font-bold text-academy-navy" data-math="(a^m)^n = a^(m·n)"></td>
+                <td class="p-3.5 text-slate-700">Potencia de una potencia: se <strong>multiplican</strong> los exponentes.</td>
+                <td class="p-3.5 text-slate-700" data-math="(2^3)^4 = 2^(3·4) = 2^12"></td>
+              </tr>
+              <tr class="bg-academy-cardWarm">
+                <td class="p-3.5 font-bold text-academy-goldText text-center">④</td>
+                <td class="p-3.5 font-bold text-academy-navy" data-math="a^m / a^n = a^(m-n)"></td>
+                <td class="p-3.5 text-slate-700">Cociente de igual base: se <strong>restan</strong> los exponentes.</td>
+                <td class="p-3.5 text-slate-700" data-math="5^8 / 5^6 = 5^(8-6) = 5^2"></td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3.5 font-bold text-academy-goldText text-center">⑤</td>
+                <td class="p-3.5 font-bold text-academy-navy" data-math="(a/b)^n = a^n / b^n"></td>
+                <td class="p-3.5 text-slate-700">Potencia de un cociente: cociente de las potencias.</td>
+                <td class="p-3.5 text-slate-700" data-math="14^5 / 7^5 = (14/7)^5 = 2^5"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-rose-50/75 border border-rose-200 rounded-2xl p-5 space-y-1.5">
+          <div class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">
+            🚫 ¡SECRETO VITAL! NO EXISTEN PROPIEDADES PARA SUMAR O RESTAR POTENCIAS
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Las 5 propiedades sirven solo para multiplicar, dividir y elevar potencias. Nunca sumes exponentes cuando haya un signo <strong>+</strong> o <strong>−</strong>:
+            <span class="font-semibold text-rose-800 ml-1" data-math="✗ 2^3 + 2^4 = 2^7"></span> &nbsp;|&nbsp;
+            <span class="font-semibold text-emerald-800" data-math="✓ 2^3 + 2^4 = 8 + 16 = 24"></span>.
+          </p>
+        </div>
+      </article>
+
+      <!-- BLOQUE 3: EXPONENTE CERO, NEGATIVO Y BASE 10 -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            3. Potencias de Exponente Cero o Negativo y Base 10
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Al aplicar la propiedad ④ (<span data-math="a^m / a^n = a^(m-n)"></span>) cuando <span data-math="m = n"></span> o <span data-math="m < n"></span>, obtenemos las reglas del exponente cero y del exponente negativo:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-center">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Exponente Cero (a ≠ 0)</span>
+            <div class="text-lg font-bold text-academy-navy" data-math="a^0 = 1"></div>
+            <p class="text-xs text-slate-500" data-math="a^3 / a^3 = a^(3-3) = a^0 = 1"></p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-goldText block">Exponente Negativo Entero</span>
+            <div class="text-lg font-bold text-academy-navy" data-math="a^-n = 1 / a^n"></div>
+            <p class="text-xs text-slate-500" data-math="a^3 / a^5 = a^-2 = 1 / a^2"></p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-navy block">Fracción con Exp. Negativo</span>
+            <div class="text-lg font-bold text-academy-navy" data-math="(a/b)^-n = (b/a)^n = b^n / a^n"></div>
+            <p class="text-xs text-slate-500">Se invierte la fracción</p>
+          </div>
+        </div>
+
+        <div class="bg-academy-goldBg/80 border border-academy-goldBorder rounded-2xl p-5 space-y-1.5">
+          <div class="text-xs sm:text-sm font-bold uppercase tracking-wide text-academy-goldText">
+            💡 CONSEJO DE ORO: EL SIGNO DEL EXPONENTE NO CAMBIA EL SIGNO DEL NÚMERO
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Un exponente negativo solo <strong>da la vuelta a la fracción</strong> (pasa de arriba a abajo o de abajo a arriba). <strong>NO</strong> hace que el resultado sea negativo:
+            <strong class="text-emerald-800 ml-1" data-math="2^-3 = 1/2^3 = +1/8"></strong> (¡es positivo, NO es −8!) &nbsp;|&nbsp;
+            <strong class="text-emerald-800" data-math="(-2)^-2 = +1/4"></strong>.
+          </p>
+        </div>
+
+        <!-- Laboratorio Interactivo de Base 10 y Exponentes Negativos -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">Laboratorio Interactivo · Base 10 e Inversión</span>
+              <h4 class="font-serif text-lg font-bold text-academy-navy">Mueve el exponente para ver cómo se transforma 10<sup class="text-xs">n</sup></h4>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-xs font-bold text-academy-navy font-mono">n = <span id="lab-exp-lbl">-3</span></span>
+              <input type="range" id="lab-exp-slider" min="-6" max="5" step="1" value="-3" oninput="updateBase10Lab(this.value)" class="w-40 accent-academy-navy cursor-pointer">
+            </div>
+          </div>
+          <div id="lab-exp-output" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center"></div>
+        </div>
+      </article>
+
+      <!-- BLOQUE 4: ESTRATEGIA EN 3 PASOS PARA EXPRESIONES COMPUESTAS -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            4. Estrategia para Simplificar Expresiones Compuestas
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Cuando te encuentres una fracción llena de potencias con bases distintas (4, 8, 9, 25, 36...), sigue este plan en 3 pasos para no equivocarte nunca:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-forest block">1.º Invierte</span>
+            <p class="text-slate-700">Invierte las fracciones que tengan exponente negativo para eliminar los signos menos del exponente.</p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-goldText block">2.º Factoriza</span>
+            <p class="text-slate-700">Descompón las bases compuestas en primos (<span data-math="4=2^2, 8=2^3, 9=3^2, 36=2^2·3^2"></span>) y aplica ①, ② y ③.</p>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-academy-navy block">3.º Agrupa y Resta</span>
+            <p class="text-slate-700">Agrupa por bases iguales arriba y abajo aplicando la propiedad ④ (restando exponentes).</p>
+          </div>
+        </div>
+
+        <div class="bg-rose-50/75 border border-rose-200 rounded-2xl p-5 space-y-1.5">
+          <div class="text-xs sm:text-sm font-bold text-rose-900 uppercase tracking-wide">
+            ⚠️ ¡ATENCIÓN AL SIGNO CUANDO SUBES UN EXPONENTE NEGATIVO DEL DENOMINADOR!
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            En la propiedad ④, al restar un exponente negativo que está abajo, se convierte en una <strong>suma</strong>:
+            <strong class="text-emerald-800 ml-1" data-math="3^2 / 3^-5 = 3^(2 - (-5)) = 3^(2+5) = 3^7"></strong>.
+            ¡Es muy fácil equivocarse y poner <span class="text-rose-800 font-semibold" data-math="3^-3"></span> si vas con prisas!
+          </p>
+        </div>
+      </article>
+
+      <!-- BLOQUE 5: LOS 16 EJEMPLOS RESUELTOS DEL CUADERNO -->
+      <article class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-6">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">
+            5. Los 16 Ejemplos Resueltos Paso a Paso
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Repasa los 16 modelos oficiales del cuaderno antes de resolver los 5 módulos de práctica.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">1. Exponente 1:</span>
+            <div class="text-slate-700" data-math="8^1 = 8   |   (-5)^1 = -5"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">2. Base negativa entre paréntesis:</span>
+            <div class="text-slate-700" data-math="(-6)^4 = +1296 (par)   |   (-3)^3 = -27 (impar)"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">3. Potencia de una fracción:</span>
+            <div class="text-slate-700" data-math="(2/7)^3 = 2^3 / 7^3 = 8/343"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">4. Paréntesis vs. sin paréntesis:</span>
+            <div class="text-slate-700" data-math="(-1)^2 = +1   |   -1^2 = -(1 · 1) = -1"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">5. Producto de igual base (Prop. ①):</span>
+            <div class="text-slate-700" data-math="5^2 · 5^6 · 5^3 = 5^(2+6+3) = 5^11"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">6. Igual exponente en cociente (Prop. ⑤):</span>
+            <div class="text-slate-700" data-math="14^5 / 7^5 = (14/7)^5 = 2^5 = 32"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">7. Separar un exponente (Prop. ②):</span>
+            <div class="text-slate-700" data-math="2^2 · 5^3 = 2^2 · 5^2 · 5 = 10^2 · 5 = 500"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">8. Descomponer una base:</span>
+            <div class="text-slate-700" data-math="4^2 · (3/2)^4 = (2^2)^2 · 3^4/2^4 = 3^4 = 81"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">9. Exponente negativo entero:</span>
+            <div class="text-slate-700" data-math="(-2)^-1 = -1/2   |   (-2)^-2 = 1/4"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">10. Fracción con exponente negativo:</span>
+            <div class="text-slate-700" data-math="(3/5)^-3 = (5/3)^3 = 5^3 / 3^3 = 125/27"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">11. Exponente cero:</span>
+            <div class="text-slate-700" data-math="(-13/7)^0 = 1"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">12. Base 10 con decimales:</span>
+            <div class="text-slate-700" data-math="0,001 = 10^-3   |   0,0000001 = 10^-7"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">13. Fracciones con base compuesta:</span>
+            <div class="text-slate-700" data-math="(3/5)^4 · (9/5)^-3 = (3^4 · 5^3)/(5^4 · 3^6) = 1/45"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">14. Potencias con letras:</span>
+            <div class="text-slate-700" data-math="(x^-3 · x^2 · x^6) / (x^-1 · x^4)^2 = x^5 / x^6 = 1/x"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">15. Todo a primos (bases 2 y 3):</span>
+            <div class="text-slate-700" data-math="(2^-6 · 4^3 · 3^4 · 9^-2)/(2^-4 · 8 · 9 · 3^-5) = 2^1 · 3^3 = 54"></div>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl p-4 space-y-1">
+            <span class="font-bold text-academy-forest block">16. División con paréntesis:</span>
+            <div class="text-slate-700" data-math="(15^4 : 3^3) : 5^4 = (5^4 · 3) : 5^4 = 3"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CUADRÍCULA DE ACCESO DIRECTO A LOS 5 MÓDULOS -->
+      <section class="bg-white rounded-2xl border border-academy-borderWarm shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-academy-goldText block">Entrenamiento Progresivo · 100 Ejercicios</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-academy-navy">Acceso Directo a los 4 Módulos y al Examen Mixto Final</h3>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Cada fallo incluye diagnóstico exacto y paso a paso</span>
+        </div>
+
+        <div id="theory-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑAS 1..5: MÓDULOS DE EJERCICIOS (20 POR MÓDULO + EXAMEN MIXTO)   -->
+    <!-- ===================================================================== -->
+    <section id="view-module" class="hidden space-y-6 animate-fade-up">
+
+      <!-- Cabecera Editorial del Módulo Activo -->
+      <div id="mod-header-card" class="bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-[#F5EFE0]/85 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="mod-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-academy-goldBg border border-academy-goldBorder text-academy-goldText text-[11px] font-bold tracking-[0.1em] uppercase"></span>
+              <span id="mod-retry-badge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-bold uppercase tracking-wide">
+                ↻ Modo Repaso de Fallos
+              </span>
+            </div>
+
+            <h2 id="mod-title" class="font-serif text-2xl sm:text-3xl font-bold text-academy-navy leading-tight"></h2>
+            <p id="mod-subtitle" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-2xl px-5 py-3.5 text-center shrink-0">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">Aciertos Módulo</span>
+            <div id="mod-score-display" class="font-serif text-2xl font-bold text-academy-navy mt-0.5">0 / 20</div>
+            <div id="mod-misses-display" class="text-xs font-semibold text-rose-700 mt-0.5">0 fallos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Flotante de Herramientas Matemáticas Visuales + Guía Explicativa -->
+      <div class="sticky top-3 z-30 bg-white/95 backdrop-blur border border-academy-borderWarm rounded-2xl px-4 py-3 shadow-sm space-y-2.5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Herramientas:</span>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('parens')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Paréntesis">( )</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('minus')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Signo menos">−</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('exp')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition" title="Subir a exponente sin usar ^">x<sup class="text-[10px]">n</sup> Exponente</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('frac')" class="px-3 py-1.5 rounded-lg bg-academy-goldBg hover:bg-[#F3E6C3] text-academy-goldText font-semibold text-xs sm:text-sm border border-academy-goldBorder transition inline-flex items-center gap-1.5" title="Fracción vertical">
+              <span class="inline-flex flex-col items-center leading-none text-[9px] font-bold"><span class="border-b border-current px-0.5">a</span><span>b</span></span>
+              <span>Fracción</span>
+            </button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('dot')" class="px-3 py-1.5 rounded-lg bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy font-mono font-semibold text-xs sm:text-sm border border-academy-borderWarm transition" title="Multiplicar">·</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('exit')" class="px-3 py-1.5 rounded-lg bg-academy-navy hover:bg-academy-navyCard text-white font-semibold text-xs sm:text-sm transition" title="Salir del exponente o fracción">➔ Salir / Normal</button>
+            <button type="button" onmousedown="event.preventDefault(); execMathAction('backspace')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs border border-rose-200 transition">Borrar</button>
+          </div>
+
+          <button type="button" onclick="switchTab(0)" class="text-xs font-semibold text-academy-forest hover:underline flex items-center gap-1">
+            <span>📖</span> <span>Consultar Guía de Teoría</span>
+          </button>
+        </div>
+
+        <!-- Guía Rápida de qué hace cada botón -->
+        <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-xl px-3.5 py-2.5 text-[11px] sm:text-xs text-slate-600">
+          <div class="font-bold text-academy-navy uppercase tracking-wider text-[10px] mb-1.5 flex items-center gap-1.5">
+            <span>💡</span>
+            <span>Guía rápida de botones (también puedes usar las teclas ^, / o → en tu teclado):</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5">
+            <div><strong class="text-academy-navy font-mono">( ) Paréntesis:</strong> agrupa una base negativa o fracción completa antes de elevarla.</div>
+            <div><strong class="text-academy-navy font-mono">− Signo menos:</strong> escribe un signo negativo delante de la base o en el exponente.</div>
+            <div><strong class="text-academy-goldText">xⁿ Exponente:</strong> sube el cursor arriba en pequeño para escribir el exponente sin usar <code class="font-mono">^</code>.</div>
+            <div><strong class="text-academy-goldText">a/b Fracción:</strong> crea una fracción vertical (numerador arriba y denominador abajo).</div>
+            <div><strong class="text-academy-navy font-mono">· Multiplicar:</strong> separa factores cuando escribes un producto de potencias.</div>
+            <div><strong class="text-academy-navy">➔ Salir / Normal:</strong> saca el cursor del exponente o fracción para seguir escribiendo fuera.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listado de los 20 Ejercicios del Módulo Activo -->
+      <div id="exercises-container" class="space-y-4">
+        <!-- Renderizado dinámicamente -->
+      </div>
+
+      <!-- Barra de Acciones Inferior del Módulo -->
+      <div class="bg-white rounded-2xl border border-academy-borderWarm shadow-sm p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="toggleModuleSolutions()" class="px-4 py-2.5 rounded-xl bg-academy-cardWarm hover:bg-[#EFECE4] text-academy-navy border border-academy-borderWarm font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <span>👁️</span> <span id="lbl-toggle-solutions">Mostrar Respuestas</span>
+          </button>
+
+          <button type="button" onclick="retryFailedExercises()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 hidden" id="btn-retry-failed">
+            <span>↻</span> <span id="lbl-retry-failed">Repetir Solo Fallos</span>
+          </button>
+
+          <button type="button" onclick="resetCurrentModule()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-academy-borderWarm font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <span>↺</span> <span>Reiniciar Módulo</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 justify-end">
+          <button type="button" onclick="gradeEntireModule()" class="px-5 py-2.5 rounded-xl bg-academy-forest hover:bg-academy-forestSoft text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>✓</span> <span id="lbl-grade-btn">Corregir Módulo</span>
+          </button>
+
+          <button type="button" onclick="goToNextTab()" class="px-5 py-2.5 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+            <span id="lbl-next-tab">Siguiente Módulo ➔</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL DE BOLETÍN DE RESULTADOS IMPRIMIBLE (CON LOGO LITERAL <img>)      -->
+  <!-- ======================================================================= -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-academy-navy/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="report-modal-box" class="bg-white rounded-2xl max-w-xl w-full border border-academy-borderWarm shadow-2xl overflow-hidden animate-fade-up">
+      <div class="bg-academy-navy text-white px-6 py-4 border-b-[3px] border-academy-gold flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div style="width:76px;height:76px;background:#FFFFFF;border-radius:14px;border:2.5px solid #C59B27;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+            <img src="logo.jpeg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo_2.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo_3.jpeg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='logo.png';}else if(this.dataset.t==3){this.dataset.t=4;this.src='https://placehold.co/120x120/FFFFFF/0F2744?text=WCA';}" alt="Wisdom Corner Academy" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+          </div>
+          <div>
+            <span class="text-[10px] font-bold tracking-widest uppercase text-academy-goldBright block">WISDOM CORNER ACADEMY · POTENCIACIÓN</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold">Boletín de Resultados · Potenciación</h3>
+            <span class="text-xs text-slate-300">Exponente Positivo, Cero y Negativo</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeReportModal()" class="text-slate-300 hover:text-white text-sm font-bold px-2 py-1 no-print">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label for="modal-student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Nombre del Alumno/a
+            </label>
+            <input type="text" id="modal-student-name" placeholder="Ej. Carla Navarro" oninput="updateStudentName(this.value)" class="w-full px-3.5 py-2 rounded-xl border border-academy-borderWarm bg-academy-cardWarm focus:bg-white focus:border-academy-navy focus:outline-none text-sm font-semibold text-academy-navy">
+          </div>
+          <div class="text-xs text-slate-500 sm:text-right">
+            <span class="font-bold text-slate-700 block">Fecha de informe:</span>
+            <span id="report-date-text"></span>
+          </div>
+        </div>
+
+        <div id="report-table-container" class="rounded-xl border border-academy-borderWarm overflow-hidden text-xs sm:text-sm">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 no-print">
+          <button type="button" onclick="resetAllData()" class="px-3 py-2 rounded-xl text-rose-700 hover:bg-rose-50 text-xs font-semibold transition">
+            Reiniciar todo
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="copyReportClipboard()" class="px-4 py-2 rounded-xl bg-academy-cardWarm hover:bg-[#EFECE4] border border-academy-borderWarm text-academy-navy text-xs font-semibold transition">
+              📋 Copiar Resumen
+            </button>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-academy-navy hover:bg-academy-navyCard text-white text-xs font-semibold transition">
+              🖨️ Imprimir / Guardar PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO FLOTANTE SUTIL (SIN ALERT) -->
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-academy-navy text-white px-4 py-3 rounded-xl shadow-xl border border-academy-gold text-xs sm:text-sm font-medium animate-fade-up"></div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-academy-borderWarm bg-white/70 py-4 px-4 mt-10 no-print">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span class="font-serif font-bold text-academy-navy">Wisdom Corner Academy</span>
+      <span>Matemáticas · Potenciación: Exponente Positivo, Cero y Negativo</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MOTOR ALGEBRAICO, EVALUADOR SEGURO Y 5 MÓDULOS × 20 EJERCICIOS          -->
+  <!-- ======================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. RENDERIZADOR MATEMÁTICO VERTICAL (.frac Y ETIQUETAS <sup>)
+       ------------------------------------------------------------------------- */
+    function renderMathHTML(raw) {
+      if (raw === null || raw === undefined) return '';
+      let str = String(raw).trim();
+      if (!str) return '';
+
+      str = str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      str = str.replace(/☐/g, '<span class="math-box">?</span>');
+
+      const formatExp = (exp) => `<sup class="math-sup">${exp}</sup>`;
+
+      // Fracciones entre paréntesis con posible exponente: (a/b)^n -> vertical
+      str = str.replace(/\(([+-]?[a-zA-Z0-9\s·*-]+)\/([+-]?[a-zA-Z0-9\s·*-]+)\)(?:\^([+-]?[a-zA-Z0-9]+|\([^)]+\)))?/g,
+        (_, num, den, exp) => {
+          const cleanExp = exp ? exp.replace(/^\(|\)$/g, '') : '';
+          const numFmt = num.trim().replace(/\^([+-]?[a-zA-Z0-9]+)/g, (__, e) => formatExp(e));
+          const denFmt = den.trim().replace(/\^([+-]?[a-zA-Z0-9]+)/g, (__, e) => formatExp(e));
+          return `<span class="math-paren-wrap"><span class="math-paren">(</span><span class="frac"><span class="frac-num">${numFmt}</span><span class="frac-den">${denFmt}</span></span><span class="math-paren">)</span>${cleanExp ? formatExp(cleanExp) : ''}</span>`;
+        }
+      );
+
+      // Fracciones con potencias o productos: a^n/b^m -> vertical
+      str = str.replace(/(\([^)]+\)|[+-]?[a-zA-Z0-9]+(?:\^[+-]?[a-zA-Z0-9]+)?)\/(\([^)]+\)|[+-]?[a-zA-Z0-9]+(?:\^[+-]?[a-zA-Z0-9]+)?)/g,
+        (_, num, den) => {
+          const numFmt = num.replace(/^\(|\)$/g, '').replace(/\^([+-]?[a-zA-Z0-9]+)/g, (__, e) => formatExp(e));
+          const denFmt = den.replace(/^\(|\)$/g, '').replace(/\^([+-]?[a-zA-Z0-9]+)/g, (__, e) => formatExp(e));
+          return `<span class="frac"><span class="frac-num">${numFmt}</span><span class="frac-den">${denFmt}</span></span>`;
+        }
+      );
+
+      // Exponentes tras cierre de paréntesis o corchete: (...)^(...) o (...)^n
+      str = str.replace(/([\)\]])\^\(([^)]+)\)/g,
+        (_, bracket, exp) => `${bracket}${formatExp(exp)}`
+      );
+      str = str.replace(/([\)\]])\^([+-]?[a-zA-Z0-9]+)/g,
+        (_, bracket, exp) => `${bracket}${formatExp(exp)}`
+      );
+
+      // Exponentes simples con paréntesis o número/letra: a^(m+n) o a^n
+      str = str.replace(/([a-zA-Z0-9])\^\(([^)]+)\)/g,
+        (_, base, exp) => `${base}${formatExp(exp)}`
+      );
+      str = str.replace(/([a-zA-Z0-9])\^([+-]?[a-zA-Z0-9]+)/g,
+        (_, base, exp) => `${base}${formatExp(exp)}`
+      );
+
+      str = str.replace(/\s*\*\s*/g, ' · ');
+      str = str.replace(/·/g, '<span class="mx-1 font-bold text-academy-navy">·</span>');
+      str = str.replace(/\s:\s/g, '<span class="mx-1.5 font-bold text-academy-navy">:</span>');
+      str = str.replace(/\s=\s/g, '<span class="mx-1.5 font-bold text-academy-goldText">=</span>');
+
+      return `<span class="math-expr">${str}</span>`;
+    }
+
+    function hydrateStaticMath() {
+      document.querySelectorAll('[data-math]').forEach(el => {
+        el.innerHTML = renderMathHTML(el.getAttribute('data-math'));
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       2. SIMULADORES INTERACTIVOS DE LA GUÍA DE TEORÍA
+       ------------------------------------------------------------------------- */
+    const SIM_CASES = [
+      {
+        left: {
+          title: 'CON Paréntesis · Exponente PAR',
+          badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          expr: '(-5)^2',
+          steps: '(-5) · (-5) = +25',
+          note: 'El signo menos está dentro del paréntesis y se multiplica dos veces: resultado positivo.'
+        },
+        right: {
+          title: 'SIN Paréntesis · Menos fuera',
+          badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
+          expr: '-5^2',
+          steps: '-(5 · 5) = -25',
+          note: 'El 2 solo afecta al 5: el signo menos espera fuera y el resultado es negativo.'
+        }
+      },
+      {
+        left: {
+          title: 'CON Paréntesis · Exponente PAR',
+          badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          expr: '(-1)^2',
+          steps: '(-1) · (-1) = +1',
+          note: 'Dos factores negativos se cancelan y dan +1.'
+        },
+        right: {
+          title: 'SIN Paréntesis · Menos fuera',
+          badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
+          expr: '-1^2',
+          steps: '-(1 · 1) = -1',
+          note: 'Elevamos primero 1² = 1 y después ponemos el signo menos delante.'
+        }
+      },
+      {
+        left: {
+          title: 'CON Paréntesis · Exp. Negativo Par',
+          badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          expr: '(-3)^-2',
+          steps: '1 / (-3)^2 = +1/9',
+          note: 'Invertimos conservando la base (-3): (-3)² = +9 en el denominador.'
+        },
+        right: {
+          title: 'SIN Paréntesis · Menos fuera',
+          badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
+          expr: '-3^-2',
+          steps: '-(1 / 3^2) = -1/9',
+          note: 'El exponente -2 solo invierte el 3; el signo menos espera delante.'
+        }
+      },
+      {
+        left: {
+          title: 'El 0 solo eleva al 2',
+          badgeCls: 'bg-amber-50 text-amber-900 border-amber-200',
+          expr: '5 · 2^0',
+          steps: '5 · 1 = 5',
+          note: 'Por jerarquía, primero resolvemos 2⁰ = 1 y después multiplicamos por 5.'
+        },
+        right: {
+          title: 'El 0 eleva a todo el paréntesis',
+          badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          expr: '(5 · 2)^0',
+          steps: '10^0 = 1',
+          note: 'Al haber paréntesis, todo el producto (10) queda elevado a 0 y vale 1.'
+        }
+      }
+    ];
+
+    function selectSimCase(idx) {
+      document.querySelectorAll('.sim-case-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-academy-navy text-white transition'
+          : 'sim-case-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-academy-borderWarm text-slate-700 transition';
+      });
+
+      const c = SIM_CASES[idx];
+      document.getElementById('sim-output').innerHTML = [c.left, c.right].map(side => `
+        <div class="bg-white border border-academy-borderWarm rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${side.badgeCls}">${side.title}</span>
+            <span class="text-lg font-bold text-academy-navy">${renderMathHTML(side.expr)}</span>
+          </div>
+          <div class="bg-academy-cardWarm border border-academy-borderWarm rounded-lg px-3 py-2 text-sm font-bold text-academy-navy">
+            ${renderMathHTML(side.steps)}
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${side.note}</p>
+        </div>
+      `).join('');
+    }
+
+    function updateBase10Lab(raw) {
+      const n = parseInt(raw, 10);
+      document.getElementById('lab-exp-lbl').textContent = n;
+      const out = document.getElementById('lab-exp-output');
+      if (!out) return;
+
+      let fracHTML = '';
+      let decStr = '';
+      let note = '';
+
+      if (n > 0) {
+        const val = Math.pow(10, n).toLocaleString('es-ES');
+        fracHTML = renderMathHTML(`10^${n}`);
+        decStr = val;
+        note = `Un 1 seguido de <strong>${n}</strong> ${n === 1 ? 'cero' : 'ceros'}.`;
+      } else if (n === 0) {
+        fracHTML = renderMathHTML('10^0 = 1');
+        decStr = '1';
+        note = 'Cualquier base distinta de 0 elevada a 0 vale <strong>1</strong>.';
+      } else {
+        const k = Math.abs(n);
+        const den = Math.pow(10, k).toLocaleString('es-ES');
+        fracHTML = renderMathHTML(`1 / 10^${k} = 1 / ${den}`);
+        decStr = '0,' + '0'.repeat(k - 1) + '1';
+        note = `Positivo (+): pasa al denominador con <strong>${k}</strong> decimales.`;
+      }
+
+      out.innerHTML = `
+        <div class="bg-white border border-academy-borderWarm rounded-xl p-3">
+          <span class="text-[10px] font-bold uppercase text-slate-500 block">Potencia / Fracción</span>
+          <div class="text-sm sm:text-base font-bold text-academy-navy mt-1">${fracHTML}</div>
+        </div>
+        <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3">
+          <span class="text-[10px] font-bold uppercase text-emerald-800 block">Valor decimal</span>
+          <div class="font-mono text-base sm:text-lg font-bold text-emerald-900 mt-0.5">${decStr}</div>
+        </div>
+        <div class="bg-white border border-academy-borderWarm rounded-xl p-3 flex items-center justify-center">
+          <p class="text-xs text-slate-600">${note}</p>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------------------------
+       3. LOS 5 MÓDULOS × 20 EJERCICIOS = 100 EJERCICIOS VERIFICADOS
+       ------------------------------------------------------------------------- */
+    const MODULES = [
+      {
+        id: 1,
+        tabLabel: '1. Exp. Positivo y Signos (20)',
+        shortTitle: 'Exp. Positivo y Signos',
+        pill: '✦ Módulo 1 · 20 Ejercicios',
+        title: 'Potencias de Exponente Positivo y Regla de Signos',
+        subtitle: 'Domina los signos con bases enteras y fraccionarias, la diferencia entre (-a)ⁿ y -aⁿ, y las trampas de paréntesis.',
+        exercises: [
+          { id: 'm1_1', mode: 'value', prompt: 'Calcula el valor exacto:', math: '7^1', answers: ['7'], displayAnswer: '7', explanation: 'Cualquier número elevado a exponente 1 es igual a la propia base: 7^1 = 7.', trap: 'a¹ = a (nunca da 1).' },
+          { id: 'm1_2', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-9)^1', answers: ['-9'], displayAnswer: '-9', explanation: 'Un número negativo elevado a 1 conserva su valor y su signo: -9.', trap: '(-9)¹ = -9.' },
+          { id: 'm1_3', mode: 'value', prompt: 'Calcula el valor exacto:', math: '3^4', answers: ['81'], displayAnswer: '81', explanation: 'Multiplicamos la base por sí misma 4 veces: 3 · 3 · 3 · 3 = 81.', trap: 'No multipliques 3 · 4 = 12.' , wrongHints: { '12': 'Has multiplicado base por exponente (3·4=12). Debes multiplicar el 3 cuatro veces: 3·3·3·3 = 81.' } },
+          { id: 'm1_4', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-2)^3', answers: ['-8'], displayAnswer: '-8', explanation: 'Base negativa entre paréntesis y exponente impar (3) → negativo: (-2)·(-2)·(-2) = -8.', trap: 'Exponente impar mantiene el signo menos.' },
+          { id: 'm1_5', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-4)^2', answers: ['16'], displayAnswer: '16', explanation: 'Base negativa CON paréntesis y exponente par (2) → positivo: (-4)·(-4) = +16.', trap: 'El signo menos está dentro del paréntesis y también se eleva.', wrongHints: { '-16': '¡Trampa de paréntesis! En (-4)² el menos está DENTRO del paréntesis: (-4)·(-4) = +16.' } },
+          { id: 'm1_6', mode: 'value', prompt: 'Calcula el valor exacto:', math: '-4^2', answers: ['-16'], displayAnswer: '-16', explanation: '¡Sin paréntesis! El exponente 2 solo afecta al 4; el signo menos espera fuera: -(4·4) = -16.', trap: '(-4)² = +16, pero -4² = -16.', wrongHints: { '16': '¡Trampa de paréntesis! Sin paréntesis el menos NO está elevado: -(4·4) = -16.' } },
+          { id: 'm1_7', mode: 'value', prompt: 'Calcula el valor exacto:', math: '-(-3)^2', answers: ['-9'], displayAnswer: '-9', explanation: 'Primero la potencia: (-3)^2 = +9. Después el signo menos exterior: -(+9) = -9.', trap: 'No hagas «menos por menos más» antes de elevar al cuadrado.', wrongHints: { '9': 'Has cancelado los signos antes de resolver (-3)² = +9. El menos exterior deja el resultado en -9.' } },
+          { id: 'm1_8', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-1)^14', answers: ['1'], displayAnswer: '1', explanation: 'Como el exponente 14 es par, (-1)^14 = +1.', trap: '(-1) elevado a par siempre vale +1.' },
+          { id: 'm1_9', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-1)^25', answers: ['-1'], displayAnswer: '-1', explanation: 'Como el exponente 25 es impar, (-1)^25 = -1.', trap: '(-1) elevado a impar siempre vale -1.' },
+          { id: 'm1_10', mode: 'value', prompt: 'Calcula el valor exacto:', math: '-1^100', answers: ['-1'], displayAnswer: '-1', explanation: 'Sin paréntesis, el 100 solo afecta al 1: -(1^100) = -1.', trap: 'Sin paréntesis el menos queda fuera aunque el exponente sea par.' },
+          { id: 'm1_11', mode: 'value', prompt: 'Calcula la potencia de la fracción:', math: '(2/5)^3', answers: ['8/125'], displayAnswer: '8/125', explanation: 'Elevamos numerador y denominador al cubo: 2^3 / 5^3 = 8/125.', trap: 'Con paréntesis, se elevan tanto el numerador como el denominador.', wrongHints: { '8/5': 'Solo has elevado el numerador. Eleva también el 5 al cubo: 5³ = 125.', '6/15': 'Has multiplicado por 3 en lugar de elevar al cubo (2³=8, 5³=125).' } },
+          { id: 'm1_12', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-3/4)^2', answers: ['9/16'], displayAnswer: '9/16', explanation: 'Fracción negativa con paréntesis y exponente par → positiva: 3^2 / 4^2 = 9/16.', trap: 'Exponente par sobre paréntesis negativo da positivo.' },
+          { id: 'm1_13', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-2/3)^3', answers: ['-8/27'], displayAnswer: '-8/27', explanation: 'Exponente impar mantiene el signo negativo: -(2^3 / 3^3) = -8/27.', trap: '2³ = 8 y 3³ = 27 con signo menos.' },
+          { id: 'm1_14', mode: 'value', prompt: 'Calcula el valor exacto:', math: '-(5/2)^2', answers: ['-25/4'], displayAnswer: '-25/4', explanation: 'El signo menos está fuera del paréntesis: -(5^2 / 2^2) = -25/4.', trap: 'El menos exterior no se eleva al cuadrado.' },
+          { id: 'm1_15', mode: 'value', prompt: '¡Ojo al paréntesis! Calcula el valor exacto:', math: '3^2 / 5', answers: ['9/5'], displayAnswer: '9/5', explanation: 'No hay paréntesis rodeando la fracción, así que el exponente 2 solo eleva al numerador: 9/5.', trap: 'Solo se eleva el 3; el denominador 5 no cambia.', wrongHints: { '9/25': '¡No hay paréntesis! El 2 solo afecta al numerador (3² = 9), no al 5 → 9/5.' } },
+          { id: 'm1_16', mode: 'value', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: '(-5)^2 + (-5^2)', answers: ['0'], displayAnswer: '0', explanation: '(-5)^2 = +25 y (-5^2) = -25 (el 2 no envuelve al menos). Suma: 25 + (-25) = 0.', trap: 'Distingue (-5)² = +25 de (-5²) = -25.', wrongHints: { '50': 'Dentro del segundo paréntesis el menos NO está elevado: (-5²) = -25, así que 25 − 25 = 0.' } },
+          { id: 'm1_17', mode: 'value', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: '-(-2)^3 - 2^3', answers: ['0'], displayAnswer: '0', explanation: '(-2)^3 = -8, luego -(-2)^3 = +8. Restando 2^3 = 8: 8 - 8 = 0.', trap: 'Resuelve primero (-2)³ = -8 antes de aplicar el menos de fuera.' },
+          { id: 'm1_18', mode: 'value', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: '(-1)^7 - (-1)^8 - (-1^9)', answers: ['-1'], displayAnswer: '-1', explanation: '(-1)^7 = -1; (-1)^8 = +1; (-1^9) = -1. Operamos: -1 - 1 - (-1) = -1 - 1 + 1 = -1.', trap: 'Restar (-1) equivale a sumar +1.' },
+          { id: 'm1_19', mode: 'value', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: '(-3/2)^3 - (3^3 / 2)', answers: ['-135/8'], displayAnswer: '-135/8', explanation: '(-3/2)^3 = -27/8 y 3^3 / 2 = 27/2 = 108/8. Resta: -27/8 - 108/8 = -135/8.', trap: 'En 3³/2 solo se eleva el 3 (27/2), y m.c.m.(8, 2) = 8.' },
+          { id: 'm1_20', mode: 'value', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: '(-2)^4 - (-2^4) + (-1)^2027', answers: ['31'], displayAnswer: '31', explanation: '16 - (-16) + (-1) = 16 + 16 - 1 = 31.', trap: '(-2)⁴ = +16 mientras que (-2⁴) = -16; al restarlos se suman (32).' }
+        ]
+      },
+      {
+        id: 2,
+        tabLabel: '2. Las 5 Propiedades (20)',
+        shortTitle: 'Las 5 Propiedades',
+        pill: '✦ Módulo 2 · 20 Ejercicios',
+        title: 'Las 5 Propiedades Fundamentales de las Potencias',
+        subtitle: 'Reduce a una sola potencia, separa exponentes, descompón bases y evita la trampa de las sumas.',
+        exercises: [
+          { id: 'm2_1', mode: 'power', prompt: 'Reduce a una sola potencia:', math: '4^3 · 4^4 · 4', answers: ['4^8'], displayAnswer: '4^8', explanation: 'Prop. ① (misma base): el último 4 tiene exponente 1. Sumamos: 3 + 4 + 1 = 8 → 4^8.', trap: '¡Si un factor no lleva exponente escrito, su exponente es 1!', wrongHints: { '4^7': '¡Olvidaste el exponente 1 del último 4! 3 + 4 + 1 = 8 → 4⁸.' } },
+          { id: 'm2_2', mode: 'power', prompt: 'Reduce a una sola potencia:', math: '(5^6)^3', answers: ['5^18'], displayAnswer: '5^18', explanation: 'Prop. ③ (potencia de potencia): se multiplican los exponentes 6 · 3 = 18 → 5^18.', trap: 'En potencia de potencia los exponentes se multiplican, nunca se suman.', wrongHints: { '5^9': 'Has sumado 6 + 3 = 9 en lugar de multiplicar 6 · 3 = 18 → 5¹⁸.' } },
+          { id: 'm2_3', mode: 'power', prompt: 'Reduce a una sola potencia:', math: '7^9 / 7^4', answers: ['7^5'], displayAnswer: '7^5', explanation: 'Prop. ④ (cociente de igual base): se restan los exponentes 9 - 4 = 5 → 7^5.', trap: 'Misma base dividiendo → resta exponentes.' },
+          { id: 'm2_4', mode: 'power', prompt: 'Reduce a una sola potencia:', math: '18^4 / 6^4', answers: ['3^4'], displayAnswer: '3^4', explanation: 'Prop. ⑤ (mismo exponente): dividimos bases (18 : 6 = 3) y mantenemos el exponente 4 → 3^4.', trap: '18 : 6 = 3 → 3⁴.' },
+          { id: 'm2_5', mode: 'power', prompt: 'Reduce a una sola potencia:', math: '2^10 · 5^10', answers: ['10^10'], displayAnswer: '10^10', explanation: 'Prop. ② (mismo exponente): multiplicamos bases (2 · 5 = 10) y dejamos el exponente 10 → 10^10.', trap: 'NO sumes el exponente (no es 10²⁰).', wrongHints: { '10^20': 'Has sumado los exponentes al juntar las bases. Se conserva el mismo exponente → 10¹⁰.' } },
+          { id: 'm2_6', mode: 'value', prompt: 'Calcula aplicando propiedades:', math: '12^5 / (3^5 · 4^5)', answers: ['1'], displayAnswer: '1', explanation: 'Abajo: 3^5 · 4^5 = (3·4)^5 = 12^5. Luego 12^5 / 12^5 = 1^5 = 1.', trap: 'Agrupa el denominador usando la Prop. ② antes de dividir.' },
+          { id: 'm2_7', mode: 'value', prompt: 'Calcula separando un exponente:', math: '2^3 · 5^4', answers: ['5000'], displayAnswer: '5000', explanation: 'Separamos 5^4 = 5^3 · 5 → (2·5)^3 · 5 = 10^3 · 5 = 1000 · 5 = 5000.', trap: 'Separa factores para fabricar potencias de 10.' },
+          { id: 'm2_8', mode: 'value', prompt: '¡Ojo a la suma! Calcula el valor exacto:', math: '2^3 + 2^4', answers: ['24'], displayAnswer: '24', explanation: '¡NO existen propiedades para sumar potencias! Calculamos por separado: 8 + 16 = 24.', trap: 'Nunca sumes exponentes cuando haya un signo + entre potencias.', wrongHints: { '128': '¡Trampa clásica! Has sumado los exponentes (2⁷ = 128). Calcula por separado: 8 + 16 = 24.', '2^7': '¡Prohibido sumar exponentes en una suma! 2³ + 2⁴ = 8 + 16 = 24.' } },
+          { id: 'm2_9', mode: 'value', prompt: 'Simplifica y calcula:', math: '(3^4)^2 : 3^5', answers: ['27'], displayAnswer: '27', explanation: '3^8 : 3^5 = 3^(8-5) = 3^3 = 27.', trap: 'Prop. ③ y después Prop. ④.' },
+          { id: 'm2_10', mode: 'power', prompt: 'Reduce a una sola potencia:', math: '(2^3 · 2^5)^2 : 2^11', answers: ['2^5'], displayAnswer: '2^5', explanation: 'Dentro: 2^8. Elevado al cuadrado: 2^16. Dividiendo: 2^(16-11) = 2^5.', trap: 'Orden: Prop. ① → Prop. ③ → Prop. ④.' },
+          { id: 'm2_11', mode: 'value', prompt: 'Calcula usando la propiedad ⑤:', math: '20^6 / 2^6', answers: ['1000000', '10^6'], displayAnswer: '10^6 (= 1 000 000)', explanation: '(20 / 2)^6 = 10^6 = 1 000 000.', trap: 'Divide las bases (20 : 2 = 10) manteniendo el exponente 6.' },
+          { id: 'm2_12', mode: 'value', prompt: 'Calcula separando el exponente:', math: '20^6 / 2^5', answers: ['2000000', '2*10^6'], displayAnswer: '2 000 000 (= 2 · 10^6)', explanation: 'Separamos 20^6 = 20^5 · 20 → (20/2)^5 · 20 = 10^5 · 20 = 2 000 000.', trap: 'Iguala exponentes separando un factor 20.' },
+          { id: 'm2_13', mode: 'value', prompt: 'Calcula descomponiendo la base:', math: '4^2 · (3/2)^4', answers: ['81'], displayAnswer: '81', explanation: '4^2 = (2^2)^2 = 2^4. Luego: 2^4 · (3^4 / 2^4) = 3^4 = 81.', trap: 'Descompón 4 = 2² para cancelar 2⁴ arriba y abajo.' },
+          { id: 'm2_14', mode: 'value', prompt: 'Calcula usando propiedades:', math: '2^8 · (5/2)^4', answers: ['10000', '10^4'], displayAnswer: '10 000 (= 10^4)', explanation: '2^8 · (5^4 / 2^4) = 2^4 · 5^4 = (2·5)^4 = 10^4 = 10 000.', trap: 'Simplifica 2⁸ / 2⁴ = 2⁴ y júntalo con 5⁴.' },
+          { id: 'm2_15', mode: 'value', prompt: 'Calcula aplicando propiedades:', math: '(6^5 : 2^4) : 3^5', answers: ['2'], displayAnswer: '2', explanation: '6^5 = 3^5 · 2^5 → (3^5 · 2^5 : 2^4) : 3^5 = (3^5 · 2) : 3^5 = 2.', trap: 'Factoriza 6 = 2 · 3 antes de operar.' },
+          { id: 'm2_16', mode: 'power', prompt: 'Nivel Pillo · Reduce a una sola potencia:', math: '(6^2)^3 · 3^5 · (2^7 : 2^2)', answers: ['6^11'], displayAnswer: '6^11', explanation: '2^6 · 3^6 · 3^5 · 2^5 = 2^11 · 3^11 = (2·3)^11 = 6^11.', trap: 'Agrupa todos los 2 y todos los 3 para volver a juntarlos en base 6.' },
+          { id: 'm2_17', mode: 'value', prompt: 'Nivel Pillo · Simplifica y calcula el valor exacto:', math: '(2/3)^6 · (3/4)^3', answers: ['1/27'], displayAnswer: '1/27', explanation: '4^3 = (2^2)^3 = 2^6. Queda: (2^6 · 3^3) / (3^6 · 2^6) = 1 / 3^3 = 1/27.', trap: 'Descompón 4 = 2² para cancelar completamente las potencias de 2.' },
+          { id: 'm2_18', mode: 'value', prompt: 'Nivel Pillo · Calcula aplicando propiedades:', math: '(15^4 : 3^3) : 5^4', answers: ['3'], displayAnswer: '3', explanation: '15^4 = 5^4 · 3^4 → [(5^4 · 3^4) : 3^3] : 5^4 = (5^4 · 3) : 5^4 = 3.', trap: 'Factoriza 15 = 3 · 5.' },
+          { id: 'm2_19', mode: 'power', prompt: 'Nivel Pillo · Reduce a una sola potencia de base 10:', math: '(2^5)^3 · [(5^3)^4 : 2^3]', answers: ['10^12'], displayAnswer: '10^12', explanation: '2^15 · (5^12 / 2^3) = 2^(15-3) · 5^12 = 2^12 · 5^12 = 10^12.', trap: 'Al restar 2¹⁵ : 2³ = 2¹² empatan los exponentes con 5¹².' },
+          { id: 'm2_20', mode: 'value', prompt: 'Nivel Pillo · Simplifica en factores primos y calcula:', math: '(6^4 · 3^4) / 9^4', answers: ['16'], displayAnswer: '16', explanation: '(2^4 · 3^4 · 3^4) / (3^2)^4 = (2^4 · 3^8) / 3^8 = 2^4 = 16.', trap: '9⁴ = (3²)⁴ = 3⁸, cancela por completo los 3.' }
+        ]
+      },
+      {
+        id: 3,
+        tabLabel: '3. Exp. Cero, Negativo y Base 10 (20)',
+        shortTitle: 'Exp. Cero, Negativo y Base 10',
+        pill: '✦ Módulo 3 · 20 Ejercicios',
+        title: 'Exponentes Cero, Negativo y Potencias de Base 10',
+        subtitle: 'Invierte bases enteras y fraccionarias sin confundir signos, domina decimales en base 10 y combina potencias.',
+        exercises: [
+          { id: 'm3_1', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-17/9)^0', answers: ['1'], displayAnswer: '1', explanation: 'Toda base distinta de cero elevada a 0 vale siempre 1.', trap: '(-17/9)⁰ = +1, no -1 ni 0.', wrongHints: { '0': 'Todo número no nulo elevado a 0 vale 1, nunca 0.', '-1': 'El 0 afecta a todo el paréntesis, incluido el signo menos → +1.' } },
+          { id: 'm3_2', mode: 'value', prompt: 'Calcula fijándote en la jerarquía:', math: '5 · 2^0', answers: ['5'], displayAnswer: '5', explanation: 'El 0 solo afecta al 2 (2^0 = 1). Multiplicamos: 5 · 1 = 5.', trap: 'Distingue 5·2⁰ = 5 de (5·2)⁰ = 1.', wrongHints: { '1': 'El exponente 0 solo afecta al 2, no al 5: 5 · 1 = 5.' } },
+          { id: 'm3_3', mode: 'value', prompt: 'Calcula fijándote en el paréntesis:', math: '(5 · 2)^0', answers: ['1'], displayAnswer: '1', explanation: 'El paréntesis completo (10) está elevado a 0 → 10^0 = 1.', trap: 'Todo paréntesis no nulo elevado a 0 vale 1.' },
+          { id: 'm3_4', mode: 'value', prompt: 'Calcula el valor exacto (fracción irreducible):', math: '2^-3', answers: ['1/8'], displayAnswer: '1/8', explanation: 'El exponente negativo invierte la base: 1 / 2^3 = 1/8 (positivo).', trap: 'El signo menos del exponente NO hace negativo el resultado.', wrongHints: { '-8': '¡Consejo de Oro! El menos del exponente solo invierte la base: 1/2³ = +1/8 (nunca -8).', '-1/8': '¡Consejo de Oro! El signo del exponente no cambia el signo del número: +1/8.' } },
+          { id: 'm3_5', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-2)^-1', answers: ['-1/2'], displayAnswer: '-1/2', explanation: 'Invertimos la base manteniendo su signo negativo: 1 / (-2)^1 = -1/2.', trap: 'Invierte el 2 y conserva el signo menos (exponente -1 es impar).' },
+          { id: 'm3_6', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-2)^-2', answers: ['1/4'], displayAnswer: '1/4', explanation: '1 / (-2)^2 = 1 / (+4) = +1/4 (exponente par).', trap: '(-2)² = +4 en el denominador → resultado positivo +1/4.', wrongHints: { '-1/4': 'El exponente -2 es par: (-2)² = +4 en el denominador → +1/4.' } },
+          { id: 'm3_7', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-3)^-2', answers: ['1/9'], displayAnswer: '1/9', explanation: '1 / (-3)^2 = +1/9.', trap: 'Paréntesis negativo con exponente par (-2) → positivo.' },
+          { id: 'm3_8', mode: 'value', prompt: 'Calcula el valor exacto:', math: '-3^-2', answers: ['-1/9'], displayAnswer: '-1/9', explanation: '¡Sin paréntesis! El -2 solo invierte el 3; el menos espera fuera: -(1/3^2) = -1/9.', trap: '(-3)⁻² = +1/9, pero -3⁻² = -1/9.', wrongHints: { '1/9': 'Sin paréntesis el signo menos queda fuera de la potencia: -(1/9) = -1/9.' } },
+          { id: 'm3_9', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(3/5)^-3', answers: ['125/27'], displayAnswer: '125/27', explanation: 'Invertimos la fracción y el exponente pasa a positivo: (5/3)^3 = 5^3 / 3^3 = 125/27.', trap: 'No pongas signo negativo delante: solo da la vuelta a la fracción.', wrongHints: { '-125/27': 'El signo menos del exponente solo invierte la fracción: +125/27.', '27/125': 'Faltó dar la vuelta a la fracción (3/5 → 5/3) antes de elevar al cubo.' } },
+          { id: 'm3_10', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-2/3)^-4', answers: ['81/16'], displayAnswer: '81/16', explanation: 'Invertimos: (-3/2)^4 = +3^4 / 2^4 = 81/16 (exponente par → positivo).', trap: 'Exponente -4 es par → resultado positivo.' },
+          { id: 'm3_11', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-3 / -5)^-3', answers: ['125/27'], displayAnswer: '125/27', explanation: 'Primero limpiamos signos: (-3)/(-5) = +3/5. Después invertimos: (5/3)^3 = 125/27.', trap: 'Menos entre menos es más (+3/5).' },
+          { id: 'm3_12', mode: 'base10', prompt: 'Expresa como potencia de base 10:', math: '0,001', answers: ['10^-3'], displayAnswer: '10^-3', explanation: '0,001 = 1 / 1000 = 1 / 10^3 = 10^-3 (3 cifras decimales).', trap: 'Cuenta las cifras decimales detrás de la coma.' },
+          { id: 'm3_13', mode: 'base10', prompt: 'Expresa como potencia de base 10:', math: '0,00001', answers: ['10^-5'], displayAnswer: '10^-5', explanation: 'Tiene 5 cifras decimales: 1 / 10^5 = 10^-5.', trap: '5 ceros en total contando el de la parte entera → 10⁻⁵.' },
+          { id: 'm3_14', mode: 'base10', prompt: 'Expresa como potencia de base 10:', math: '0,0000001', answers: ['10^-7'], displayAnswer: '10^-7', explanation: 'Tiene 7 cifras decimales: 1 / 10^7 = 10^-7.', trap: 'Cuenta con cuidado las 7 cifras tras la coma.' },
+          { id: 'm3_15', mode: 'base10', prompt: 'Expresa como potencia de base 10:', math: '0,001^-2', answers: ['10^6'], displayAnswer: '10^6', explanation: '0,001 = 10^-3. Aplicamos Prop. ③: (10^-3)^-2 = 10^((-3)·(-2)) = 10^6.', trap: 'Menos por menos es más: (-3) · (-2) = +6.', wrongHints: { '10^-6': '¡Signos! (-3) · (-2) = +6, no -6.' } },
+          { id: 'm3_16', mode: 'base10', prompt: 'Nivel Pillo · Expresa como potencia de base 10:', math: '100 000^-3', answers: ['10^-15'], displayAnswer: '10^-15', explanation: '100 000 = 10^5 → (10^5)^-3 = 10^(5·(-3)) = 10^-15.', trap: 'Multiplica exponentes: 5 · (-3) = -15.' },
+          { id: 'm3_17', mode: 'value', prompt: 'Nivel Pillo · Calcula el valor exacto (fracción irreducible):', math: '2^-1 + 2^-2', answers: ['3/4'], displayAnswer: '3/4', explanation: '¡No sumes exponentes! Invertimos por separado: 1/2 + 1/4 = 2/4 + 1/4 = 3/4.', trap: 'En una suma nunca se aplica la Prop. ①.', wrongHints: { '1/8': 'Has sumado los exponentes (2⁻³ = 1/8). Calcula cada término: 1/2 + 1/4 = 3/4.' } },
+          { id: 'm3_18', mode: 'value', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: '(1/3)^-2 - 3^0', answers: ['8'], displayAnswer: '8', explanation: '(1/3)^-2 = 3^2 = 9, y 3^0 = 1. Resta: 9 - 1 = 8.', trap: '3⁰ = 1 (no 0).' },
+          { id: 'm3_19', mode: 'value', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: '(2^-1 · 4)^-2', answers: ['1/4'], displayAnswer: '1/4', explanation: 'Dentro: (1/2) · 4 = 2. Luego: 2^-2 = 1/4.', trap: 'Resuelve primero el interior del paréntesis.' },
+          { id: 'm3_20', mode: 'value', prompt: 'Nivel Pillo · Calcula el valor exacto:', math: '(3^-1 + 6^-1)^-1', answers: ['2'], displayAnswer: '2', explanation: 'Dentro: 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2. Invertimos: (1/2)^-1 = 2.', trap: 'Nunca repartas un exponente negativo sobre una suma.' }
+        ]
+      },
+      {
+        id: 4,
+        tabLabel: '4. Letras, Primos y Retos (20)',
+        shortTitle: 'Letras, Primos y Retos',
+        pill: '✦ Módulo 4 · 20 Ejercicios',
+        title: 'Simplificación con Letras, Primos y Ecuaciones',
+        subtitle: 'Sube exponentes negativos del denominador, deja exponentes positivos en letras, factoriza y despeja n.',
+        exercises: [
+          { id: 'm4_1', mode: 'power', prompt: 'Reduce a una sola potencia de base 3:', math: '3^2 / 3^-5', answers: ['3^7'], displayAnswer: '3^7', explanation: 'Prop. ④: al restar el exponente negativo del denominador se suma: 3^(2 - (-5)) = 3^(2+5) = 3^7.', trap: '¡Cuidado! 2 − (−5) = 7, nunca −3.', wrongHints: { '3^-3': '¡Trampa clásica! Al subir un exponente negativo del denominador se SUMA: 2 − (−5) = 7 → 3⁷.' } },
+          { id: 'm4_2', mode: 'power', prompt: 'Reduce a una sola potencia de base 5:', math: '5^-3 / 5^-8', answers: ['5^5'], displayAnswer: '5^5', explanation: '5^(-3 - (-8)) = 5^(-3 + 8) = 5^5.', trap: '−3 − (−8) = −3 + 8 = +5.' },
+          { id: 'm4_3', mode: 'posExp', prompt: 'Simplifica dejando exponente positivo:', math: 'x^4 · x^-7', answers: ['1/x^3'], displayAnswer: '1/x^3', explanation: 'x^(4 + (-7)) = x^-3. Como piden exponente positivo, invertimos: 1 / x^3.', trap: 'Un exponente negativo pasa la letra al denominador con exponente positivo.' },
+          { id: 'm4_4', mode: 'posExp', prompt: 'Simplifica dejando exponente positivo:', math: '(x^6 · x^-3) / (x^2)^4', answers: ['1/x^5'], displayAnswer: '1/x^5', explanation: 'Arriba: x^(6-3) = x^3. Abajo: x^8. Restamos: x^(3-8) = x^-5 = 1/x^5.', trap: 'Deja siempre el exponente positivo (1/x⁵).' },
+          { id: 'm4_5', mode: 'posExp', prompt: 'Simplifica dejando exponente positivo:', math: '(y^5 · y^-1 · y) / (y^2)^-2', answers: ['y^9'], displayAnswer: 'y^9', explanation: 'Arriba: y^(5-1+1) = y^5. Abajo: y^-4. Cociente: y^(5 - (-4)) = y^(5+4) = y^9.', trap: 'No olvides el exponente 1 del último y, y que 5 − (−4) = 9.' },
+          { id: 'm4_6', mode: 'posExp', prompt: 'Simplifica al máximo:', math: '(a^6 · a^3)^2 : (a^2 · a^4)^3', answers: ['1', 'a^0'], displayAnswer: '1 (= a^0)', explanation: '(a^9)^2 : (a^6)^3 = a^18 : a^18 = a^0 = 1.', trap: 'Todo número o expresión no nula dividida entre sí misma vale 1.' },
+          { id: 'm4_7', mode: 'posExp', prompt: 'Simplifica dejando exponente positivo:', math: '(x^-3 · x^2 · x^6) / (x^-1 · x^4)^2', answers: ['1/x', '1/x^1'], displayAnswer: '1/x', explanation: 'Arriba: x^(-3+2+6) = x^5. Abajo: (x^3)^2 = x^6. Cociente: x^(5-6) = x^-1 = 1/x.', trap: 'x⁻¹ equivale a 1/x.' },
+          { id: 'm4_8', mode: 'posExp', prompt: 'Simplifica dejando exponente positivo:', math: '(1/a^2)^3 : (1/a^3)^3', answers: ['a^3'], displayAnswer: 'a^3', explanation: '(1/a^6) : (1/a^9) = a^9 / a^6 = a^(9-6) = a^3.', trap: 'Dividir entre 1/a⁹ equivale a multiplicar por a⁹.' },
+          { id: 'm4_9', mode: 'value', prompt: 'Simplifica y calcula el valor exacto:', math: '(5^6 · (5^2)^-1) / (5^2)^3', answers: ['1/25'], displayAnswer: '1/25', explanation: '(5^6 · 5^-2) / 5^6 = 5^4 / 5^6 = 5^-2 = 1/25.', trap: 'Los factores 5⁶ arriba y abajo se cancelan directamente.' },
+          { id: 'm4_10', mode: 'value', prompt: 'Simplifica pasando a primos y calcula:', math: '(3/5)^4 · (9/5)^-3', answers: ['1/45'], displayAnswer: '1/45', explanation: 'Invertimos (9/5)⁻³ = (5/9)³: (3^4 · 5^3) / (5^4 · (3^2)^3) = (3^4 · 5^3) / (5^4 · 3^6) = 1 / (5 · 3^2) = 1/45.', trap: '1.º invierte, 2.º factoriza 9 = 3², 3.º resta exponentes.' },
+          { id: 'm4_11', mode: 'value', prompt: 'Simplifica descomponiendo en bases 2 y 3:', math: '(2^-6 · 4^3 · 3^4 · 9^-2) / (2^-4 · 8 · 9 · 3^-5)', answers: ['54'], displayAnswer: '54', explanation: 'Arriba: 2^(-6+6) · 3^(4-4) = 1. Abajo: 2^(-4+3) · 3^(2-5) = 2^-1 · 3^-3. Cociente: 2^1 · 3^3 = 2 · 27 = 54.', trap: 'Al subir 2⁻¹ y 3⁻³ del denominador sus exponentes pasan a positivos (+1 y +3).' },
+          { id: 'm4_12', mode: 'value', prompt: 'Simplifica pasando a base 2 y calcula:', math: '(4^-1 · 8^2) / 2^5', answers: ['1/2'], displayAnswer: '1/2', explanation: '(2^-2 · 2^6) / 2^5 = 2^4 / 2^5 = 2^-1 = 1/2.', trap: '4 = 2² y 8 = 2³.' },
+          { id: 'm4_13', mode: 'value', prompt: 'Simplifica pasando a base 3 y calcula:', math: '(27^-1 · 9^3) / 3^2', answers: ['3'], displayAnswer: '3', explanation: '(3^-3 · 3^6) / 3^2 = 3^3 / 3^2 = 3^1 = 3.', trap: '27 = 3³ y 9 = 3².' },
+          { id: 'm4_14', mode: 'value', prompt: 'Simplifica y calcula:', math: '((-6)^5 · (-3)^5) / 36^5', answers: ['1/32'], displayAnswer: '1/32', explanation: 'Mismo exponente 5: [(-6)·(-3)]^5 / 36^5 = 18^5 / 36^5 = (18/36)^5 = (1/2)^5 = 1/32.', trap: 'Menos por menos = más (+18).' , wrongHints: { '-1/32': '(-6)·(-3) = +18, por lo que el resultado es positivo (+1/32).' } },
+          { id: 'm4_15', mode: 'value', prompt: 'Simplifica y calcula:', math: '(2^5 · 3^2 · 4^-1) / (2^3 · 9^-1)', answers: ['81'], displayAnswer: '81', explanation: '(2^5 · 3^2 · 2^-2) / (2^3 · 3^-2) = (2^3 · 3^2) / (2^3 · 3^-2) = 2^0 · 3^(2-(-2)) = 3^4 = 81.', trap: '3² / 3⁻² = 3⁴ = 81.' },
+          { id: 'm4_16', mode: 'value', prompt: 'Nivel Pillo · Simplifica y calcula:', math: '(6^2 · 9^2) / (2^3 · (-3)^2 · 4^2)', answers: ['81/32'], displayAnswer: '81/32', explanation: 'Arriba: (2^2 · 3^2) · 3^4 = 2^2 · 3^6. Abajo: 2^3 · 3^2 · 2^4 = 2^7 · 3^2. Cociente: 3^4 / 2^5 = 81/32.', trap: '(-3)² = +3² (exponente par).' },
+          { id: 'm4_17', mode: 'posExp', prompt: 'Nivel Pillo · Simplifica dejando exponentes positivos:', math: '(x^-2 · y^3)^-2 / (x^3 · y^-4)', answers: ['x/y^2', 'x^1/y^2'], displayAnswer: 'x/y^2', explanation: 'Arriba: x^4 · y^-6. Dividimos entre x^3 · y^-4: x^(4-3) · y^(-6-(-4)) = x · y^-2 = x / y^2.', trap: '(-2)·(-2) = +4 y 3·(-2) = -6.' },
+          { id: 'm4_18', mode: 'eq', prompt: 'Nivel Pillo · Halla el valor de n en la ecuación:', math: '(2^n · 4^2) / 2^-3 = 2^10', formatHint: 'Escribe el número n (ej. 3)', answers: ['3', 'n=3'], displayAnswer: 'n = 3', explanation: 'Pasamos 4^2 = 2^4: 2^(n + 4 - (-3)) = 2^10 → n + 7 = 10 → n = 3.', trap: 'Al subir 2⁻³ del denominador se suma +3.' },
+          { id: 'm4_19', mode: 'eq', prompt: 'Nivel Pillo · Halla el valor de n en la ecuación:', math: '(3^n · 9^-1) / 3^-4 = 3^7', formatHint: 'Escribe el número n', answers: ['5', 'n=5'], displayAnswer: 'n = 5', explanation: '9^-1 = 3^-2 → 3^(n - 2 - (-4)) = 3^7 → n + 2 = 7 → n = 5.', trap: '−2 − (−4) = +2.' },
+          { id: 'm4_20', mode: 'eq', prompt: 'Nivel Pillo · Halla el valor de n en la ecuación:', math: '(5^2)^n · 25^-3 = 1/25', formatHint: 'Escribe el número n', answers: ['2', 'n=2'], displayAnswer: 'n = 2', explanation: 'Todo a base 5: 5^(2n) · 5^-6 = 5^-2 → 2n - 6 = -2 → 2n = 4 → n = 2.', trap: '1/25 = 5⁻² y 25⁻³ = (5²)⁻³ = 5⁻⁶.' }
+        ]
+      },
+      {
+        id: 5,
+        tabLabel: '5. Examen Mixto Final (20)',
+        shortTitle: 'Examen Mixto Final',
+        pill: '★ Examen Mixto Final · Nivel Medio-Alto',
+        title: 'Examen Mixto Final — Potenciación Completa',
+        subtitle: 'Simulacro exigente inédito que mezcla signos, propiedades, base 10, letras, primos y ecuaciones hasta nivel «Profesor que va a pillar».',
+        isExam: true,
+        exercises: [
+          { id: 'm5_1', mode: 'value', prompt: 'Calcula el valor exacto:', math: '-(-4)^2 + (-2)^3', answers: ['-24'], displayAnswer: '-24', explanation: '-(-4)^2 = -(+16) = -16, y (-2)^3 = -8. Suma: -16 + (-8) = -24.', trap: 'En -(-4)² el signo exterior espera al cuadrado.' },
+          { id: 'm5_2', mode: 'value', prompt: 'Calcula el valor exacto:', math: '-3^4 + (-3)^4 - (-1)^31', answers: ['1'], displayAnswer: '1', explanation: '-81 + 81 - (-1) = 0 + 1 = 1.', trap: '-3⁴ y (-3)⁴ son opuestos y se anulan.' },
+          { id: 'm5_3', mode: 'value', prompt: 'Calcula el valor exacto:', math: '-(2/3)^3 + 2^3 / 3', answers: ['64/27'], displayAnswer: '64/27', explanation: '-(2/3)^3 = -8/27 y 2^3/3 = 8/3 = 72/27. Suma: -8/27 + 72/27 = 64/27.', trap: 'En 2³/3 el denominador 3 no está elevado al cubo.' },
+          { id: 'm5_4', mode: 'value', prompt: 'Calcula el valor exacto:', math: '(-2)^-3 · 4^2', answers: ['-2'], displayAnswer: '-2', explanation: '(-2)^-3 = -1/8 y 4^2 = 16. Producto: (-1/8) · 16 = -2.', trap: '(-2)⁻³ mantiene el signo negativo (exponente impar).' },
+          { id: 'm5_5', mode: 'value', prompt: 'Simplifica y calcula:', math: '(-3/2)^-3 · (9/4)^2', answers: ['-3/2'], displayAnswer: '-3/2', explanation: '(-2/3)^3 · (3^2/2^2)^2 = (-2^3/3^3) · (3^4/2^4) = -3 / 2 = -3/2.', trap: 'Invierte (-3/2)⁻³ y descompón 9 = 3², 4 = 2².' },
+          { id: 'm5_6', mode: 'value', prompt: 'Calcula el valor exacto:', math: '3^-1 + 2^-2 - 6^0', answers: ['-5/12'], displayAnswer: '-5/12', explanation: '1/3 + 1/4 - 1 = (4 + 3 - 12) / 12 = -5/12.', trap: '6⁰ = 1 y m.c.m.(3, 4) = 12.' },
+          { id: 'm5_7', mode: 'value', prompt: 'Calcula respetando la jerarquía:', math: '(3^-1 - 2^-1)^-2 - 5 · (-2)^0', answers: ['31'], displayAnswer: '31', explanation: '(1/3 - 1/2)^-2 - 5 · 1 = (-1/6)^-2 - 5 = (-6)^2 - 5 = 36 - 5 = 31.', trap: 'Resta primero dentro del paréntesis antes de elevar a -2.' },
+          { id: 'm5_8', mode: 'base10', prompt: 'Expresa como potencia de base 10:', math: '0,01^-3 · 10 000^-2', answers: ['10^-2'], displayAnswer: '10^-2', explanation: '(10^-2)^-3 · (10^4)^-2 = 10^6 · 10^-8 = 10^-2.', trap: '(-2)·(-3) = +6 y 4·(-2) = -8.' },
+          { id: 'm5_9', mode: 'base10', prompt: 'Expresa como potencia de base 10:', math: '0,0001^2 / 1 000^-3', answers: ['10^1', '10'], displayAnswer: '10^1 (= 10)', explanation: '(10^-4)^2 / (10^3)^-3 = 10^-8 / 10^-9 = 10^(-8 - (-9)) = 10^1.', trap: '−8 − (−9) = −8 + 9 = +1.' },
+          { id: 'm5_10', mode: 'value', prompt: 'Calcula usando propiedades:', math: '(2^6 · 5^7) / 10^5', answers: ['50'], displayAnswer: '50', explanation: 'Separamos 5^7 = 5^6 · 5 → (2^6 · 5^6 · 5) / 10^5 = (10^6 · 5) / 10^5 = 10 · 5 = 50.', trap: 'Fabrica 10⁶ en el numerador para simplificar con 10⁵.' },
+          { id: 'm5_11', mode: 'power', prompt: 'Reduce a una sola potencia de base 10:', math: '[(2^2)^5 · 5^14] : 5^4', answers: ['10^10'], displayAnswer: '10^10', explanation: '2^10 · (5^14 : 5^4) = 2^10 · 5^10 = (2·5)^10 = 10^10.', trap: 'Prop. ③ y ④ para igualar exponentes a 10.' },
+          { id: 'm5_12', mode: 'value', prompt: 'Calcula usando propiedades:', math: '(18^4 : 3^4) : 2^4', answers: ['81'], displayAnswer: '81', explanation: '(18 : 3)^4 : 2^4 = 6^4 : 2^4 = (6 : 2)^4 = 3^4 = 81.', trap: 'Opera de izquierda a derecha manteniendo el exponente 4.' },
+          { id: 'm5_13', mode: 'posExp', prompt: 'Simplifica dejando exponente positivo:', math: '(a^5 · a^-8) / (a^-2)^3', answers: ['a^3'], displayAnswer: 'a^3', explanation: 'Arriba: a^-3. Abajo: a^-6. Cociente: a^(-3 - (-6)) = a^(-3+6) = a^3.', trap: '−3 − (−6) = +3.' },
+          { id: 'm5_14', mode: 'posExp', prompt: 'Simplifica dejando exponente positivo:', math: '(x^-2 · x^5)^-2 · x^4', answers: ['1/x^2'], displayAnswer: '1/x^2', explanation: '(x^3)^-2 · x^4 = x^-6 · x^4 = x^-2 = 1 / x^2.', trap: 'Pasa x⁻² a denominador positivo (1/x²).' },
+          { id: 'm5_15', mode: 'posExp', prompt: 'Simplifica dejando exponentes positivos:', math: '(x^3 · y^-2)^2 / (x^-1 · y^3)^-2', answers: ['x^4*y^2', 'x^4·y^2'], displayAnswer: 'x^4 · y^2', explanation: 'Arriba: x^6 · y^-4. Abajo: x^2 · y^-6. Cociente: x^(6-2) · y^(-4-(-6)) = x^4 · y^2.', trap: 'Multiplica cada exponente interior por el exterior con su signo.' },
+          { id: 'm5_16', mode: 'value', prompt: 'Nivel Pillo · Simplifica descomponiendo en primos:', math: '(12^3 · (-3)^2) / (6^4 · 2^2)', answers: ['3'], displayAnswer: '3', explanation: 'Arriba: (2^2·3)^3 · 3^2 = 2^6 · 3^5. Abajo: (2·3)^4 · 2^2 = 2^6 · 3^4. Cociente: 3.', trap: '(-3)² = +3².' },
+          { id: 'm5_17', mode: 'value', prompt: 'Nivel Pillo · Simplifica descomponiendo en primos:', math: '(10^-2 · 25^2 · 2^4) / (5^3 · 4)', answers: ['1/5'], displayAnswer: '1/5', explanation: 'Arriba: (2^-2·5^-2) · 5^4 · 2^4 = 2^2 · 5^2. Abajo: 5^3 · 2^2. Cociente: 5^(2-3) = 5^-1 = 1/5.', trap: 'Factoriza 10 = 2·5, 25 = 5² y 4 = 2².' },
+          { id: 'm5_18', mode: 'value', prompt: 'Nivel Pillo · Simplifica cuidando todos los signos:', math: '((-4)^3 · 9^2 · 3^-3) / ((-2)^5 · (-3)^2)', answers: ['2/3'], displayAnswer: '2/3', explanation: 'Arriba: -2^6 · 3^4 · 3^-3 = -2^6 · 3^1. Abajo: -2^5 · 3^2. Signo: (-)/(-) = (+). Resultado: 2^1 / 3^1 = 2/3.', trap: 'Determina el signo global antes de simplificar potencias.' },
+          { id: 'm5_19', mode: 'eq', prompt: 'Nivel Pillo · Halla el valor de n en la ecuación:', math: '(3^n · 27^-1) / 9^-2 = 3^6', formatHint: 'Escribe el número n', answers: ['5', 'n=5'], displayAnswer: 'n = 5', explanation: '27^-1 = 3^-3 y 9^-2 = 3^-4 → 3^(n - 3 - (-4)) = 3^6 → n + 1 = 6 → n = 5.', trap: '−3 − (−4) = +1.' },
+          { id: 'm5_20', mode: 'value', prompt: 'Jaque Mate · Calcula el valor exacto:', math: '[(2/3)^-2 · (9/4)^-1]^-1 - (-2^3) : (-2)^2 + (-1/2)^0', answers: ['4'], displayAnswer: '4', explanation: 'Corchete: [(9/4)·(4/9)]^-1 = 1^-1 = 1. División: -(-8) : 4 = +2. Último: +1. Total: 1 + 2 + 1 = 4.', trap: 'Fíjate en que (9/4)·(4/9) = 1 y (-2³) = -8 mientras (-2)² = +4.' }
+        ]
+      }
+    ];
+
+    const TOTAL_EXERCISES = MODULES.reduce((acc, m) => acc + m.exercises.length, 0); // 100
+
+    /* -------------------------------------------------------------------------
+       4. ESTADO DE LA PLATAFORMA Y PERSISTENCIA
+       ------------------------------------------------------------------------- */
+    const STORAGE_KEY = 'wca_potenciacion_completa_v1';
+
+    let state = {
+      activeTab: 0, // 0 = Guía de Teoría, 1..5 = Módulos
+      studentName: '',
+      retryFailedOnly: false,
+      showAllSolutions: false,
+      focusedInputId: null,
+      answers: {}, // { [exId]: { value, html, graded, isCorrect, diagnostic } }
+      moduleGraded: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.studentName = parsed.studentName || '';
+          state.answers = parsed.answers || {};
+          state.moduleGraded = parsed.moduleGraded || {};
+        }
+      } catch (e) {
+        console.warn('No se pudo cargar localStorage:', e);
+      }
+      if (state.studentName) {
+        const h = document.getElementById('header-student-input');
+        const m = document.getElementById('modal-student-name');
+        if (h) h.value = state.studentName;
+        if (m) m.value = state.studentName;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: state.studentName,
+          answers: state.answers,
+          moduleGraded: state.moduleGraded
+        }));
+      } catch (e) {
+        console.warn('No se pudo guardar localStorage:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
+    }
+
+    /* -------------------------------------------------------------------------
+       5. MARCADOR GLOBAL, 6 PESTAÑAS Y CUADRÍCULA DE ACCESO DIRECTO
+       ------------------------------------------------------------------------- */
+    function getModuleHits(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      if (!mod) return 0;
+      return mod.exercises.filter(ex => state.answers[ex.id]?.isCorrect).length;
+    }
+
+    function updateGlobalHeader() {
+      let totalHits = 0;
+      MODULES.forEach(m => { totalHits += getModuleHits(m.id); });
+
+      const pct = Math.round((totalHits / TOTAL_EXERCISES) * 100);
+      document.getElementById('global-score-fraction').textContent = `${totalHits} / ${TOTAL_EXERCISES}`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+      document.getElementById('global-percent-text').textContent = `${pct}%`;
+
+      renderNavTabs();
+      renderTheoryModulesGrid();
+    }
+
+    function renderNavTabs() {
+      const nav = document.getElementById('nav-tabs');
+      const isTheoryActive = state.activeTab === 0;
+
+      const theoryTabHTML = `
+        <button type="button" onclick="switchTab(0)"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shrink-0 ${
+                  isTheoryActive
+                    ? 'bg-white text-academy-navy font-bold shadow-sm'
+                    : 'bg-academy-navyCard hover:bg-academy-navyBorder text-slate-200 font-medium border border-academy-navyBorder'
+                }">
+          <span>📖</span>
+          <span>Guía de Teoría</span>
+        </button>
+      `;
+
+      const moduleTabsHTML = MODULES.map(m => {
+        const active = state.activeTab === m.id;
+        const hits = getModuleHits(m.id);
+        const examBorder = m.isExam && !active ? 'border-academy-gold/70' : 'border-academy-navyBorder';
+
+        return `
+          <button type="button" onclick="switchTab(${m.id})"
+                  class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2.5 shrink-0 ${
+                    active
+                      ? 'bg-white text-academy-navy font-bold shadow-sm'
+                      : `bg-academy-navyCard hover:bg-academy-navyBorder text-slate-200 font-medium border ${examBorder}`
+                  }">
+            <span>${m.isExam ? '★ ' : ''}${m.tabLabel}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              active
+                ? (hits === 20 ? 'bg-emerald-100 text-emerald-800' : 'bg-academy-navy/10 text-academy-navy')
+                : (hits === 20 ? 'bg-emerald-500/25 text-emerald-200' : 'bg-white/10 text-academy-goldBright')
+            }">
+              ${hits}/20
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      nav.innerHTML = theoryTabHTML + moduleTabsHTML;
+    }
+
+    function renderTheoryModulesGrid() {
+      const grid = document.getElementById('theory-modules-grid');
+      if (!grid) return;
+
+      grid.innerHTML = MODULES.map(m => {
+        const hits = getModuleHits(m.id);
+        const isComplete = hits === 20;
+        const borderCls = m.isExam
+          ? 'border-2 border-academy-gold bg-academy-goldBg/40 hover:bg-white'
+          : (isComplete ? 'border-emerald-400 bg-academy-cardWarm hover:bg-white' : 'border-academy-borderWarm hover:border-academy-gold bg-academy-cardWarm hover:bg-white');
+
+        return `
+          <button type="button" onclick="switchTab(${m.id})"
+                  class="text-left border ${borderCls} rounded-2xl p-5 transition shadow-[0_2px_8px_rgba(15,39,68,0.03)] flex flex-col justify-between gap-3 group">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider ${m.isExam ? 'text-rose-800' : 'text-academy-goldText'}">${m.pill}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-white border border-academy-borderWarm text-academy-navy'}">
+                  ${hits}/20
+                </span>
+              </div>
+              <h4 class="font-serif text-base sm:text-lg font-bold text-academy-navy group-hover:text-academy-forest transition">
+                ${m.title}
+              </h4>
+              <p class="text-xs text-slate-600 line-clamp-2">${m.subtitle}</p>
+            </div>
+            <div class="text-xs font-bold text-academy-navy flex items-center justify-between pt-2 border-t border-academy-borderWarm">
+              <span>${hits > 0 ? 'Continuar práctica' : (m.isExam ? 'Realizar Examen Mixto' : 'Iniciar módulo')}</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabIdx) {
+      state.activeTab = tabIdx;
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+
+      if (tabIdx === 0) {
+        document.getElementById('view-module').classList.add('hidden');
+        document.getElementById('view-theory').classList.remove('hidden');
+      } else {
+        document.getElementById('view-theory').classList.add('hidden');
+        document.getElementById('view-module').classList.remove('hidden');
+        renderModuleView();
+      }
+
+      renderNavTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------------------
+       6. ETIQUETA DE DIFICULTAD Y RENDERIZADO DE EJERCICIOS
+       ------------------------------------------------------------------------- */
+    function getDifficultyBadge(num, isExam) {
+      if (isExam) {
+        if (num <= 10) return { label: 'Examen · Nivel Medio-Alto', cls: 'bg-amber-50 text-amber-900 border-amber-300' };
+        return { label: 'Examen · Nivel Alto / Pillo', cls: 'bg-rose-50 text-rose-800 border-rose-300' };
+      }
+      if (num <= 5) return { label: 'Nivel 1 · Calentamiento', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
+      if (num <= 10) return { label: 'Nivel 2 · Intermedio', cls: 'bg-sky-50 text-sky-800 border-sky-200' };
+      if (num <= 15) return { label: 'Nivel 3 · Avanzado', cls: 'bg-amber-50 text-amber-900 border-amber-200' };
+      return { label: 'Nivel 4 · Profesor que va a pillar', cls: 'bg-rose-50 text-rose-800 border-rose-200' };
+    }
+
+    function renderModuleView() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      if (!mod) return;
+
+      const headerCard = document.getElementById('mod-header-card');
+      headerCard.className = mod.isExam
+        ? 'bg-white rounded-2xl border border-academy-goldBorder border-t-[4px] border-t-academy-gold shadow-[0_2px_14px_rgba(15,39,68,0.06)] p-6 sm:p-8 relative overflow-hidden'
+        : 'bg-white rounded-2xl border border-academy-borderWarm border-t-[4px] border-t-academy-forest shadow-[0_2px_14px_rgba(15,39,68,0.04)] p-6 sm:p-8 relative overflow-hidden';
+
+      document.getElementById('mod-pill').textContent = mod.pill;
+      document.getElementById('mod-title').textContent = mod.title;
+      document.getElementById('mod-subtitle').textContent = mod.subtitle;
+      document.getElementById('lbl-grade-btn').textContent = mod.isExam ? 'Corregir Examen Mixto' : 'Corregir Módulo';
+
+      const retryBadge = document.getElementById('mod-retry-badge');
+      if (state.retryFailedOnly) retryBadge.classList.remove('hidden');
+      else retryBadge.classList.add('hidden');
+
+      let visibleExercises = mod.exercises;
+      if (state.retryFailedOnly) {
+        visibleExercises = mod.exercises.filter(ex => !state.answers[ex.id]?.isCorrect);
+        if (visibleExercises.length === 0) {
+          state.retryFailedOnly = false;
+          visibleExercises = mod.exercises;
+          retryBadge.classList.add('hidden');
+        }
+      }
+
+      let hits = 0;
+      let misses = 0;
+      mod.exercises.forEach(ex => {
+        const rec = state.answers[ex.id];
+        if (rec?.graded) {
+          if (rec.isCorrect) hits++;
+          else misses++;
+        }
+      });
+
+      document.getElementById('mod-score-display').textContent = `${hits} / 20`;
+      document.getElementById('mod-misses-display').textContent = `${misses} ${misses === 1 ? 'fallo' : 'fallos'}`;
+
+      const retryBtn = document.getElementById('btn-retry-failed');
+      if (misses > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('lbl-retry-failed').textContent = `↻ Repetir Solo Fallos (${misses})`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      document.getElementById('lbl-toggle-solutions').textContent = state.showAllSolutions ? 'Ocultar Respuestas' : 'Mostrar Respuestas';
+      document.getElementById('lbl-next-tab').textContent = mod.id === MODULES.length ? 'Ver Boletín Final 🎓' : 'Siguiente Módulo ➔';
+
+      const container = document.getElementById('exercises-container');
+      container.innerHTML = visibleExercises.map(ex => {
+        const num = mod.exercises.findIndex(item => item.id === ex.id) + 1;
+        const diff = getDifficultyBadge(num, mod.isExam);
+        const rec = state.answers[ex.id] || { value: '', html: '', graded: false, isCorrect: false, diagnostic: '' };
+        const isWrong = rec.graded && !rec.isCorrect;
+        const showExplanation = isWrong || state.showAllSolutions;
+        const initialEditorHTML = rec.html ? rec.html : stringToEditorHTML(rec.value || '');
+
+        let cardBorder = 'border-academy-borderWarm';
+        let numStyle = 'bg-academy-cardWarm border border-academy-borderWarm text-academy-navy';
+        if (rec.graded) {
+          if (rec.isCorrect) {
+            cardBorder = 'border-emerald-400';
+            numStyle = 'bg-academy-forest text-white';
+          } else {
+            cardBorder = 'border-rose-300';
+            numStyle = 'bg-rose-700 text-white';
+          }
+        }
+
+        const helperLine = ex.formatHint
+          ? `<span class="text-academy-goldText font-semibold">${ex.formatHint}</span>`
+          : `<span>Usa <strong class="text-academy-goldText">xⁿ</strong> para exponentes y <strong class="text-academy-goldText">a/b</strong> para fracciones verticales</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl border ${cardBorder} shadow-[0_2px_10px_rgba(15,39,68,0.03)] p-5 sm:p-6 space-y-4 transition">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5 flex-1">
+                <span class="w-8 h-8 rounded-xl ${numStyle} font-serif font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                  ${num}
+                </span>
+                <div class="space-y-2 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold tracking-wide uppercase ${diff.cls}">
+                      ${diff.label}
+                    </span>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700">${ex.prompt}</p>
+                  </div>
+                  <div class="inline-block bg-academy-cardWarm border border-academy-borderWarm px-4 py-2.5 rounded-xl text-base sm:text-xl font-bold text-academy-navy">
+                    ${renderMathHTML(ex.math)}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:w-[420px] shrink-0">
+                <div class="flex-1 space-y-1">
+                  <div id="editor-${ex.id}"
+                       contenteditable="true"
+                       role="textbox"
+                       aria-label="Respuesta ejercicio ${num}"
+                       data-placeholder="Escribe aquí (usa xⁿ o a/b arriba)..."
+                       onfocus="state.focusedInputId='editor-${ex.id}'"
+                       oninput="onVisualEditorInput('${ex.id}')"
+                       onkeydown="handleVisualEditorKeydown(event, '${ex.id}')"
+                       class="math-editor w-full px-3.5 py-2 rounded-xl border ${
+                         rec.graded
+                           ? (rec.isCorrect ? 'border-emerald-500 bg-emerald-50/30' : 'border-rose-400 bg-rose-50/30')
+                           : 'border-academy-borderWarm bg-academy-cardWarm focus:bg-white focus:border-academy-navy'
+                       } font-mono text-base sm:text-lg font-semibold text-academy-navy focus:outline-none transition">${initialEditorHTML}</div>
+                  <div class="flex items-center justify-between px-1.5 text-[10px] text-slate-400">
+                    ${helperLine}
+                  </div>
+                </div>
+
+                <button type="button" onclick="gradeSingle('${ex.id}')"
+                        class="px-4 py-3 rounded-xl ${
+                          rec.graded && rec.isCorrect
+                            ? 'bg-academy-forest hover:bg-academy-forestSoft text-white'
+                            : 'bg-academy-navy hover:bg-academy-navyCard text-white'
+                        } font-semibold text-xs sm:text-sm shadow-sm transition self-start whitespace-nowrap">
+                  ${rec.graded && rec.isCorrect ? '✓ Correcto' : 'Comprobar'}
+                </button>
+              </div>
+            </div>
+
+            ${showExplanation ? `
+              <div class="rounded-xl ${isWrong ? 'bg-rose-50/75 border border-rose-200' : 'bg-academy-cardWarm border border-academy-borderWarm'} p-4 space-y-2.5 text-xs sm:text-sm animate-fade-up">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold ${isWrong ? 'text-rose-800' : 'text-academy-navy'}">
+                    ${isWrong ? '✗ Incorrecto — Respuesta correcta:' : '💡 Respuesta oficial:'}
+                  </span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-base">
+                    ${renderMathHTML(ex.displayAnswer)}
+                  </span>
+                </div>
+                ${isWrong && rec.diagnostic ? `
+                  <div class="bg-white border border-rose-300 text-rose-900 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium">
+                    <strong>🔎 ¿Por qué está mal tu respuesta?:</strong> ${rec.diagnostic}
+                  </div>
+                ` : ''}
+                <p class="text-slate-700 leading-relaxed">
+                  <strong class="text-slate-900">Desarrollo paso a paso:</strong> ${renderMathHTML(ex.explanation)}
+                </p>
+                <div class="bg-academy-goldBg/85 border border-academy-goldBorder text-academy-goldText px-3 py-1.5 rounded-lg text-xs font-medium">
+                  <strong>💡 Clave de Examen / Trampa:</strong> ${renderMathHTML(ex.trap)}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* -------------------------------------------------------------------------
+       7. EDITOR MATEMÁTICO VISUAL (FRACCIONES VERTICALES + SUPERÍNDICES REALES)
+       ------------------------------------------------------------------------- */
+    function stringToEditorHTML(raw) {
+      if (!raw) return '';
+      let s = String(raw).trim();
+      if (!s) return '';
+
+      const makeSup = (e) => `<sup class="ed-sup">${e}</sup>`;
+      const makeFrac = (n, d) => {
+        const nf = n.replace(/\^([+-]?[a-zA-Z0-9]+)/g, (_, e) => makeSup(e));
+        const df = d.replace(/\^([+-]?[a-zA-Z0-9]+)/g, (_, e) => makeSup(e));
+        return `<span class="ed-frac" contenteditable="false"><span class="ed-frac-num" contenteditable="true">${nf}</span><span class="ed-frac-den" contenteditable="true">${df}</span></span>`;
+      };
+
+      s = s.replace(/\(([+-]?[a-zA-Z0-9*·-]+)\/([+-]?[a-zA-Z0-9*·-]+)\)(?:\^([+-]?[a-zA-Z0-9]+))?/g,
+        (_, n, d, e) => `(${makeFrac(n, d)})${e ? makeSup(e) : ''}`
+      );
+      s = s.replace(/([+-]?[a-zA-Z0-9]+(?:\^[+-]?[a-zA-Z0-9]+)?)\/([+-]?[a-zA-Z0-9]+(?:\^[+-]?[a-zA-Z0-9]+)?)/g,
+        (_, n, d) => makeFrac(n, d)
+      );
+      s = s.replace(/\^([+-]?[a-zA-Z0-9]+)/g, (_, e) => makeSup(e));
+      return s;
+    }
+
+    function serializeEditorToMath(editorEl) {
+      if (!editorEl) return '';
+
+      function walk(node) {
+        if (node.nodeType === Node.TEXT_NODE) return node.textContent.replace(/\u200B/g, '');
+        if (node.nodeType !== Node.ELEMENT_NODE) return '';
+
+        if (node.classList.contains('ed-sup') || node.tagName === 'SUP') {
+          const inner = Array.from(node.childNodes).map(walk).join('').trim();
+          return inner ? `^${inner}` : '';
+        }
+        if (node.classList.contains('ed-frac')) {
+          const numEl = node.querySelector('.ed-frac-num');
+          const denEl = node.querySelector('.ed-frac-den');
+          const n = numEl ? Array.from(numEl.childNodes).map(walk).join('').trim() : '';
+          const d = denEl ? Array.from(denEl.childNodes).map(walk).join('').trim() : '';
+          if (!n && !d) return '';
+          return `${n}/${d}`;
+        }
+        return Array.from(node.childNodes).map(walk).join('');
+      }
+
+      return Array.from(editorEl.childNodes).map(walk).join('').trim();
+    }
+
+    function setCaretEnd(el) {
+      el.focus();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      range.collapse(false);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function setCaretAfter(node) {
+      const parent = node.parentNode;
+      if (!parent) return;
+      const spacer = document.createTextNode('\u200B');
+      if (node.nextSibling) parent.insertBefore(spacer, node.nextSibling);
+      else parent.appendChild(spacer);
+      const range = document.createRange();
+      range.setStart(spacer, 1);
+      range.collapse(true);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function getActiveEditor() {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        let node = sel.anchorNode;
+        while (node && node !== document.body) {
+          if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('math-editor')) return node;
+          node = node.parentNode;
+        }
+      }
+      if (state.focusedInputId) {
+        const el = document.getElementById(state.focusedInputId);
+        if (el) return el;
+      }
+      const editors = Array.from(document.querySelectorAll('#exercises-container .math-editor'));
+      return editors.find(e => !serializeEditorToMath(e)) || editors[0] || null;
+    }
+
+    function exitNestedMathNode(editor) {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return false;
+      let node = sel.anchorNode;
+      while (node && node !== editor) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.classList.contains('ed-sup') || node.tagName === 'SUP') {
+            if (!node.textContent.replace(/\u200B/g, '').trim()) {
+              const p = node.parentNode;
+              node.remove();
+              setCaretEnd(p);
+            } else {
+              setCaretAfter(node);
+            }
+            return true;
+          }
+          if (node.classList.contains('ed-frac-num')) {
+            const den = node.closest('.ed-frac')?.querySelector('.ed-frac-den');
+            if (den) { setCaretEnd(den); return true; }
+          }
+          if (node.classList.contains('ed-frac-den')) {
+            const frac = node.closest('.ed-frac');
+            if (frac) { setCaretAfter(frac); return true; }
+          }
+        }
+        node = node.parentNode;
+      }
+      return false;
+    }
+
+    function insertVisualExponent(editor) {
+      editor.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !editor.contains(sel.anchorNode)) setCaretEnd(editor);
+
+      let check = sel.anchorNode;
+      while (check && check !== editor) {
+        if (check.nodeType === Node.ELEMENT_NODE && (check.classList.contains('ed-sup') || check.tagName === 'SUP')) {
+          setCaretAfter(check);
+          return;
+        }
+        check = check.parentNode;
+      }
+
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+
+      const sup = document.createElement('sup');
+      sup.className = 'ed-sup';
+      const zwsp = document.createTextNode('\u200B');
+      sup.appendChild(zwsp);
+      range.insertNode(sup);
+
+      const innerRange = document.createRange();
+      innerRange.setStart(zwsp, 1);
+      innerRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(innerRange);
+    }
+
+    function insertVisualFraction(editor) {
+      editor.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !editor.contains(sel.anchorNode)) setCaretEnd(editor);
+
+      let check = sel.anchorNode;
+      while (check && check !== editor) {
+        if (check.nodeType === Node.ELEMENT_NODE && check.classList.contains('ed-frac-num')) {
+          const den = check.closest('.ed-frac')?.querySelector('.ed-frac-den');
+          if (den) { setCaretEnd(den); return; }
+        }
+        check = check.parentNode;
+      }
+
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+
+      let capturedNum = '';
+      if (range.startContainer.nodeType === Node.TEXT_NODE) {
+        const txtNode = range.startContainer;
+        const offset = range.startOffset;
+        const before = txtNode.textContent.slice(0, offset);
+        const match = before.match(/([a-zA-Z0-9]+)$/);
+        if (match) {
+          capturedNum = match[1];
+          txtNode.textContent = before.slice(0, offset - capturedNum.length) + txtNode.textContent.slice(offset);
+          range.setStart(txtNode, offset - capturedNum.length);
+          range.collapse(true);
+        }
+      }
+
+      const frac = document.createElement('span');
+      frac.className = 'ed-frac';
+      frac.setAttribute('contenteditable', 'false');
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'ed-frac-num';
+      numSpan.setAttribute('contenteditable', 'true');
+      if (capturedNum) numSpan.textContent = capturedNum;
+
+      const denSpan = document.createElement('span');
+      denSpan.className = 'ed-frac-den';
+      denSpan.setAttribute('contenteditable', 'true');
+
+      frac.appendChild(numSpan);
+      frac.appendChild(denSpan);
+      range.insertNode(frac);
+
+      if (capturedNum) setCaretEnd(denSpan);
+      else setCaretEnd(numSpan);
+    }
+
+    function insertTextAtCaret(editor, text) {
+      editor.focus();
+      const sel = window.getSelection();
+      if (!sel.rangeCount || !editor.contains(sel.anchorNode)) setCaretEnd(editor);
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+      const t = document.createTextNode(text);
+      range.insertNode(t);
+      range.setStartAfter(t);
+      range.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function execMathAction(action) {
+      const editor = getActiveEditor();
+      if (!editor) return;
+      state.focusedInputId = editor.id;
+
+      if (action === 'parens') {
+        insertTextAtCaret(editor, '()');
+        const sel = window.getSelection();
+        if (sel.rangeCount && sel.anchorNode.nodeType === Node.TEXT_NODE && sel.anchorOffset >= 1) {
+          const r = document.createRange();
+          r.setStart(sel.anchorNode, sel.anchorOffset - 1);
+          r.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(r);
+        }
+      } else if (action === 'minus') {
+        insertTextAtCaret(editor, '-');
+      } else if (action === 'dot') {
+        insertTextAtCaret(editor, '·');
+      } else if (action === 'exp') {
+        insertVisualExponent(editor);
+      } else if (action === 'frac') {
+        insertVisualFraction(editor);
+      } else if (action === 'exit') {
+        if (!exitNestedMathNode(editor)) setCaretEnd(editor);
+      } else if (action === 'backspace') {
+        editor.focus();
+        document.execCommand('delete', false, null);
+      }
+
+      onVisualEditorInput(editor.id.replace('editor-', ''));
+    }
+
+    function handleVisualEditorKeydown(event, exId) {
+      const editor = document.getElementById(`editor-${exId}`);
+      if (!editor) return;
+
+      if (event.key === '^' || event.key === 'Dead') {
+        event.preventDefault();
+        insertVisualExponent(editor);
+        onVisualEditorInput(exId);
+        return;
+      }
+
+      if (event.key === '/') {
+        event.preventDefault();
+        insertVisualFraction(editor);
+        onVisualEditorInput(exId);
+        return;
+      }
+
+      if (event.key === 'ArrowRight') {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount) {
+          const node = sel.anchorNode;
+          const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+          const sup = el?.closest('.ed-sup');
+          if (sup && sel.anchorOffset >= (node.textContent || '').length) {
+            event.preventDefault();
+            setCaretAfter(sup);
+            return;
+          }
+          const den = el?.closest('.ed-frac-den');
+          if (den && sel.anchorOffset >= (node.textContent || '').length) {
+            const frac = den.closest('.ed-frac');
+            if (frac) { event.preventDefault(); setCaretAfter(frac); return; }
+          }
+        }
+      }
+
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        if (exitNestedMathNode(editor)) onVisualEditorInput(exId);
+        else gradeSingle(exId);
+      }
+    }
+
+    function onVisualEditorInput(exId) {
+      const editor = document.getElementById(`editor-${exId}`);
+      if (!editor) return;
+
+      editor.querySelectorAll('.ed-sup').forEach(sup => {
+        if (!sup.textContent.replace(/\u200B/g, '').trim() && document.activeElement !== sup && !sup.contains(window.getSelection()?.anchorNode)) {
+          sup.remove();
+        }
+      });
+
+      const val = serializeEditorToMath(editor);
+      const html = editor.innerHTML;
+
+      if (!state.answers[exId]) {
+        state.answers[exId] = { value: val, html, graded: false, isCorrect: false, diagnostic: '' };
+      } else {
+        state.answers[exId].value = val;
+        state.answers[exId].html = html;
+        if (!state.answers[exId].isCorrect) {
+          state.answers[exId].graded = false;
+          state.answers[exId].diagnostic = '';
+        }
+      }
+      saveState();
+    }
+
+    /* -------------------------------------------------------------------------
+       8. EVALUADOR ALGEBRAICO SEGURO Y DIAGNÓSTICO INTELIGENTE DE ERRORES
+       ------------------------------------------------------------------------- */
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b !== 0) { const t = b; b = a % b; a = t; }
+      return a || 1;
+    }
+
+    function normalizeMath(raw) {
+      return String(raw || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\u200B/g, '')
+        .replace(/\s+/g, '')
+        .replace(/[−–—]/g, '-')
+        .replace(/\*\*/g, '^')
+        .replace(/[·×]/g, '*')
+        .replace(/:/g, '/')
+        .replace(/^\+/, '')
+        .replace(/,/g, '.');
+    }
+
+    /* Evaluador recursivo descendente seguro (sin eval) para potencias y variables */
+    function safeEvalMath(exprRaw, vars = {}) {
+      let s = normalizeMath(exprRaw);
+      if (!s) return NaN;
+      // Insertar multiplicación implícita segura (ej. 2x -> 2*x, x^4y^2 -> x^4*y^2, 3(2) -> 3*(2))
+      s = s.replace(/(\d)([a-z\(])/g, '$1*$2');
+      s = s.replace(/([a-z\)])(\()/g, '$1*$2');
+      s = s.replace(/([a-z\)])(\d)/g, '$1*$2');
+      s = s.replace(/([a-z])([a-z])/g, '$1*$2');
+
+      let pos = 0;
+      const peek = () => s[pos];
+      const eat = () => s[pos++];
+
+      function parseExpr() {
+        let left = parseTerm();
+        while (peek() === '+' || peek() === '-') {
+          const op = eat();
+          const right = parseTerm();
+          left = op === '+' ? left + right : left - right;
+        }
+        return left;
+      }
+
+      function parseTerm() {
+        let left = parseUnary();
+        while (peek() === '*' || peek() === '/') {
+          const op = eat();
+          const right = parseUnary();
+          if (op === '/') {
+            if (right === 0) return NaN;
+            left = left / right;
+          } else {
+            left = left * right;
+          }
+        }
+        return left;
+      }
+
+      function parseUnary() {
+        if (peek() === '+') { eat(); return parseUnary(); }
+        if (peek() === '-') { eat(); return -parseUnary(); }
+        return parsePower();
+      }
+
+      function parsePower() {
+        const base = parsePrimary();
+        if (peek() === '^') {
+          eat();
+          const exp = parseUnary();
+          if (isNaN(base) || isNaN(exp)) return NaN;
+          if (base === 0 && exp <= 0) return NaN;
+          return Math.pow(base, exp);
+        }
+        return base;
+      }
+
+      function parsePrimary() {
+        const ch = peek();
+        if (ch === '(') {
+          eat();
+          const val = parseExpr();
+          if (peek() !== ')') return NaN;
+          eat();
+          return val;
+        }
+        if (ch && /[0-9.]/.test(ch)) {
+          let numStr = '';
+          while (peek() && /[0-9.]/.test(peek())) numStr += eat();
+          return parseFloat(numStr);
+        }
+        if (ch && /[a-z]/.test(ch)) {
+          const v = eat();
+          if (Object.prototype.hasOwnProperty.call(vars, v)) return vars[v];
+          return NaN;
+        }
+        return NaN;
+      }
+
+      try {
+        const res = parseExpr();
+        if (pos !== s.length || !isFinite(res)) return NaN;
+        return res;
+      } catch (e) {
+        return NaN;
+      }
+    }
+
+    function approxEq(a, b) {
+      if (isNaN(a) || isNaN(b)) return false;
+      if (a === b) return true;
+      const scale = Math.max(Math.abs(a), Math.abs(b));
+      if (scale === 0) return true;
+      if (Math.abs(a) < 1e-12 && Math.abs(b) < 1e-12) return Math.abs(a - b) <= 1e-15;
+      return Math.abs(a - b) <= 1e-9 * scale;
+    }
+
+    function evaluateExercise(ex, userRaw) {
+      const u = normalizeMath(userRaw);
+      if (!u) return { ok: false, diagnostic: 'No has escrito ninguna respuesta.' };
+
+      // 1. Pistas específicas para las trampas más frecuentes
+      if (ex.wrongHints) {
+        for (const [wrongKey, msg] of Object.entries(ex.wrongHints)) {
+          if (u === normalizeMath(wrongKey)) {
+            return { ok: false, diagnostic: msg };
+          }
+        }
+      }
+
+      // 2. Comprobación directa frente a la lista aceptada
+      const stripOuterParens = (t) => t.replace(/^\(([^()]+)\)$/, '$1').replace(/^\+/, '');
+      const uExact = ex.answers.some(a => {
+        const na = normalizeMath(a);
+        return u === na || stripOuterParens(u) === stripOuterParens(na);
+      });
+      if (uExact) return { ok: true, diagnostic: '' };
+
+      // 3. Ecuaciones de tipo n = ...
+      if (ex.mode === 'eq') {
+        const uClean = u.replace(/^n=/, '');
+        const aClean = normalizeMath(ex.answers[0]).replace(/^n=/, '');
+        if (uClean === aClean) return { ok: true, diagnostic: '' };
+        const uNum = safeEvalMath(uClean);
+        const aNum = safeEvalMath(aClean);
+        if (!isNaN(uNum) && approxEq(uNum, aNum)) return { ok: true, diagnostic: '' };
+        return { ok: false, diagnostic: `Tu valor (${userRaw}) no cumple la igualdad. Recuerda igualar todas las bases y despejar el exponente n.` };
+      }
+
+      // 4. Variables algebraicas (exponentes positivos)
+      if (ex.mode === 'posExp') {
+        const testVars = { x: 7, y: 11, a: 13 };
+        const uVal = safeEvalMath(u, testVars);
+        const aVal = safeEvalMath(ex.answers[0], testVars);
+        if (approxEq(uVal, aVal)) {
+          if (u.includes('^-')) {
+            return { ok: false, diagnostic: `¡Algebraicamente equivalente! Pero el enunciado pide dejar <strong>exponentes positivos</strong>: invierte la potencia negativa (${ex.displayAnswer}).` };
+          }
+          return { ok: true, diagnostic: '' };
+        }
+        if (approxEq(uVal, 1 / aVal)) {
+          return { ok: false, diagnostic: 'Tu expresión está invertida (numerador y denominador al revés). Revisa los signos de los exponentes.' };
+        }
+        return { ok: false, diagnostic: `Tu simplificación (${userRaw}) no equivale a ${ex.displayAnswer}. Revisa si aplicaste bien la regla de los signos al restar exponentes.` };
+      }
+
+      // 5. Expresiones numéricas con evaluación segura
+      const uVal = safeEvalMath(u);
+      const aVal = safeEvalMath(ex.answers[0]);
+
+      // Detección de división por cero
+      if (/\/0(?![0-9.])/.test(u)) {
+        return { ok: false, diagnostic: 'No se puede dividir entre cero.' };
+      }
+
+      if (!isNaN(uVal) && !isNaN(aVal)) {
+        if (approxEq(uVal, aVal)) {
+          if (ex.mode === 'power') {
+            if (!u.includes('^')) {
+              return { ok: false, diagnostic: `¡Casi! Tu valor numérico coincide, pero este ejercicio pide <strong>reducir a una sola potencia</strong> (${ex.displayAnswer}).` };
+            }
+            return { ok: true, diagnostic: '' };
+          }
+          if (ex.mode === 'base10') {
+            if (!/^10\^[+-]?\d+$/.test(u)) {
+              return { ok: false, diagnostic: `Tu valor es equivalente, pero debes expresarlo como <strong>potencia de base 10</strong> (${ex.displayAnswer}).` };
+            }
+            return { ok: true, diagnostic: '' };
+          }
+          if (ex.mode === 'value') {
+            if (u.includes('^')) {
+              return { ok: false, diagnostic: `¡Muy bien planteado! Equivalen, pero el enunciado pide <strong>calcular el valor exacto</strong> (${ex.displayAnswer}).` };
+            }
+            const fracMatch = u.match(/^(-?\d+)\/(-?\d+)$/);
+            if (fracMatch) {
+              const g = gcd(parseInt(fracMatch[1], 10), parseInt(fracMatch[2], 10));
+              if (g > 1) {
+                return { ok: false, diagnostic: `Tu fracción ${fracMatch[1]}/${fracMatch[2]} equivale al resultado correcto, pero <strong>no está simplificada</strong>. Divide entre ${g} → ${ex.displayAnswer}.` };
+              }
+            }
+            return { ok: true, diagnostic: '' };
+          }
+        }
+
+        // Diagnósticos pedagógicos específicos cuando el valor NO coincide
+        if (approxEq(uVal, -aVal) && aVal !== 0) {
+          if (ex.math.includes('^-')) {
+            return { ok: false, diagnostic: `¡Fallo de signo! Recuerda que el signo menos en el exponente invierte la base, pero <strong>NO cambia el signo del número</strong> (y revisa si el signo está dentro o fuera del paréntesis).` };
+          }
+          return { ok: false, diagnostic: `¡Fallo de signo! Tu valor absoluto es correcto, pero el signo es el opuesto. Revisa los paréntesis y si el exponente es par o impar.` };
+        }
+        if (aVal !== 0 && approxEq(uVal, 1 / aVal)) {
+          return { ok: false, diagnostic: '¡Fracción invertida! Revisa si debías invertir la base por un exponente negativo o si subiste mal un término del denominador.' };
+        }
+        if (ex.mode === 'base10' && /^10\^/.test(u) && approxEq(uVal, 1 / aVal)) {
+          return { ok: false, diagnostic: 'Has puesto el signo contrario en el exponente de base 10. Recuerda: 0,001 = 10⁻³ y 0,001⁻² = 10⁶.' };
+        }
+      }
+
+      return { ok: false, diagnostic: `Tu resultado (${userRaw}) no coincide con el correcto (${ex.displayAnswer}). Revisa el desarrollo paso a paso abajo.` };
+    }
+
+    function gradeSingle(exId) {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      const ex = mod.exercises.find(e => e.id === exId);
+      const editorEl = document.getElementById(`editor-${exId}`);
+      const val = editorEl ? serializeEditorToMath(editorEl) : (state.answers[exId]?.value || '').trim();
+      const html = editorEl ? editorEl.innerHTML : (state.answers[exId]?.html || '');
+
+      if (!val) {
+        showToast('Escribe tu resultado antes de comprobar.');
+        if (editorEl) editorEl.focus();
+        return;
+      }
+
+      const res = evaluateExercise(ex, val);
+      state.answers[exId] = { value: val, html, graded: true, isCorrect: res.ok, diagnostic: res.diagnostic };
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+    }
+
+    function gradeEntireModule() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      mod.exercises.forEach(ex => {
+        const editorEl = document.getElementById(`editor-${ex.id}`);
+        const val = editorEl ? serializeEditorToMath(editorEl) : (state.answers[ex.id]?.value || '').trim();
+        const html = editorEl ? editorEl.innerHTML : (state.answers[ex.id]?.html || '');
+        const res = evaluateExercise(ex, val);
+        state.answers[ex.id] = { value: val, html, graded: true, isCorrect: res.ok, diagnostic: res.diagnostic };
+      });
+
+      state.moduleGraded[mod.id] = true;
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+
+      const hits = getModuleHits(mod.id);
+      const label = mod.isExam ? 'Examen Mixto corregido' : 'Módulo corregido';
+      showToast(`${label}: ${hits} / 20 aciertos (${((hits / 20) * 10).toFixed(1)} sobre 10).`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleModuleSolutions() {
+      state.showAllSolutions = !state.showAllSolutions;
+      renderModuleView();
+    }
+
+    function retryFailedExercises() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      mod.exercises.forEach(ex => {
+        if (!state.answers[ex.id]?.isCorrect) {
+          state.answers[ex.id] = { value: '', html: '', graded: false, isCorrect: false, diagnostic: '' };
+        }
+      });
+      state.retryFailedOnly = true;
+      state.showAllSolutions = false;
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+      showToast('Mostrando únicamente los ejercicios incorrectos para volver a intentarlos.');
+    }
+
+    function resetCurrentModule() {
+      const mod = MODULES.find(m => m.id === state.activeTab);
+      if (!mod) return;
+      mod.exercises.forEach(ex => { delete state.answers[ex.id]; });
+      delete state.moduleGraded[mod.id];
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+      saveState();
+      updateGlobalHeader();
+      renderModuleView();
+      showToast(`Módulo ${mod.id} reiniciado.`);
+    }
+
+    function goToNextTab() {
+      if (state.activeTab < MODULES.length) switchTab(state.activeTab + 1);
+      else openReportModal();
+    }
+
+    /* -------------------------------------------------------------------------
+       9. BOLETÍN DE RESULTADOS IMPRIMIBLE
+       ------------------------------------------------------------------------- */
+    function openReportModal() {
+      const modal = document.getElementById('report-modal');
+      modal.classList.remove('hidden');
+
+      const today = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('report-date-text').textContent = today;
+
+      let totalHits = 0;
+      const rows = MODULES.map(m => {
+        const hits = getModuleHits(m.id);
+        totalHits += hits;
+        const grade = ((hits / 20) * 10).toFixed(1);
+        return `
+          <tr class="border-b border-academy-borderWarm ${m.isExam ? 'bg-academy-goldBg/40' : ''}">
+            <td class="p-3 font-medium text-slate-800">${m.isExam ? '★ ' : ''}${m.tabLabel}</td>
+            <td class="p-3 text-center font-semibold ${hits >= 14 ? 'text-academy-forest' : 'text-slate-600'}">${hits} / 20</td>
+            <td class="p-3 text-center font-bold text-academy-navy">${grade} / 10</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('report-table-container').innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-academy-cardWarm text-academy-navy border-b border-academy-borderWarm">
+              <th class="p-3 font-semibold">Módulo</th>
+              <th class="p-3 font-semibold text-center">Aciertos</th>
+              <th class="p-3 font-semibold text-center">Nota</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr class="bg-academy-goldBg font-bold text-academy-navy">
+              <td class="p-3">CALIFICACIÓN GLOBAL</td>
+              <td class="p-3 text-center">${totalHits} / ${TOTAL_EXERCISES}</td>
+              <td class="p-3 text-center">${((totalHits / TOTAL_EXERCISES) * 10).toFixed(2)} / 10</td>
+            </tr>
+          </tfoot>
+        </table>
+      `;
+    }
+
+    function closeReportModal() {
+      document.getElementById('report-modal').classList.add('hidden');
+    }
+
+    function updateStudentName(val) {
+      state.studentName = val.trim();
+      const h = document.getElementById('header-student-input');
+      const m = document.getElementById('modal-student-name');
+      if (h && h.value !== val) h.value = val;
+      if (m && m.value !== val) m.value = val;
+      saveState();
+    }
+
+    function copyReportClipboard() {
+      const name = state.studentName || 'Alumno/a';
+      let lines = [`WISDOM CORNER ACADEMY — Potenciación Completa (${name})`];
+      let total = 0;
+      MODULES.forEach(m => {
+        const h = getModuleHits(m.id);
+        total += h;
+        lines.push(`• ${m.tabLabel}: ${h}/20 (${((h / 20) * 10).toFixed(1)}/10)`);
+      });
+      lines.push(`TOTAL GLOBAL: ${total}/${TOTAL_EXERCISES} — Nota: ${((total / TOTAL_EXERCISES) * 10).toFixed(2)}/10`);
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('📋 Resumen copiado al portapapeles.');
+    }
+
+    function resetAllData() {
+      state.answers = {};
+      state.moduleGraded = {};
+      state.retryFailedOnly = false;
+      state.showAllSolutions = false;
+      saveState();
+      updateGlobalHeader();
+      if (state.activeTab > 0) renderModuleView();
+      openReportModal();
+      showToast('Progreso reiniciado.');
+    }
+
+    /* -------------------------------------------------------------------------
+       10. INICIALIZACIÓN
+       ------------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateStaticMath();
+      selectSimCase(0);
+      updateBase10Lab(-3);
+      loadState();
+      updateGlobalHeader();
+    });
+  </script>
+</body>
+</html>
